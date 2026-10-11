@@ -5,14 +5,19 @@ import matplotlib.pyplot as plt
 
 from sklearn.cluster import KMeans
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics import davies_bouldin_score
+from sklearn.metrics import davies_bouldin_score, silhouette_score
 from sklearn.metrics.pairwise import cosine_distances
+from sklearn.model_selection import train_test_split
 
 from paths import PROJECT_ROOT
 
 SKILLS_PATH = PROJECT_ROOT / "data" / "job_skills.csv"
 JOB_POSTINGS_PATH = PROJECT_ROOT / "data" / "linkedin_job_postings.csv"
+
+TRAIN_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
+TEST_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
 CLEANED_JOBS_PATH = PROJECT_ROOT / "data" / "cleaned_jobs.csv"
+FIGURES_PATH = PROJECT_ROOT / "figures"
 SEED = 1
 TEXT_COLUMNS = [
     "job_title", "company", "job_location", "search_city", "search_country",
@@ -39,7 +44,7 @@ def load_and_merge_jobs():
 
 def clean_jobs_dataset(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
-    df = df.drop_duplicates()
+    df = df.drop_duplicates(subset=["job_link"])
     df = df.dropna(subset=["job_link", "job_title", "company", "job_skills"])
 
     for column in TEXT_COLUMNS:
@@ -73,7 +78,46 @@ def build_skill_matrix(df: pd.DataFrame):
     return vectorizer.fit_transform(df["job_skills"]), vectorizer
 
 
-# Select number of k clusters using the Davies Bouldin scores and the elbow criterion (lecture)
+def plot_cluster_evaluation(ks, db_scores, silhouette_scores, best_k):
+    fig, ax1 = plt.subplots(figsize=(7, 4))
+    ax2 = ax1.twinx()
+
+    db_line = ax1.plot(
+        ks,
+        db_scores,
+        marker="o",
+        color="tab:blue",
+        label="Davies-Bouldin index"
+    )
+    sil_line = ax2.plot(
+        ks,
+        silhouette_scores,
+        marker="o",
+        color="tab:orange",
+        label="Silhouette score"
+    )
+    threshold_line = ax1.axvline(
+        best_k,
+        color="black",
+        linestyle="--",
+        label=f"Elbow k={best_k}"
+    )
+
+    ax1.set_xlabel("Number of clusters (k)")
+    ax1.set_ylabel("Davies-Bouldin index")
+    ax2.set_ylabel("Silhouette score")
+
+    lines = db_line + sil_line + [threshold_line]
+    labels = [line.get_label() for line in lines]
+    ax1.legend(lines, labels, loc="lower center", bbox_to_anchor=(0.5, 1.05), ncol=3)
+
+    plt.tight_layout()
+    FIGURES_PATH.mkdir(exist_ok=True)
+    plt.savefig(FIGURES_PATH / "cluster_evaluation.pdf", bbox_inches="tight")
+    plt.show()
+
+
+# Select number of k clusters using Davies-Bouldin, silhouette score, and an elbow criterion (lecture)
 def choose_cluster_count(X, k_values=range(9, 51)) -> int:
     sample_size = min(5000, X.shape[0])
     rng = np.random.default_rng(SEED)
@@ -84,25 +128,24 @@ def choose_cluster_count(X, k_values=range(9, 51)) -> int:
     for k in k_values:
         model = KMeans(n_clusters=k, n_init=10, random_state=SEED)
         labels = model.fit_predict(X)
-        score = davies_bouldin_score(X_sample, labels[sample_index])
-        scores.append((k, score))
+        sample_labels = labels[sample_index]
+        db_score = davies_bouldin_score(X_sample, sample_labels)
+        sil_score = silhouette_score(X_sample, sample_labels, metric="cosine")
+        scores.append((k, db_score, sil_score))
 
-    ks = np.array([k for k, _ in scores])
-    db_scores = np.array([score for _, score in scores])
+    ks = np.array([k for k, _, _ in scores])
+    db_scores = np.array([score for _, score, _ in scores])
+    silhouette_scores = np.array([score for _, _, score in scores])
     x = (ks - ks.min()) / (ks.max() - ks.min())
     y = (db_scores - db_scores.min()) / (db_scores.max() - db_scores.min())
     line = y[0] + (y[-1] - y[0]) * x
     best_k = ks[np.argmax(line - y)]
+    best_silhouette_k = ks[np.argmax(silhouette_scores)]
 
     print(f"\nSelected elbow k={best_k}")
+    print(f"Best silhouette k={best_silhouette_k}")
 
-    plt.plot(ks, db_scores, marker="o")
-    plt.axvline(best_k, linestyle="--", label=f"Elbow: k={best_k}")
-    plt.xlabel("Number of clusters (k)")
-    plt.ylabel("Davies-Bouldin index")
-    plt.title("Davies-Bouldin Index by Number of Clusters")
-    plt.legend()
-    plt.show()
+    plot_cluster_evaluation(ks, db_scores, silhouette_scores, best_k)
 
     return int(best_k)
 
@@ -136,7 +179,7 @@ def filter_outlier_clusters(df: pd.DataFrame) -> pd.DataFrame:
 
     before = len(df)
     df = df[df["skill_cluster"].isin(kept_clusters)].copy()
-    print(f"\nDropped outlier cluster jobs: {before - len(df):,}")
+    print(f"\nDropped outlier clusters: {before - len(df):,}")
     print("Final df size: ", df.shape)
     return df
 
@@ -144,9 +187,19 @@ def filter_outlier_clusters(df: pd.DataFrame) -> pd.DataFrame:
 def main():
     merged = load_and_merge_jobs()
     cleaned = clean_jobs_dataset(merged)
-    final = filter_for_tech_jobs(cleaned)
-    final = filter_outlier_clusters(final)
-    final.to_csv(CLEANED_JOBS_PATH, index=False)
+    tech_jobs = filter_for_tech_jobs(cleaned)
+    tech_jobs.to_csv(CLEANED_JOBS_PATH, index=False)
+
+    train_df, test_df = train_test_split(
+        tech_jobs,
+        test_size=0.2,
+        random_state=SEED
+    )
+
+    train_df = filter_outlier_clusters(train_df)
+
+    train_df.to_csv(TRAIN_PATH, index=False)
+    test_df.to_csv(TEST_PATH, index=False)
 
 
 if __name__ == "__main__":
