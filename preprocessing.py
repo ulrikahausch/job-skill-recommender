@@ -50,6 +50,12 @@ def clean_jobs_dataset(df: pd.DataFrame) -> pd.DataFrame:
     for column in TEXT_COLUMNS:
         df[column] = df[column].astype("string").str.strip().str.lower()
 
+    # Save unique, normalized skills so later scripts do not clean them again.
+    df["job_skills"] = df["job_skills"].map(
+        lambda text: ", ".join(skill_tokenizer(text))
+    )
+    df = df[df["job_skills"] != ""].copy()
+
     df["first_seen"] = pd.to_datetime(df["first_seen"], errors="coerce")
     df = df.dropna(subset=["first_seen"])
 
@@ -64,7 +70,12 @@ def filter_for_tech_jobs(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def skill_tokenizer(text):
-    return sorted({skill.strip() for skill in text.split(",") if skill.strip()})
+    """Normalize raw skill labels and keep each skill once per job."""
+    return sorted({
+        " ".join(skill.casefold().split())
+        for skill in text.split(",")
+        if skill.strip()
+    })
 
 
 def build_skill_matrix(df: pd.DataFrame):
