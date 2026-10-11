@@ -1,0 +1,11 @@
+Known skill,Suggested skill,Support (%),Confidence (%),Lift
+dhcp,dns,1.24,95.9,44.48
+r,python,3.41,94.12,3.56
+open source rdbms,java,1.32,93.94,5.13
+html/css,javascript,1.29,93.84,7.73
+confluence,jira,2.23,93.32,16.56
+open source rdbms,python,1.3,93.08,3.52
+ospf,bgp,1.0,92.0,78.64
+verbal communication,written communication,2.08,91.46,31.95
+spring,java,1.09,91.09,4.97
+scala,python,3.72,90.19,3.42

@@ -1,0 +1,2323 @@
+support,itemsets,length
+0.030857917938284164,"["".net""]",1
+0.024947924235818437,"[""active directory""]",1
+0.028266240372038946,"[""adaptability""]",1
+0.10805115535532626,"[""agile""]",1
+0.045100033909799934,"[""agile development""]",1
+0.020273216102310712,"[""agile methodologies""]",1
+0.01518674611248365,"[""agile methodology""]",1
+0.01918325824734777,"[""agile practices""]",1
+0.015840720825461417,"[""ai""]",1
+0.022138255098580632,"[""algorithms""]",1
+0.014048345686189023,"[""analysis""]",1
+0.0710168095722521,"[""analytical skills""]",1
+0.014387443685510827,"[""analytical thinking""]",1
+0.01656735939543671,"[""analytics""]",1
+0.010342488979315022,"[""android""]",1
+0.040134670348302086,"[""angular""]",1
+0.030615705081625734,"[""ansible""]",1
+0.018238628106379887,"[""apis""]",1
+0.011577774548273021,"[""application development""]",1
+0.013612362544203846,"[""architecture""]",1
+0.028702223514024124,"[""artificial intelligence""]",1
+0.010899578549629415,"[""asp.net""]",1
+0.06174005716223417,"[""attention to detail""]",1
+0.04030421934796299,"[""automation""]",1
+0.16332412924478032,"[""aws""]",1
+0.07903405512764618,"[""azure""]",1
+0.015816499539795574,"[""azure devops""]",1
+0.0803420045536017,"[""bachelor's degree""]",1
+0.01056048055030761,"[""bachelor's degree in computer science""]",1
+0.011505110691275492,"[""backend development""]",1
+0.01894104539068934,"[""bash""]",1
+0.011044906263624473,"[""best practices""]",1
+0.011698880976602238,"[""bgp""]",1
+0.02179915709925883,"[""big data""]",1
+0.01002761226565906,"[""bitbucket""]",1
+0.01024560383665165,"[""bootstrap""]",1
+0.018674611248365062,"[""business analysis""]",1
+0.02766070823039287,"[""business intelligence""]",1
+0.010730029549968512,"[""business requirements""]",1
+0.020515428958969142,"[""c""]",1
+0.06399263672915759,"[""c#""]",1
+0.06975730271762826,"[""c++""]",1
+0.0181901855350482,"[""c/c++""]",1
+0.014678099113500945,"[""cassandra""]",1
+0.01140822554861212,"[""ccna""]",1
+0.02550501380613283,"[""change management""]",1
+0.04044954706195805,"[""ci/cd""]",1
+0.015283631255147024,"[""cissp""]",1
+0.012425519546577533,"[""cloud""]",1
+0.08300634597684445,"[""cloud computing""]",1
+0.010318267693649179,"[""cloud infrastructure""]",1
+0.011553553262607178,"[""cloud security""]",1
+0.013539698687206317,"[""cloud services""]",1
+0.01363658382986969,"[""cloud technologies""]",1
+0.01719711282274863,"[""code reviews""]",1
+0.013878796686528121,"[""coding""]",1
+0.08380564840381727,"[""collaboration""]",1
+0.17478079736472413,"[""communication""]",1
+0.12236593518383956,"[""communication skills""]",1
+0.016131376253451533,"[""compliance""]",1
+0.018311291963377416,"[""computer engineering""]",1
+0.10318267693649179,"[""computer science""]",1
+0.014387443685510827,"[""computer vision""]",1
+0.010003390979993218,"[""confidentiality""]",1
+0.016131376253451533,"[""configuration management""]",1
+0.023930630237853027,"[""confluence""]",1
+0.010778472121300198,"[""containerization""]",1
+0.012691953688901808,"[""continuous delivery""]",1
+0.011214455263285376,"[""continuous improvement""]",1
+0.026086324662113063,"[""continuous integration""]",1
+0.010826914692631884,"[""creativity""]",1
+0.02489948166448675,"[""critical thinking""]",1
+0.011698880976602238,"[""crossfunctional collaboration""]",1
+0.05057404447028048,"[""css""]",1
+0.034442668216828946,"[""customer service""]",1
+0.015961827253790632,"[""cyber security""]",1
+0.026498086518432398,"[""cybersecurity""]",1
+0.10284357893716999,"[""data analysis""]",1
+0.04178171777357942,"[""data analytics""]",1
+0.01886838153369181,"[""data architecture""]",1
+0.010342488979315022,"[""data collection""]",1
+0.03618660078476966,"[""data engineering""]",1
+0.02642542266143487,"[""data governance""]",1
+0.02460882623649663,"[""data integration""]",1
+0.011723102262268081,"[""data integrity""]",1
+0.03979557234898028,"[""data management""]",1
+0.02288911495422177,"[""data mining""]",1
+0.040861308918277384,"[""data modeling""]",1
+0.018359734534709102,"[""data pipelines""]",1
+0.01601026982512232,"[""data processing""]",1
+0.020539650244634985,"[""data quality""]",1
+0.04369519934118103,"[""data science""]",1
+0.020709199244295887,"[""data security""]",1
+0.02504480937848181,"[""data structures""]",1
+0.010608923121639297,"[""data transformation""]",1
+0.0570411277430606,"[""data visualization""]",1
+0.03490287264447997,"[""data warehousing""]",1
+0.011238676548951219,"[""database design""]",1
+0.010076054836990747,"[""database management""]",1
+0.021992927384585574,"[""databases""]",1
+0.011674659690936395,"[""databricks""]",1
+0.02988906651165044,"[""debugging""]",1
+0.012280191832582473,"[""decision making""]",1
+0.014096788257520709,"[""deep learning""]",1
+0.0157196143971322,"[""deployment""]",1
+0.026643414232427456,"[""design""]",1
+0.022017148670251417,"[""design patterns""]",1
+0.016858014823426828,"[""development""]",1
+0.07867073584265853,"[""devops""]",1
+0.010681586978636826,"[""devsecops""]",1
+0.012982609116891924,"[""dhcp""]",1
+0.012086421547255729,"[""disaster recovery""]",1
+0.02843578937169985,"[""distributed systems""]",1
+0.010923799835295258,"[""diversity""]",1
+0.021556944242600396,"[""dns""]",1
+0.08930388024996366,"[""docker""]",1
+0.04701351547740154,"[""documentation""]",1
+0.027757593373056243,"[""electrical engineering""]",1
+0.01225597054691663,"[""embedded systems""]",1
+0.011117570120622002,"[""encryption""]",1
+0.04059487477595311,"[""engineering""]",1
+0.013273264544882042,"[""equal opportunity employer""]",1
+0.025165915806811025,"[""etl""]",1
+0.023639974809862907,"[""excel""]",1
+0.010778472121300198,"[""finance""]",1
+0.017826866250060552,"[""firewalls""]",1
+0.015477401540473768,"[""flexibility""]",1
+0.010318267693649179,"[""frontend development""]",1
+0.012958387831226081,"[""full stack development""]",1
+0.01010027612265659,"[""fullstack development""]",1
+0.03763987792472025,"[""gcp""]",1
+0.07891294869931696,"[""git""]",1
+0.02090296952962263,"[""github""]",1
+0.01356391997287216,"[""gitlab""]",1
+0.05348059875018166,"[""go""]",1
+0.01433900111417914,"[""golang""]",1
+0.015404737683476239,"[""google cloud""]",1
+0.012207527975584944,"[""graphql""]",1
+0.028460010657365694,"[""hadoop""]",1
+0.012885723974228552,"[""hardware""]",1
+0.015380516397810396,"[""hive""]",1
+0.05326260717918907,"[""html""]",1
+0.013757690258198904,"[""html/css""]",1
+0.01479920554183016,"[""html5""]",1
+0.016325146538778278,"[""implementation""]",1
+0.013612362544203846,"[""incident response""]",1
+0.013249043259216199,"[""information security""]",1
+0.01586494211112726,"[""information systems""]",1
+0.02451194109383326,"[""information technology""]",1
+0.01017293997965412,"[""infrastructure""]",1
+0.010851135978297729,"[""initiative""]",1
+0.021411616528605338,"[""innovation""]",1
+0.015671171825800512,"[""integration""]",1
+0.0134185922588771,"[""integration testing""]",1
+0.011190233977619531,"[""integrity""]",1
+0.041103521774935814,"[""interpersonal skills""]",1
+0.011238676548951219,"[""itil""]",1
+0.18323402606210337,"[""java""]",1
+0.12137286247153999,"[""javascript""]",1
+0.04463982948214891,"[""jenkins""]",1
+0.05636293174441699,"[""jira""]",1
+0.016204040110449063,"[""jquery""]",1
+0.023543089667199535,"[""json""]",1
+0.034927093930145814,"[""kafka""]",1
+0.012982609116891924,"[""kanban""]",1
+0.013491256115874631,"[""kotlin""]",1
+0.09564985709441458,"[""kubernetes""]",1
+0.0720341035702175,"[""leadership""]",1
+0.011262897834617062,"[""life insurance""]",1
+0.08375720583248558,"[""linux""]",1
+0.08818970110933488,"[""machine learning""]",1
+0.013588141258538003,"[""maintenance""]",1
+0.026546529089764084,"[""master's degree""]",1
+0.01850506224870416,"[""mathematics""]",1
+0.014484328828174199,"[""matlab""]",1
+0.011601995833938866,"[""maven""]",1
+0.04049798963328974,"[""mentoring""]",1
+0.04357409291285182,"[""microservices""]",1
+0.024681490093494164,"[""microsoft azure""]",1
+0.01995833938865475,"[""microsoft office""]",1
+0.02342198323887032,"[""microsoft office suite""]",1
+0.022162476384246475,"[""mongodb""]",1
+0.015889163396793103,"[""monitoring""]",1
+0.02228358281257569,"[""multitasking""]",1
+0.03325582521920264,"[""mysql""]",1
+0.011190233977619531,"[""natural language processing""]",1
+0.010269825122317493,"[""negotiation""]",1
+0.012134864118587415,"[""network administration""]",1
+0.020878748243956788,"[""network engineering""]",1
+0.02606210337644722,"[""network security""]",1
+0.012546625974906748,"[""network troubleshooting""]",1
+0.04401007605483699,"[""networking""]",1
+0.0326745143632224,"[""node.js""]",1
+0.010003390979993218,"[""nodejs""]",1
+0.04679552390640895,"[""nosql""]",1
+0.017221334108414473,"[""nosql databases""]",1
+0.019086373104684397,"[""objectoriented programming""]",1
+0.018844160248025967,"[""open source frameworks""]",1
+0.013999903114857336,"[""open source rdbms""]",1
+0.013781911543864747,"[""operating systems""]",1
+0.010197161265319964,"[""operations""]",1
+0.01002761226565906,"[""optimization""]",1
+0.03306205493387589,"[""oracle""]",1
+0.012473962117909219,"[""organization""]",1
+0.02899287894201424,"[""organizational skills""]",1
+0.010899578549629415,"[""ospf""]",1
+0.010875357263963572,"[""paid time off""]",1
+0.015986048539456475,"[""people management""]",1
+0.011819987404931454,"[""performance""]",1
+0.010318267693649179,"[""performance optimization""]",1
+0.010826914692631884,"[""performance tuning""]",1
+0.011117570120622002,"[""perl""]",1
+0.015356295112144553,"[""php""]",1
+0.011601995833938866,"[""pl/sql""]",1
+0.014532771399505887,"[""planning""]",1
+0.010342488979315022,"[""postgres""]",1
+0.0229617788112193,"[""postgresql""]",1
+0.031197015937605967,"[""power bi""]",1
+0.010705808264302669,"[""powerbi""]",1
+0.023107106525214357,"[""powershell""]",1
+0.02366419609552875,"[""presentation skills""]",1
+0.017996415249721454,"[""prioritization""]",1
+0.10221382550985807,"[""problem solving""]",1
+0.08092331540958195,"[""problemsolving""]",1
+0.036235043356101344,"[""problemsolving skills""]",1
+0.012522404689240905,"[""process improvement""]",1
+0.010923799835295258,"[""product development""]",1
+0.01649469553843918,"[""product management""]",1
+0.02359153223853122,"[""programming""]",1
+0.017172891537082787,"[""programming languages""]",1
+0.12231749261250788,"[""project management""]",1
+0.2641088989003536,"[""python""]",1
+0.016543138109770865,"[""pytorch""]",1
+0.022307804098241533,"[""quality assurance""]",1
+0.036235043356101344,"[""r""]",1
+0.015792278254129728,"[""rdbms""]",1
+0.05205154289589691,"[""react""]",1
+0.011674659690936395,"[""redis""]",1
+0.011723102262268081,"[""redshift""]",1
+0.018311291963377416,"[""relational databases""]",1
+0.012885723974228552,"[""reliability""]",1
+0.012837281402896866,"[""remote work""]",1
+0.02988906651165044,"[""reporting""]",1
+0.010826914692631884,"[""requirements analysis""]",1
+0.017778423678728866,"[""requirements gathering""]",1
+0.015768056968463885,"[""research""]",1
+0.02281645109722424,"[""rest""]",1
+0.011190233977619531,"[""rest apis""]",1
+0.011819987404931454,"[""restful apis""]",1
+0.011505110691275492,"[""risk assessment""]",1
+0.03562951121445526,"[""risk management""]",1
+0.011044906263624473,"[""robotics""]",1
+0.011892651261928983,"[""root cause analysis""]",1
+0.013103715545221141,"[""ruby""]",1
+0.01303105168822361,"[""s3""]",1
+0.010875357263963572,"[""saas""]",1
+0.010415152836312551,"[""sales""]",1
+0.01179576611926561,"[""salesforce""]",1
+0.010681586978636826,"[""sap""]",1
+0.011311340405948748,"[""sas""]",1
+0.04124884948893087,"[""scala""]",1
+0.02218669766991232,"[""scalability""]",1
+0.021774935813592987,"[""scripting""]",1
+0.04333188005619338,"[""scrum""]",1
+0.012740396260233494,"[""sdlc""]",1
+0.0425567989148864,"[""security""]",1
+0.011892651261928983,"[""security clearance""]",1
+0.013055272973889455,"[""selfmotivation""]",1
+0.012037978975924042,"[""servicenow""]",1
+0.01441166497117667,"[""sharepoint""]",1
+0.012159085404253258,"[""shell scripting""]",1
+0.025335464806471926,"[""snowflake""]",1
+0.013733468972533061,"[""soap""]",1
+0.014242115971515769,"[""software""]",1
+0.0240275153805164,"[""software architecture""]",1
+0.0277333720873904,"[""software design""]",1
+0.10730029549968512,"[""software development""]",1
+0.010730029549968512,"[""software development life cycle""]",1
+0.11015840720825461,"[""software engineering""]",1
+0.010996463692292787,"[""software maintenance""]",1
+0.02327665552487526,"[""software testing""]",1
+0.03335271036186601,"[""spark""]",1
+0.012691953688901808,"[""splunk""]",1
+0.011965315118926513,"[""spring""]",1
+0.0171244489657511,"[""spring boot""]",1
+0.21220268371845177,"[""sql""]",1
+0.03097902436661338,"[""sql server""]",1
+0.01719711282274863,"[""stakeholder management""]",1
+0.013903017972193964,"[""statistical analysis""]",1
+0.02443927723683573,"[""statistics""]",1
+0.01441166497117667,"[""system administration""]",1
+0.019740347817662162,"[""system design""]",1
+0.013370149687545414,"[""system integration""]",1
+0.038826720922346555,"[""systems engineering""]",1
+0.04229036477256213,"[""tableau""]",1
+0.018771496391028437,"[""tcp/ip""]",1
+0.014484328828174199,"[""team collaboration""]",1
+0.0217264932422613,"[""team leadership""]",1
+0.010390931550646708,"[""team management""]",1
+0.011989536404592356,"[""team player""]",1
+0.0904422806762583,"[""teamwork""]",1
+0.014847648113161846,"[""technical documentation""]",1
+0.013588141258538003,"[""technical leadership""]",1
+0.01356391997287216,"[""technical support""]",1
+0.026449643947100712,"[""technical writing""]",1
+0.018626168677033376,"[""tensorflow""]",1
+0.034781766216150756,"[""terraform""]",1
+0.045414910623455894,"[""testing""]",1
+0.043307658770527536,"[""time management""]",1
+0.02112096110061522,"[""training""]",1
+0.01240129826091169,"[""travel""]",1
+0.09569829966574626,"[""troubleshooting""]",1
+0.010415152836312551,"[""ts/sci clearance""]",1
+0.01109334883495616,"[""tsql""]",1
+0.05130068304025578,"[""typescript""]",1
+0.015768056968463885,"[""u.s. citizenship""]",1
+0.04824880104635954,"[""unit testing""]",1
+0.022235140241244004,"[""unix""]",1
+0.010003390979993218,"[""unix/linux""]",1
+0.01317637940221867,"[""us citizenship""]",1
+0.01140822554861212,"[""vendor management""]",1
+0.022695344668895025,"[""verbal communication""]",1
+0.012619289831904277,"[""version control""]",1
+0.015671171825800512,"[""virtualization""]",1
+0.0204912076733033,"[""vmware""]",1
+0.016906457394758514,"[""web development""]",1
+0.01649469553843918,"[""web services""]",1
+0.037276558639732595,"[""windows""]",1
+0.01148088940560965,"[""windows server""]",1
+0.028629559657026595,"[""written communication""]",1
+0.024051736666182242,"[""xml""]",1
+0.02024899481664487,"["".net"", ""c#""]",2
+0.012110642832921572,"["".net"", ""javascript""]",2
+0.010294046407983336,"["".net"", ""sql""]",2
+0.016470474252773336,"[""adaptability"", ""communication""]",2
+0.012159085404253258,"[""adaptability"", ""teamwork""]",2
+0.010536259264641768,"[""agile"", ""angular""]",2
+0.04367097805551519,"[""agile"", ""aws""]",2
+0.016543138109770865,"[""agile"", ""azure""]",2
+0.012207527975584944,"[""agile"", ""bachelor's degree""]",2
+0.010657365692970983,"[""agile"", ""c#""]",2
+0.021387395242939495,"[""agile"", ""cloud computing""]",2
+0.010076054836990747,"[""agile"", ""collaboration""]",2
+0.022525795669234124,"[""agile"", ""communication""]",2
+0.01225597054691663,"[""agile"", ""css""]",2
+0.02187182095625636,"[""agile"", ""devops""]",2
+0.024487719808167416,"[""agile"", ""docker""]",2
+0.010996463692292787,"[""agile"", ""gcp""]",2
+0.017778423678728866,"[""agile"", ""git""]",2
+0.014823426827496003,"[""agile"", ""go""]",2
+0.011892651261928983,"[""agile"", ""html""]",2
+0.047279949619725814,"[""agile"", ""java""]",2
+0.027224725088407693,"[""agile"", ""javascript""]",2
+0.011844208690597297,"[""agile"", ""jenkins""]",2
+0.016591580681102554,"[""agile"", ""jira""]",2
+0.024318170808506515,"[""agile"", ""kubernetes""]",2
+0.011287119120282905,"[""agile"", ""leadership""]",2
+0.015671171825800512,"[""agile"", ""linux""]",2
+0.012667732403235963,"[""agile"", ""machine learning""]",2
+0.012207527975584944,"[""agile"", ""microservices""]",2
+0.01995833938865475,"[""agile"", ""nosql""]",2
+0.013442813544542945,"[""agile"", ""problem solving""]",2
+0.011166012691953688,"[""agile"", ""project management""]",2
+0.04783703919004021,"[""agile"", ""python""]",2
+0.010802693406966041,"[""agile"", ""react""]",2
+0.014072566971854866,"[""agile"", ""scala""]",2
+0.026812963232088358,"[""agile"", ""scrum""]",2
+0.018165964249382358,"[""agile"", ""software development""]",2
+0.023639974809862907,"[""agile"", ""software engineering""]",2
+0.045172697766797464,"[""agile"", ""sql""]",2
+0.010681586978636826,"[""agile"", ""teamwork""]",2
+0.013103715545221141,"[""agile"", ""typescript""]",2
+0.012280191832582473,"[""agile"", ""unit testing""]",2
+0.011287119120282905,"[""agile development"", ""aws""]",2
+0.010366710264980865,"[""agile development"", ""communication""]",2
+0.014750762970498474,"[""agile development"", ""java""]",2
+0.016736908395097613,"[""agile development"", ""python""]",2
+0.011214455263285376,"[""agile development"", ""software development""]",2
+0.01179576611926561,"[""agile development"", ""software engineering""]",2
+0.013685026401201375,"[""agile development"", ""sql""]",2
+0.014121009543186552,"[""agile practices"", ""aws""]",2
+0.011819987404931454,"[""agile practices"", ""docker""]",2
+0.012522404689240905,"[""agile practices"", ""go""]",2
+0.015961827253790632,"[""agile practices"", ""java""]",2
+0.010148718693988278,"[""agile practices"", ""javascript""]",2
+0.011674659690936395,"[""agile practices"", ""kubernetes""]",2
+0.01024560383665165,"[""agile practices"", ""open source frameworks""]",2
+0.014750762970498474,"[""agile practices"", ""python""]",2
+0.010294046407983336,"[""agile practices"", ""software engineering""]",2
+0.013370149687545414,"[""agile practices"", ""sql""]",2
+0.01455699268517173,"[""algorithms"", ""data structures""]",2
+0.015598507968802983,"[""analytical skills"", ""attention to detail""]",2
+0.011262897834617062,"[""analytical skills"", ""collaboration""]",2
+0.020539650244634985,"[""analytical skills"", ""communication""]",2
+0.02928353437000436,"[""analytical skills"", ""communication skills""]",2
+0.013999903114857336,"[""analytical skills"", ""data analysis""]",2
+0.010948021120961101,"[""analytical skills"", ""java""]",2
+0.010657365692970983,"[""analytical skills"", ""leadership""]",2
+0.016228261396114906,"[""analytical skills"", ""problem solving""]",2
+0.014581213970837573,"[""analytical skills"", ""problemsolving""]",2
+0.018456619677372475,"[""analytical skills"", ""problemsolving skills""]",2
+0.017754202393063023,"[""analytical skills"", ""project management""]",2
+0.016930678680424357,"[""analytical skills"", ""python""]",2
+0.01971612653199632,"[""analytical skills"", ""sql""]",2
+0.016325146538778278,"[""analytical skills"", ""teamwork""]",2
+0.012813060117231023,"[""angular"", ""aws""]",2
+0.010124497408322435,"[""angular"", ""c#""]",2
+0.012134864118587415,"[""angular"", ""css""]",2
+0.010415152836312551,"[""angular"", ""docker""]",2
+0.011238676548951219,"[""angular"", ""html""]",2
+0.020951412100954317,"[""angular"", ""java""]",2
+0.02443927723683573,"[""angular"", ""javascript""]",2
+0.011190233977619531,"[""angular"", ""python""]",2
+0.01726977667974616,"[""angular"", ""react""]",2
+0.013830354115196435,"[""angular"", ""sql""]",2
+0.012425519546577533,"[""angular"", ""typescript""]",2
+0.010899578549629415,"[""ansible"", ""aws""]",2
+0.010269825122317493,"[""ansible"", ""devops""]",2
+0.011214455263285376,"[""ansible"", ""docker""]",2
+0.010003390979993218,"[""ansible"", ""jenkins""]",2
+0.013370149687545414,"[""ansible"", ""kubernetes""]",2
+0.010269825122317493,"[""ansible"", ""linux""]",2
+0.01756043210773628,"[""ansible"", ""python""]",2
+0.013588141258538003,"[""ansible"", ""terraform""]",2
+0.024051736666182242,"[""artificial intelligence"", ""machine learning""]",2
+0.015671171825800512,"[""artificial intelligence"", ""python""]",2
+0.010972242406626944,"[""artificial intelligence"", ""sql""]",2
+0.010948021120961101,"[""attention to detail"", ""collaboration""]",2
+0.026304316233105654,"[""attention to detail"", ""communication""]",2
+0.017851087535726395,"[""attention to detail"", ""communication skills""]",2
+0.01317637940221867,"[""attention to detail"", ""data analysis""]",2
+0.018287070677711573,"[""attention to detail"", ""problem solving""]",2
+0.01433900111417914,"[""attention to detail"", ""problemsolving""]",2
+0.01479920554183016,"[""attention to detail"", ""project management""]",2
+0.01102068497795863,"[""attention to detail"", ""python""]",2
+0.012740396260233494,"[""attention to detail"", ""sql""]",2
+0.020612314101632515,"[""attention to detail"", ""teamwork""]",2
+0.013079494259555298,"[""attention to detail"", ""time management""]",2
+0.011117570120622002,"[""automation"", ""devops""]",2
+0.01702756382308773,"[""automation"", ""python""]",2
+0.05553940803177833,"[""aws"", ""azure""]",2
+0.018383955820374945,"[""aws"", ""bachelor's degree""]",2
+0.010875357263963572,"[""aws"", ""c#""]",2
+0.011771544833599767,"[""aws"", ""c++""]",2
+0.015017197112822749,"[""aws"", ""ci/cd""]",2
+0.04277479048587899,"[""aws"", ""cloud computing""]",2
+0.015089860969820278,"[""aws"", ""collaboration""]",2
+0.025723005377125418,"[""aws"", ""communication""]",2
+0.013103715545221141,"[""aws"", ""communication skills""]",2
+0.015671171825800512,"[""aws"", ""computer science""]",2
+0.010778472121300198,"[""aws"", ""css""]",2
+0.011311340405948748,"[""aws"", ""data analysis""]",2
+0.011747323547933924,"[""aws"", ""data engineering""]",2
+0.030397713510633143,"[""aws"", ""devops""]",2
+0.0121833066899191,"[""aws"", ""distributed systems""]",2
+0.055006539747129775,"[""aws"", ""docker""]",2
+0.03337693164753185,"[""aws"", ""gcp""]",2
+0.024051736666182242,"[""aws"", ""git""]",2
+0.03163299907959115,"[""aws"", ""go""]",2
+0.013878796686528121,"[""aws"", ""google cloud""]",2
+0.014072566971854866,"[""aws"", ""hadoop""]",2
+0.011069127549290316,"[""aws"", ""html""]",2
+0.010124497408322435,"[""aws"", ""html/css""]",2
+0.07317250399651214,"[""aws"", ""java""]",2
+0.03880249963668071,"[""aws"", ""javascript""]",2
+0.018383955820374945,"[""aws"", ""jenkins""]",2
+0.01634936782444412,"[""aws"", ""jira""]",2
+0.016833793537760985,"[""aws"", ""kafka""]",2
+0.0567020297437388,"[""aws"", ""kubernetes""]",2
+0.013006830402557767,"[""aws"", ""leadership""]",2
+0.020854526958290945,"[""aws"", ""linux""]",2
+0.02528702223514024,"[""aws"", ""machine learning""]",2
+0.01017293997965412,"[""aws"", ""mentoring""]",2
+0.021556944242600396,"[""aws"", ""microservices""]",2
+0.014629656542169259,"[""aws"", ""microsoft azure""]",2
+0.01441166497117667,"[""aws"", ""mysql""]",2
+0.01874727510536259,"[""aws"", ""node.js""]",2
+0.029477304655331105,"[""aws"", ""nosql""]",2
+0.010512037978975925,"[""aws"", ""nosql databases""]",2
+0.015816499539795574,"[""aws"", ""open source frameworks""]",2
+0.011166012691953688,"[""aws"", ""open source rdbms""]",2
+0.01140822554861212,"[""aws"", ""people management""]",2
+0.015550065397471297,"[""aws"", ""problem solving""]",2
+0.012522404689240905,"[""aws"", ""problemsolving""]",2
+0.09003051881993897,"[""aws"", ""python""]",2
+0.010802693406966041,"[""aws"", ""rdbms""]",2
+0.02112096110061522,"[""aws"", ""react""]",2
+0.02317977038221189,"[""aws"", ""scala""]",2
+0.015356295112144553,"[""aws"", ""scrum""]",2
+0.010948021120961101,"[""aws"", ""security""]",2
+0.011238676548951219,"[""aws"", ""snowflake""]",2
+0.022404689240904906,"[""aws"", ""software development""]",2
+0.03730077992539844,"[""aws"", ""software engineering""]",2
+0.01601026982512232,"[""aws"", ""spark""]",2
+0.06355665358717241,"[""aws"", ""sql""]",2
+0.012473962117909219,"[""aws"", ""teamwork""]",2
+0.019595020103667104,"[""aws"", ""terraform""]",2
+0.010076054836990747,"[""aws"", ""troubleshooting""]",2
+0.026788741946422515,"[""aws"", ""typescript""]",2
+0.010972242406626944,"[""aws"", ""unit testing""]",2
+0.01702756382308773,"[""azure"", ""cloud computing""]",2
+0.01402412440052318,"[""azure"", ""communication""]",2
+0.015986048539456475,"[""azure"", ""devops""]",2
+0.017439325679407064,"[""azure"", ""docker""]",2
+0.025456571234801145,"[""azure"", ""gcp""]",2
+0.01179576611926561,"[""azure"", ""git""]",2
+0.024851039093155065,"[""azure"", ""java""]",2
+0.014920311970159377,"[""azure"", ""javascript""]",2
+0.01995833938865475,"[""azure"", ""kubernetes""]",2
+0.010415152836312551,"[""azure"", ""linux""]",2
+0.013491256115874631,"[""azure"", ""machine learning""]",2
+0.037446107639393496,"[""azure"", ""python""]",2
+0.010584701835973454,"[""azure"", ""software engineering""]",2
+0.0268371845177542,"[""azure"", ""sql""]",2
+0.010221382550985807,"[""bachelor's degree"", ""cloud computing""]",2
+0.01879571767669428,"[""bachelor's degree"", ""communication""]",2
+0.011335561691614591,"[""bachelor's degree"", ""communication skills""]",2
+0.015768056968463885,"[""bachelor's degree"", ""computer science""]",2
+0.010318267693649179,"[""bachelor's degree"", ""data analysis""]",2
+0.01879571767669428,"[""bachelor's degree"", ""java""]",2
+0.011553553262607178,"[""bachelor's degree"", ""javascript""]",2
+0.021363173957273652,"[""bachelor's degree"", ""master's degree""]",2
+0.01179576611926561,"[""bachelor's degree"", ""problem solving""]",2
+0.012522404689240905,"[""bachelor's degree"", ""project management""]",2
+0.02281645109722424,"[""bachelor's degree"", ""python""]",2
+0.011529331976941335,"[""bachelor's degree"", ""software development""]",2
+0.01603449111078816,"[""bachelor's degree"", ""software engineering""]",2
+0.017633095964733808,"[""bachelor's degree"", ""sql""]",2
+0.016131376253451533,"[""bash"", ""python""]",2
+0.01002761226565906,"[""bgp"", ""ospf""]",2
+0.01102068497795863,"[""big data"", ""machine learning""]",2
+0.013975681829191493,"[""big data"", ""python""]",2
+0.010802693406966041,"[""big data"", ""sql""]",2
+0.013079494259555298,"[""business intelligence"", ""data analysis""]",2
+0.014314779828513298,"[""business intelligence"", ""data visualization""]",2
+0.012449740832243376,"[""business intelligence"", ""python""]",2
+0.018311291963377416,"[""business intelligence"", ""sql""]",2
+0.010124497408322435,"[""business intelligence"", ""tableau""]",2
+0.0167853509664293,"[""c"", ""c++""]",2
+0.010269825122317493,"[""c"", ""python""]",2
+0.013685026401201375,"[""c#"", ""c++""]",2
+0.010463595407644237,"[""c#"", ""communication""]",2
+0.011505110691275492,"[""c#"", ""css""]",2
+0.013224821973550356,"[""c#"", ""git""]",2
+0.011238676548951219,"[""c#"", ""html""]",2
+0.01797219396405561,"[""c#"", ""java""]",2
+0.02443927723683573,"[""c#"", ""javascript""]",2
+0.01935280724700867,"[""c#"", ""python""]",2
+0.013854575400862278,"[""c#"", ""software development""]",2
+0.021242067528944437,"[""c#"", ""sql""]",2
+0.011335561691614591,"[""c#"", ""sql server""]",2
+0.01002761226565906,"[""c++"", ""communication""]",2
+0.01179576611926561,"[""c++"", ""computer science""]",2
+0.01148088940560965,"[""c++"", ""git""]",2
+0.030470377367630672,"[""c++"", ""java""]",2
+0.02005522453131812,"[""c++"", ""linux""]",2
+0.010851135978297729,"[""c++"", ""machine learning""]",2
+0.0414910623455893,"[""c++"", ""python""]",2
+0.017463546965072907,"[""c++"", ""software development""]",2
+0.015210967398149493,"[""c++"", ""software engineering""]",2
+0.013830354115196435,"[""c++"", ""sql""]",2
+0.010366710264980865,"[""c/c++"", ""python""]",2
+0.010197161265319964,"[""cassandra"", ""java""]",2
+0.010972242406626944,"[""cassandra"", ""python""]",2
+0.011384004262946277,"[""change management"", ""project management""]",2
+0.016155597539117376,"[""ci/cd"", ""devops""]",2
+0.010826914692631884,"[""ci/cd"", ""docker""]",2
+0.012740396260233494,"[""ci/cd"", ""java""]",2
+0.011650438405270552,"[""ci/cd"", ""kubernetes""]",2
+0.01935280724700867,"[""ci/cd"", ""python""]",2
+0.01865038996269922,"[""cloud computing"", ""communication""]",2
+0.01063314440730514,"[""cloud computing"", ""data analysis""]",2
+0.01680957225209514,"[""cloud computing"", ""devops""]",2
+0.02034587995930824,"[""cloud computing"", ""docker""]",2
+0.015768056968463885,"[""cloud computing"", ""go""]",2
+0.03630770721309887,"[""cloud computing"", ""java""]",2
+0.01719711282274863,"[""cloud computing"", ""javascript""]",2
+0.022550016954899967,"[""cloud computing"", ""kubernetes""]",2
+0.010003390979993218,"[""cloud computing"", ""linux""]",2
+0.02058809281596667,"[""cloud computing"", ""machine learning""]",2
+0.012909945259894395,"[""cloud computing"", ""microservices""]",2
+0.016591580681102554,"[""cloud computing"", ""nosql""]",2
+0.010197161265319964,"[""cloud computing"", ""people management""]",2
+0.013079494259555298,"[""cloud computing"", ""problem solving""]",2
+0.04308966719953495,"[""cloud computing"", ""python""]",2
+0.013055272973889455,"[""cloud computing"", ""scala""]",2
+0.015840720825461417,"[""cloud computing"", ""software development""]",2
+0.0229617788112193,"[""cloud computing"", ""software engineering""]",2
+0.010318267693649179,"[""cloud computing"", ""spark""]",2
+0.033716029646853655,"[""cloud computing"", ""sql""]",2
+0.010826914692631884,"[""cloud computing"", ""typescript""]",2
+0.04892699704500315,"[""collaboration"", ""communication""]",2
+0.014290558542847455,"[""collaboration"", ""data analysis""]",2
+0.014290558542847455,"[""collaboration"", ""java""]",2
+0.010608923121639297,"[""collaboration"", ""javascript""]",2
+0.018238628106379887,"[""collaboration"", ""leadership""]",2
+0.02557767766313036,"[""collaboration"", ""problem solving""]",2
+0.021072518529283536,"[""collaboration"", ""problemsolving""]",2
+0.017584653393402122,"[""collaboration"", ""project management""]",2
+0.022913336239887613,"[""collaboration"", ""python""]",2
+0.012982609116891924,"[""collaboration"", ""software development""]",2
+0.012861502688562709,"[""collaboration"", ""software engineering""]",2
+0.017705759821731337,"[""collaboration"", ""sql""]",2
+0.017463546965072907,"[""collaboration"", ""teamwork""]",2
+0.011965315118926513,"[""collaboration"", ""troubleshooting""]",2
+0.019934118102988906,"[""communication"", ""computer science""]",2
+0.013515477401540474,"[""communication"", ""critical thinking""]",2
+0.012909945259894395,"[""communication"", ""customer service""]",2
+0.03381291478951703,"[""communication"", ""data analysis""]",2
+0.010003390979993218,"[""communication"", ""data analytics""]",2
+0.010875357263963572,"[""communication"", ""data management""]",2
+0.01002761226565906,"[""communication"", ""data modeling""]",2
+0.011238676548951219,"[""communication"", ""data science""]",2
+0.016664244538100084,"[""communication"", ""data visualization""]",2
+0.013878796686528121,"[""communication"", ""devops""]",2
+0.010681586978636826,"[""communication"", ""docker""]",2
+0.01518674611248365,"[""communication"", ""documentation""]",2
+0.011262897834617062,"[""communication"", ""git""]",2
+0.011432446834277963,"[""communication"", ""innovation""]",2
+0.013103715545221141,"[""communication"", ""interpersonal skills""]",2
+0.02598943951944969,"[""communication"", ""java""]",2
+0.01874727510536259,"[""communication"", ""javascript""]",2
+0.012207527975584944,"[""communication"", ""kubernetes""]",2
+0.043719420626846875,"[""communication"", ""leadership""]",2
+0.011892651261928983,"[""communication"", ""linux""]",2
+0.019498134961003732,"[""communication"", ""machine learning""]",2
+0.015356295112144553,"[""communication"", ""mentoring""]",2
+0.010463595407644237,"[""communication"", ""networking""]",2
+0.054691663033473815,"[""communication"", ""problem solving""]",2
+0.046722860049411424,"[""communication"", ""problemsolving""]",2
+0.04774015404737683,"[""communication"", ""project management""]",2
+0.041273070774596715,"[""communication"", ""python""]",2
+0.011044906263624473,"[""communication"", ""reporting""]",2
+0.012280191832582473,"[""communication"", ""risk management""]",2
+0.010366710264980865,"[""communication"", ""security""]",2
+0.02565034152012789,"[""communication"", ""software development""]",2
+0.02102407595795185,"[""communication"", ""software engineering""]",2
+0.040376883204960516,"[""communication"", ""sql""]",2
+0.011166012691953688,"[""communication"", ""tableau""]",2
+0.05108269146926319,"[""communication"", ""teamwork""]",2
+0.011698880976602238,"[""communication"", ""testing""]",2
+0.022453131812236595,"[""communication"", ""time management""]",2
+0.027176282517076007,"[""communication"", ""troubleshooting""]",2
+0.010197161265319964,"[""communication"", ""unit testing""]",2
+0.013515477401540474,"[""communication skills"", ""computer science""]",2
+0.016906457394758514,"[""communication skills"", ""data analysis""]",2
+0.015089860969820278,"[""communication skills"", ""interpersonal skills""]",2
+0.01441166497117667,"[""communication skills"", ""java""]",2
+0.010826914692631884,"[""communication skills"", ""javascript""]",2
+0.010124497408322435,"[""communication skills"", ""machine learning""]",2
+0.011311340405948748,"[""communication skills"", ""organizational skills""]",2
+0.01017293997965412,"[""communication skills"", ""presentation skills""]",2
+0.018287070677711573,"[""communication skills"", ""problem solving""]",2
+0.013103715545221141,"[""communication skills"", ""problemsolving""]",2
+0.02359153223853122,"[""communication skills"", ""problemsolving skills""]",2
+0.02211403381291479,"[""communication skills"", ""project management""]",2
+0.025480792520466988,"[""communication skills"", ""python""]",2
+0.011723102262268081,"[""communication skills"", ""software development""]",2
+0.023567310952865378,"[""communication skills"", ""sql""]",2
+0.021290510100276123,"[""communication skills"", ""teamwork""]",2
+0.01010027612265659,"[""communication skills"", ""time management""]",2
+0.01593760596812479,"[""communication skills"", ""troubleshooting""]",2
+0.0134185922588771,"[""computer engineering"", ""computer science""]",2
+0.012909945259894395,"[""computer science"", ""electrical engineering""]",2
+0.021774935813592987,"[""computer science"", ""engineering""]",2
+0.01024560383665165,"[""computer science"", ""information systems""]",2
+0.012861502688562709,"[""computer science"", ""information technology""]",2
+0.016204040110449063,"[""computer science"", ""java""]",2
+0.011117570120622002,"[""computer science"", ""machine learning""]",2
+0.011384004262946277,"[""computer science"", ""mathematics""]",2
+0.010221382550985807,"[""computer science"", ""problem solving""]",2
+0.012595068546238434,"[""computer science"", ""project management""]",2
+0.028193576515041417,"[""computer science"", ""python""]",2
+0.016736908395097613,"[""computer science"", ""software development""]",2
+0.021145182386281065,"[""computer science"", ""software engineering""]",2
+0.018383955820374945,"[""computer science"", ""sql""]",2
+0.01002761226565906,"[""computer science"", ""troubleshooting""]",2
+0.010003390979993218,"[""computer vision"", ""python""]",2
+0.022332025383907377,"[""confluence"", ""jira""]",2
+0.010390931550646708,"[""continuous integration"", ""java""]",2
+0.010705808264302669,"[""continuous integration"", ""python""]",2
+0.011432446834277963,"[""critical thinking"", ""problem solving""]",2
+0.012837281402896866,"[""css"", ""git""]",2
+0.0420481519159037,"[""css"", ""html""]",2
+0.018044857821053143,"[""css"", ""java""]",2
+0.043065445913869106,"[""css"", ""javascript""]",2
+0.012837281402896866,"[""css"", ""python""]",2
+0.014702320399166788,"[""css"", ""react""]",2
+0.0171244489657511,"[""css"", ""sql""]",2
+0.010730029549968512,"[""css"", ""typescript""]",2
+0.01056048055030761,"[""customer service"", ""troubleshooting""]",2
+0.016761129680763456,"[""data analysis"", ""data management""]",2
+0.012473962117909219,"[""data analysis"", ""data mining""]",2
+0.0134185922588771,"[""data analysis"", ""data modeling""]",2
+0.012449740832243376,"[""data analysis"", ""data science""]",2
+0.03131812236593518,"[""data analysis"", ""data visualization""]",2
+0.01109334883495616,"[""data analysis"", ""data warehousing""]",2
+0.011529331976941335,"[""data analysis"", ""java""]",2
+0.011601995833938866,"[""data analysis"", ""leadership""]",2
+0.019449692389672042,"[""data analysis"", ""machine learning""]",2
+0.014072566971854866,"[""data analysis"", ""power bi""]",2
+0.022162476384246475,"[""data analysis"", ""problem solving""]",2
+0.01271617497456765,"[""data analysis"", ""problemsolving""]",2
+0.023300876810541105,"[""data analysis"", ""project management""]",2
+0.03710700964007169,"[""data analysis"", ""python""]",2
+0.016155597539117376,"[""data analysis"", ""r""]",2
+0.013588141258538003,"[""data analysis"", ""reporting""]",2
+0.010076054836990747,"[""data analysis"", ""software development""]",2
+0.04422806762582958,"[""data analysis"", ""sql""]",2
+0.010948021120961101,"[""data analysis"", ""statistics""]",2
+0.02005522453131812,"[""data analysis"", ""tableau""]",2
+0.016930678680424357,"[""data analysis"", ""teamwork""]",2
+0.013321707116213728,"[""data analytics"", ""data visualization""]",2
+0.012813060117231023,"[""data analytics"", ""machine learning""]",2
+0.018819938962360123,"[""data analytics"", ""python""]",2
+0.02073342052996173,"[""data analytics"", ""sql""]",2
+0.010269825122317493,"[""data analytics"", ""tableau""]",2
+0.012595068546238434,"[""data engineering"", ""machine learning""]",2
+0.023761081238192122,"[""data engineering"", ""python""]",2
+0.010730029549968512,"[""data engineering"", ""spark""]",2
+0.021290510100276123,"[""data engineering"", ""sql""]",2
+0.010608923121639297,"[""data governance"", ""python""]",2
+0.014968754541491063,"[""data governance"", ""sql""]",2
+0.01317637940221867,"[""data integration"", ""sql""]",2
+0.012595068546238434,"[""data management"", ""data visualization""]",2
+0.01179576611926561,"[""data management"", ""python""]",2
+0.014217894685849925,"[""data management"", ""sql""]",2
+0.014968754541491063,"[""data mining"", ""data visualization""]",2
+0.012159085404253258,"[""data mining"", ""machine learning""]",2
+0.0134185922588771,"[""data mining"", ""python""]",2
+0.015356295112144553,"[""data mining"", ""sql""]",2
+0.012473962117909219,"[""data modeling"", ""data visualization""]",2
+0.013079494259555298,"[""data modeling"", ""data warehousing""]",2
+0.01833551324904326,"[""data modeling"", ""python""]",2
+0.02412440052317977,"[""data modeling"", ""sql""]",2
+0.013321707116213728,"[""data pipelines"", ""python""]",2
+0.011505110691275492,"[""data quality"", ""sql""]",2
+0.013224821973550356,"[""data science"", ""data visualization""]",2
+0.025601898948796203,"[""data science"", ""machine learning""]",2
+0.028556895800029066,"[""data science"", ""python""]",2
+0.011989536404592356,"[""data science"", ""r""]",2
+0.022307804098241533,"[""data science"", ""sql""]",2
+0.010318267693649179,"[""data science"", ""statistics""]",2
+0.011723102262268081,"[""data visualization"", ""data warehousing""]",2
+0.019449692389672042,"[""data visualization"", ""machine learning""]",2
+0.013927239257859807,"[""data visualization"", ""power bi""]",2
+0.010366710264980865,"[""data visualization"", ""problem solving""]",2
+0.010705808264302669,"[""data visualization"", ""project management""]",2
+0.03105168822361091,"[""data visualization"", ""python""]",2
+0.017245555394080316,"[""data visualization"", ""r""]",2
+0.0360412730707746,"[""data visualization"", ""sql""]",2
+0.02218669766991232,"[""data visualization"", ""tableau""]",2
+0.010608923121639297,"[""data warehousing"", ""machine learning""]",2
+0.01840817710604079,"[""data warehousing"", ""python""]",2
+0.02274378724022671,"[""data warehousing"", ""sql""]",2
+0.011674659690936395,"[""deep learning"", ""machine learning""]",2
+0.011432446834277963,"[""deep learning"", ""python""]",2
+0.019328585961342827,"[""devops"", ""docker""]",2
+0.01748776825073875,"[""devops"", ""git""]",2
+0.0243666133798382,"[""devops"", ""java""]",2
+0.014314779828513298,"[""devops"", ""javascript""]",2
+0.015307852540812867,"[""devops"", ""jenkins""]",2
+0.011577774548273021,"[""devops"", ""jira""]",2
+0.02264690209756334,"[""devops"", ""kubernetes""]",2
+0.014702320399166788,"[""devops"", ""linux""]",2
+0.011069127549290316,"[""devops"", ""machine learning""]",2
+0.01186842997626314,"[""devops"", ""microservices""]",2
+0.036404592355762246,"[""devops"", ""python""]",2
+0.010148718693988278,"[""devops"", ""scrum""]",2
+0.014242115971515769,"[""devops"", ""software development""]",2
+0.016058712396454004,"[""devops"", ""software engineering""]",2
+0.021605386813932082,"[""devops"", ""sql""]",2
+0.012280191832582473,"[""devops"", ""terraform""]",2
+0.012449740832243376,"[""dhcp"", ""dns""]",2
+0.012134864118587415,"[""distributed systems"", ""java""]",2
+0.010536259264641768,"[""distributed systems"", ""kubernetes""]",2
+0.011674659690936395,"[""distributed systems"", ""python""]",2
+0.01395146054352565,"[""docker"", ""gcp""]",2
+0.021411616528605338,"[""docker"", ""git""]",2
+0.028460010657365694,"[""docker"", ""go""]",2
+0.04832146490335707,"[""docker"", ""java""]",2
+0.02829046165770479,"[""docker"", ""javascript""]",2
+0.019328585961342827,"[""docker"", ""jenkins""]",2
+0.010681586978636826,"[""docker"", ""jira""]",2
+0.010826914692631884,"[""docker"", ""kafka""]",2
+0.07181611199922491,"[""docker"", ""kubernetes""]",2
+0.015453180254807925,"[""docker"", ""linux""]",2
+0.010221382550985807,"[""docker"", ""machine learning""]",2
+0.016397810395775807,"[""docker"", ""microservices""]",2
+0.013055272973889455,"[""docker"", ""node.js""]",2
+0.020006781959986435,"[""docker"", ""nosql""]",2
+0.01063314440730514,"[""docker"", ""nosql databases""]",2
+0.011941093833260669,"[""docker"", ""open source frameworks""]",2
+0.011190233977619531,"[""docker"", ""open source rdbms""]",2
+0.05626604660175362,"[""docker"", ""python""]",2
+0.014896090684493534,"[""docker"", ""react""]",2
+0.012280191832582473,"[""docker"", ""scala""]",2
+0.012764617545899337,"[""docker"", ""software development""]",2
+0.02359153223853122,"[""docker"", ""software engineering""]",2
+0.040473768347623895,"[""docker"", ""sql""]",2
+0.015840720825461417,"[""docker"", ""terraform""]",2
+0.020515428958969142,"[""docker"", ""typescript""]",2
+0.012086421547255729,"[""documentation"", ""troubleshooting""]",2
+0.01002761226565906,"[""engineering"", ""python""]",2
+0.012062200261589886,"[""etl"", ""python""]",2
+0.016325146538778278,"[""etl"", ""sql""]",2
+0.010657365692970983,"[""gcp"", ""go""]",2
+0.018601947391367533,"[""gcp"", ""java""]",2
+0.010318267693649179,"[""gcp"", ""javascript""]",2
+0.01574383568279804,"[""gcp"", ""kubernetes""]",2
+0.025238579663808554,"[""gcp"", ""python""]",2
+0.017390883108075378,"[""gcp"", ""sql""]",2
+0.01240129826091169,"[""git"", ""html""]",2
+0.027757593373056243,"[""git"", ""java""]",2
+0.024463498522501573,"[""git"", ""javascript""]",2
+0.020515428958969142,"[""git"", ""jenkins""]",2
+0.021169403671946908,"[""git"", ""jira""]",2
+0.017172891537082787,"[""git"", ""kubernetes""]",2
+0.017366661822409535,"[""git"", ""linux""]",2
+0.03231119507823475,"[""git"", ""python""]",2
+0.011335561691614591,"[""git"", ""react""]",2
+0.01109334883495616,"[""git"", ""scrum""]",2
+0.011747323547933924,"[""git"", ""software development""]",2
+0.012231749261250787,"[""git"", ""software engineering""]",2
+0.024075957951848085,"[""git"", ""sql""]",2
+0.010318267693649179,"[""git"", ""unit testing""]",2
+0.038027418495373735,"[""go"", ""java""]",2
+0.019982560674320592,"[""go"", ""javascript""]",2
+0.030761032795620792,"[""go"", ""kubernetes""]",2
+0.011941093833260669,"[""go"", ""nosql""]",2
+0.012425519546577533,"[""go"", ""open source frameworks""]",2
+0.01010027612265659,"[""go"", ""open source rdbms""]",2
+0.04500314876713656,"[""go"", ""python""]",2
+0.014774984256164317,"[""go"", ""scala""]",2
+0.01797219396405561,"[""go"", ""software engineering""]",2
+0.027612265659061185,"[""go"", ""sql""]",2
+0.01625248268178075,"[""go"", ""typescript""]",2
+0.010148718693988278,"[""google cloud"", ""python""]",2
+0.012667732403235963,"[""hadoop"", ""hive""]",2
+0.01574383568279804,"[""hadoop"", ""java""]",2
+0.012377076975245847,"[""hadoop"", ""kafka""]",2
+0.011384004262946277,"[""hadoop"", ""machine learning""]",2
+0.01179576611926561,"[""hadoop"", ""nosql""]",2
+0.023300876810541105,"[""hadoop"", ""python""]",2
+0.012377076975245847,"[""hadoop"", ""scala""]",2
+0.019304364675676984,"[""hadoop"", ""spark""]",2
+0.018311291963377416,"[""hadoop"", ""sql""]",2
+0.013442813544542945,"[""hive"", ""python""]",2
+0.011044906263624473,"[""hive"", ""spark""]",2
+0.019909896817323063,"[""html"", ""java""]",2
+0.043138109770866635,"[""html"", ""javascript""]",2
+0.014629656542169259,"[""html"", ""python""]",2
+0.013806132829530592,"[""html"", ""react""]",2
+0.01957079881800126,"[""html"", ""sql""]",2
+0.010390931550646708,"[""html"", ""typescript""]",2
+0.01179576611926561,"[""html/css"", ""java""]",2
+0.012909945259894395,"[""html/css"", ""javascript""]",2
+0.01024560383665165,"[""html/css"", ""python""]",2
+0.011069127549290316,"[""html/css"", ""sql""]",2
+0.011771544833599767,"[""html/css"", ""typescript""]",2
+0.01186842997626314,"[""html5"", ""javascript""]",2
+0.010657365692970983,"[""integration testing"", ""unit testing""]",2
+0.056484038172746207,"[""java"", ""javascript""]",2
+0.02221091895557816,"[""java"", ""jenkins""]",2
+0.016591580681102554,"[""java"", ""jira""]",2
+0.02056387153030083,"[""java"", ""kafka""]",2
+0.05004117618563193,"[""java"", ""kubernetes""]",2
+0.011916872547594826,"[""java"", ""leadership""]",2
+0.028024027515380516,"[""java"", ""linux""]",2
+0.02628009494743981,"[""java"", ""machine learning""]",2
+0.011190233977619531,"[""java"", ""mentoring""]",2
+0.02511747323547934,"[""java"", ""microservices""]",2
+0.013006830402557767,"[""java"", ""microsoft azure""]",2
+0.015889163396793103,"[""java"", ""mysql""]",2
+0.01557428668313714,"[""java"", ""node.js""]",2
+0.030930581795281693,"[""java"", ""nosql""]",2
+0.013467034830208788,"[""java"", ""nosql databases""]",2
+0.016591580681102554,"[""java"", ""open source frameworks""]",2
+0.013152158116552827,"[""java"", ""open source rdbms""]",2
+0.013830354115196435,"[""java"", ""oracle""]",2
+0.010705808264302669,"[""java"", ""people management""]",2
+0.016761129680763456,"[""java"", ""problem solving""]",2
+0.013370149687545414,"[""java"", ""problemsolving""]",2
+0.10611345250205881,"[""java"", ""python""]",2
+0.01186842997626314,"[""java"", ""rdbms""]",2
+0.01971612653199632,"[""java"", ""react""]",2
+0.010778472121300198,"[""java"", ""rest""]",2
+0.034030906360509615,"[""java"", ""scala""]",2
+0.016518916824105022,"[""java"", ""scrum""]",2
+0.01002761226565906,"[""java"", ""software design""]",2
+0.03194787579324711,"[""java"", ""software development""]",2
+0.04224192220123044,"[""java"", ""software engineering""]",2
+0.018141742963716515,"[""java"", ""spark""]",2
+0.010899578549629415,"[""java"", ""spring""]",2
+0.014605435256503416,"[""java"", ""spring boot""]",2
+0.07920360412730708,"[""java"", ""sql""]",2
+0.014532771399505887,"[""java"", ""teamwork""]",2
+0.010269825122317493,"[""java"", ""testing""]",2
+0.011335561691614591,"[""java"", ""troubleshooting""]",2
+0.024148621808845614,"[""java"", ""typescript""]",2
+0.017100227680085258,"[""java"", ""unit testing""]",2
+0.010076054836990747,"[""java"", ""unix""]",2
+0.010681586978636826,"[""java"", ""xml""]",2
+0.010536259264641768,"[""javascript"", ""jenkins""]",2
+0.010512037978975925,"[""javascript"", ""jira""]",2
+0.013442813544542945,"[""javascript"", ""jquery""]",2
+0.010681586978636826,"[""javascript"", ""json""]",2
+0.025480792520466988,"[""javascript"", ""kubernetes""]",2
+0.013588141258538003,"[""javascript"", ""linux""]",2
+0.012280191832582473,"[""javascript"", ""microservices""]",2
+0.012449740832243376,"[""javascript"", ""mysql""]",2
+0.015525844111805454,"[""javascript"", ""node.js""]",2
+0.013903017972193964,"[""javascript"", ""nosql""]",2
+0.011335561691614591,"[""javascript"", ""problem solving""]",2
+0.010730029549968512,"[""javascript"", ""problemsolving""]",2
+0.04853945647434966,"[""javascript"", ""python""]",2
+0.02935619822700189,"[""javascript"", ""react""]",2
+0.010318267693649179,"[""javascript"", ""rest""]",2
+0.01264351111757012,"[""javascript"", ""scrum""]",2
+0.018723053819696748,"[""javascript"", ""software development""]",2
+0.02327665552487526,"[""javascript"", ""software engineering""]",2
+0.04616577047909703,"[""javascript"", ""sql""]",2
+0.010657365692970983,"[""javascript"", ""teamwork""]",2
+0.010439374121978394,"[""javascript"", ""troubleshooting""]",2
+0.034927093930145814,"[""javascript"", ""typescript""]",2
+0.013612362544203846,"[""javascript"", ""unit testing""]",2
+0.011311340405948748,"[""javascript"", ""xml""]",2
+0.011238676548951219,"[""jenkins"", ""jira""]",2
+0.017511989536404593,"[""jenkins"", ""kubernetes""]",2
+0.010851135978297729,"[""jenkins"", ""linux""]",2
+0.02143583781427118,"[""jenkins"", ""python""]",2
+0.01395146054352565,"[""jenkins"", ""sql""]",2
+0.010415152836312551,"[""jenkins"", ""terraform""]",2
+0.010415152836312551,"[""jira"", ""kubernetes""]",2
+0.010923799835295258,"[""jira"", ""linux""]",2
+0.018214406820714044,"[""jira"", ""python""]",2
+0.010487816693310082,"[""jira"", ""scrum""]",2
+0.01656735939543671,"[""jira"", ""sql""]",2
+0.012110642832921572,"[""json"", ""xml""]",2
+0.013854575400862278,"[""kafka"", ""kubernetes""]",2
+0.010463595407644237,"[""kafka"", ""nosql""]",2
+0.021556944242600396,"[""kafka"", ""python""]",2
+0.010197161265319964,"[""kafka"", ""scala""]",2
+0.013127936830886984,"[""kafka"", ""spark""]",2
+0.015695393111466355,"[""kafka"", ""sql""]",2
+0.01162621711960471,"[""kanban"", ""scrum""]",2
+0.017172891537082787,"[""kubernetes"", ""linux""]",2
+0.01063314440730514,"[""kubernetes"", ""machine learning""]",2
+0.018165964249382358,"[""kubernetes"", ""microservices""]",2
+0.011965315118926513,"[""kubernetes"", ""node.js""]",2
+0.02073342052996173,"[""kubernetes"", ""nosql""]",2
+0.010851135978297729,"[""kubernetes"", ""nosql databases""]",2
+0.011674659690936395,"[""kubernetes"", ""open source frameworks""]",2
+0.010948021120961101,"[""kubernetes"", ""open source rdbms""]",2
+0.05873661773966962,"[""kubernetes"", ""python""]",2
+0.013975681829191493,"[""kubernetes"", ""react""]",2
+0.012352855689580004,"[""kubernetes"", ""scala""]",2
+0.01317637940221867,"[""kubernetes"", ""software development""]",2
+0.025020588092815967,"[""kubernetes"", ""software engineering""]",2
+0.04040110449062636,"[""kubernetes"", ""sql""]",2
+0.019207479533013612,"[""kubernetes"", ""terraform""]",2
+0.019619241389332947,"[""kubernetes"", ""typescript""]",2
+0.013612362544203846,"[""leadership"", ""mentoring""]",2
+0.022695344668895025,"[""leadership"", ""problem solving""]",2
+0.016664244538100084,"[""leadership"", ""problemsolving""]",2
+0.02325243423920942,"[""leadership"", ""project management""]",2
+0.01649469553843918,"[""leadership"", ""python""]",2
+0.011819987404931454,"[""leadership"", ""software development""]",2
+0.012207527975584944,"[""leadership"", ""software engineering""]",2
+0.014048345686189023,"[""leadership"", ""sql""]",2
+0.0204912076733033,"[""leadership"", ""teamwork""]",2
+0.03902049120767331,"[""linux"", ""python""]",2
+0.014484328828174199,"[""linux"", ""software development""]",2
+0.012304413118248316,"[""linux"", ""software engineering""]",2
+0.01981301167465969,"[""linux"", ""sql""]",2
+0.0121833066899191,"[""linux"", ""troubleshooting""]",2
+0.012546625974906748,"[""linux"", ""unix""]",2
+0.02642542266143487,"[""linux"", ""windows""]",2
+0.011117570120622002,"[""machine learning"", ""problem solving""]",2
+0.05963280530930582,"[""machine learning"", ""python""]",2
+0.012377076975245847,"[""machine learning"", ""pytorch""]",2
+0.0157196143971322,"[""machine learning"", ""r""]",2
+0.012958387831226081,"[""machine learning"", ""scala""]",2
+0.013127936830886984,"[""machine learning"", ""software development""]",2
+0.016543138109770865,"[""machine learning"", ""software engineering""]",2
+0.014096788257520709,"[""machine learning"", ""spark""]",2
+0.03417623407450467,"[""machine learning"", ""sql""]",2
+0.011141791406287845,"[""machine learning"", ""statistics""]",2
+0.011311340405948748,"[""machine learning"", ""tableau""]",2
+0.014290558542847455,"[""machine learning"", ""tensorflow""]",2
+0.010003390979993218,"[""master's degree"", ""python""]",2
+0.010197161265319964,"[""matlab"", ""python""]",2
+0.011941093833260669,"[""mentoring"", ""python""]",2
+0.01809330039238483,"[""microservices"", ""python""]",2
+0.011456668119943806,"[""microservices"", ""software engineering""]",2
+0.016397810395775807,"[""microservices"", ""sql""]",2
+0.014217894685849925,"[""microsoft azure"", ""python""]",2
+0.011069127549290316,"[""microsoft azure"", ""sql""]",2
+0.010608923121639297,"[""mongodb"", ""python""]",2
+0.01797219396405561,"[""mysql"", ""python""]",2
+0.013006830402557767,"[""mysql"", ""sql""]",2
+0.01240129826091169,"[""networking"", ""troubleshooting""]",2
+0.015889163396793103,"[""node.js"", ""python""]",2
+0.01140822554861212,"[""node.js"", ""react""]",2
+0.012958387831226081,"[""node.js"", ""sql""]",2
+0.010003390979993218,"[""node.js"", ""typescript""]",2
+0.033401152933197696,"[""nosql"", ""python""]",2
+0.010730029549968512,"[""nosql"", ""rdbms""]",2
+0.012619289831904277,"[""nosql"", ""scala""]",2
+0.011577774548273021,"[""nosql"", ""software engineering""]",2
+0.010851135978297729,"[""nosql"", ""spark""]",2
+0.037034345783074164,"[""nosql"", ""sql""]",2
+0.013612362544203846,"[""nosql databases"", ""python""]",2
+0.011844208690597297,"[""nosql databases"", ""sql""]",2
+0.014896090684493534,"[""open source frameworks"", ""python""]",2
+0.011044906263624473,"[""open source frameworks"", ""software engineering""]",2
+0.013854575400862278,"[""open source frameworks"", ""sql""]",2
+0.01303105168822361,"[""open source rdbms"", ""python""]",2
+0.01232863440391416,"[""open source rdbms"", ""sql""]",2
+0.015913384682458946,"[""oracle"", ""sql""]",2
+0.010826914692631884,"[""postgresql"", ""python""]",2
+0.013660805115535532,"[""power bi"", ""python""]",2
+0.020370101244974084,"[""power bi"", ""sql""]",2
+0.015889163396793103,"[""power bi"", ""tableau""]",2
+0.013854575400862278,"[""powershell"", ""python""]",2
+0.024172843094511457,"[""problem solving"", ""project management""]",2
+0.024536162379499103,"[""problem solving"", ""python""]",2
+0.017511989536404593,"[""problem solving"", ""software development""]",2
+0.01533207382647871,"[""problem solving"", ""software engineering""]",2
+0.024705711379160007,"[""problem solving"", ""sql""]",2
+0.02988906651165044,"[""problem solving"", ""teamwork""]",2
+0.014920311970159377,"[""problem solving"", ""time management""]",2
+0.015961827253790632,"[""problem solving"", ""troubleshooting""]",2
+0.016664244538100084,"[""problemsolving"", ""project management""]",2
+0.01981301167465969,"[""problemsolving"", ""python""]",2
+0.011238676548951219,"[""problemsolving"", ""software development""]",2
+0.010003390979993218,"[""problemsolving"", ""software engineering""]",2
+0.018044857821053143,"[""problemsolving"", ""sql""]",2
+0.02635275880443734,"[""problemsolving"", ""teamwork""]",2
+0.010366710264980865,"[""problemsolving"", ""time management""]",2
+0.015550065397471297,"[""problemsolving"", ""troubleshooting""]",2
+0.018771496391028437,"[""project management"", ""python""]",2
+0.013370149687545414,"[""project management"", ""risk management""]",2
+0.013781911543864747,"[""project management"", ""software development""]",2
+0.02334931938187279,"[""project management"", ""sql""]",2
+0.021072518529283536,"[""project management"", ""teamwork""]",2
+0.013442813544542945,"[""project management"", ""time management""]",2
+0.016397810395775807,"[""project management"", ""troubleshooting""]",2
+0.014581213970837573,"[""python"", ""pytorch""]",2
+0.034103570217507144,"[""python"", ""r""]",2
+0.01148088940560965,"[""python"", ""rdbms""]",2
+0.017221334108414473,"[""python"", ""react""]",2
+0.01148088940560965,"[""python"", ""ruby""]",2
+0.037203894782735066,"[""python"", ""scala""]",2
+0.015017197112822749,"[""python"", ""scrum""]",2
+0.01232863440391416,"[""python"", ""security""]",2
+0.017463546965072907,"[""python"", ""snowflake""]",2
+0.033231603933536795,"[""python"", ""software development""]",2
+0.04553601705178511,"[""python"", ""software engineering""]",2
+0.028774887371021653,"[""python"", ""spark""]",2
+0.11601995833938865,"[""python"", ""sql""]",2
+0.015356295112144553,"[""python"", ""statistics""]",2
+0.02628009494743981,"[""python"", ""tableau""]",2
+0.021556944242600396,"[""python"", ""teamwork""]",2
+0.01656735939543671,"[""python"", ""tensorflow""]",2
+0.020684977958630044,"[""python"", ""terraform""]",2
+0.01056048055030761,"[""python"", ""testing""]",2
+0.01634936782444412,"[""python"", ""troubleshooting""]",2
+0.022768008525892554,"[""python"", ""typescript""]",2
+0.014266337257181612,"[""python"", ""unit testing""]",2
+0.010487816693310082,"[""python"", ""unix""]",2
+0.012958387831226081,"[""python"", ""windows""]",2
+0.01455699268517173,"[""pytorch"", ""tensorflow""]",2
+0.027248946374073536,"[""r"", ""sql""]",2
+0.016300925253112435,"[""r"", ""tableau""]",2
+0.011190233977619531,"[""rdbms"", ""sql""]",2
+0.010802693406966041,"[""react"", ""software engineering""]",2
+0.013152158116552827,"[""react"", ""sql""]",2
+0.018553504820035847,"[""react"", ""typescript""]",2
+0.011190233977619531,"[""reporting"", ""sql""]",2
+0.015671171825800512,"[""scala"", ""spark""]",2
+0.024560383665164946,"[""scala"", ""sql""]",2
+0.016325146538778278,"[""scrum"", ""sql""]",2
+0.01472654168483263,"[""snowflake"", ""sql""]",2
+0.013394370973211257,"[""software design"", ""software development""]",2
+0.02073342052996173,"[""software development"", ""software engineering""]",2
+0.011650438405270552,"[""software development"", ""software testing""]",2
+0.02133895267160781,"[""software development"", ""sql""]",2
+0.013152158116552827,"[""software development"", ""teamwork""]",2
+0.012522404689240905,"[""software development"", ""testing""]",2
+0.010439374121978394,"[""software development"", ""troubleshooting""]",2
+0.028363125514702322,"[""software engineering"", ""sql""]",2
+0.011214455263285376,"[""software engineering"", ""teamwork""]",2
+0.016664244538100084,"[""software engineering"", ""typescript""]",2
+0.020176330959647337,"[""spark"", ""sql""]",2
+0.0134185922588771,"[""sql"", ""statistics""]",2
+0.03163299907959115,"[""sql"", ""tableau""]",2
+0.02080608438695926,"[""sql"", ""teamwork""]",2
+0.013781911543864747,"[""sql"", ""troubleshooting""]",2
+0.020006781959986435,"[""sql"", ""typescript""]",2
+0.014363222399844984,"[""sql"", ""unit testing""]",2
+0.010584701835973454,"[""sql"", ""xml""]",2
+0.01603449111078816,"[""teamwork"", ""time management""]",2
+0.014605435256503416,"[""teamwork"", ""troubleshooting""]",2
+0.020757641815627573,"[""verbal communication"", ""written communication""]",2
+0.012837281402896866,"[""agile"", ""aws"", ""azure""]",3
+0.015525844111805454,"[""agile"", ""aws"", ""cloud computing""]",3
+0.019255922104345298,"[""agile"", ""aws"", ""docker""]",3
+0.010366710264980865,"[""agile"", ""aws"", ""gcp""]",3
+0.013467034830208788,"[""agile"", ""aws"", ""go""]",3
+0.02918664922734099,"[""agile"", ""aws"", ""java""]",3
+0.014508550113840042,"[""agile"", ""aws"", ""javascript""]",3
+0.018771496391028437,"[""agile"", ""aws"", ""kubernetes""]",3
+0.01601026982512232,"[""agile"", ""aws"", ""nosql""]",3
+0.030082836796977184,"[""agile"", ""aws"", ""python""]",3
+0.01109334883495616,"[""agile"", ""aws"", ""scala""]",3
+0.014581213970837573,"[""agile"", ""aws"", ""software engineering""]",3
+0.025868333091120476,"[""agile"", ""aws"", ""sql""]",3
+0.010051833551324904,"[""agile"", ""azure"", ""python""]",3
+0.014072566971854866,"[""agile"", ""cloud computing"", ""java""]",3
+0.014532771399505887,"[""agile"", ""cloud computing"", ""python""]",3
+0.013006830402557767,"[""agile"", ""cloud computing"", ""sql""]",3
+0.010439374121978394,"[""agile"", ""css"", ""html""]",3
+0.010657365692970983,"[""agile"", ""css"", ""javascript""]",3
+0.010342488979315022,"[""agile"", ""devops"", ""python""]",3
+0.011238676548951219,"[""agile"", ""docker"", ""go""]",3
+0.01833551324904326,"[""agile"", ""docker"", ""java""]",3
+0.020927190815288474,"[""agile"", ""docker"", ""kubernetes""]",3
+0.011674659690936395,"[""agile"", ""docker"", ""nosql""]",3
+0.017778423678728866,"[""agile"", ""docker"", ""python""]",3
+0.016833793537760985,"[""agile"", ""docker"", ""sql""]",3
+0.01356391997287216,"[""agile"", ""go"", ""java""]",3
+0.011262897834617062,"[""agile"", ""go"", ""kubernetes""]",3
+0.013709247686867218,"[""agile"", ""go"", ""python""]",3
+0.012740396260233494,"[""agile"", ""go"", ""sql""]",3
+0.010197161265319964,"[""agile"", ""html"", ""javascript""]",3
+0.016518916824105022,"[""agile"", ""java"", ""javascript""]",3
+0.017633095964733808,"[""agile"", ""java"", ""kubernetes""]",3
+0.015840720825461417,"[""agile"", ""java"", ""nosql""]",3
+0.030954803080947536,"[""agile"", ""java"", ""python""]",3
+0.012595068546238434,"[""agile"", ""java"", ""scala""]",3
+0.010923799835295258,"[""agile"", ""java"", ""scrum""]",3
+0.014605435256503416,"[""agile"", ""java"", ""software engineering""]",3
+0.02712783994574432,"[""agile"", ""java"", ""sql""]",3
+0.013830354115196435,"[""agile"", ""javascript"", ""python""]",3
+0.01518674611248365,"[""agile"", ""javascript"", ""sql""]",3
+0.011044906263624473,"[""agile"", ""javascript"", ""typescript""]",3
+0.01148088940560965,"[""agile"", ""kubernetes"", ""nosql""]",3
+0.016761129680763456,"[""agile"", ""kubernetes"", ""python""]",3
+0.016446252967107493,"[""agile"", ""kubernetes"", ""sql""]",3
+0.01603449111078816,"[""agile"", ""nosql"", ""python""]",3
+0.016906457394758514,"[""agile"", ""nosql"", ""sql""]",3
+0.013297485830547885,"[""agile"", ""python"", ""scala""]",3
+0.013733468972533061,"[""agile"", ""python"", ""software engineering""]",3
+0.029622632369326163,"[""agile"", ""python"", ""sql""]",3
+0.010148718693988278,"[""agile"", ""scala"", ""sql""]",3
+0.011214455263285376,"[""agile"", ""scrum"", ""sql""]",3
+0.01140822554861212,"[""agile"", ""software engineering"", ""sql""]",3
+0.01010027612265659,"[""agile practices"", ""aws"", ""go""]",3
+0.012449740832243376,"[""agile practices"", ""aws"", ""java""]",3
+0.011577774548273021,"[""agile practices"", ""aws"", ""python""]",3
+0.01056048055030761,"[""agile practices"", ""aws"", ""sql""]",3
+0.01002761226565906,"[""agile practices"", ""docker"", ""go""]",3
+0.010899578549629415,"[""agile practices"", ""docker"", ""java""]",3
+0.011577774548273021,"[""agile practices"", ""docker"", ""kubernetes""]",3
+0.010730029549968512,"[""agile practices"", ""docker"", ""python""]",3
+0.011044906263624473,"[""agile practices"", ""docker"", ""sql""]",3
+0.01179576611926561,"[""agile practices"", ""go"", ""java""]",3
+0.01002761226565906,"[""agile practices"", ""go"", ""kubernetes""]",3
+0.012110642832921572,"[""agile practices"", ""go"", ""python""]",3
+0.01162621711960471,"[""agile practices"", ""go"", ""sql""]",3
+0.010802693406966041,"[""agile practices"", ""java"", ""kubernetes""]",3
+0.013297485830547885,"[""agile practices"", ""java"", ""python""]",3
+0.012595068546238434,"[""agile practices"", ""java"", ""sql""]",3
+0.010608923121639297,"[""agile practices"", ""kubernetes"", ""python""]",3
+0.010923799835295258,"[""agile practices"", ""kubernetes"", ""sql""]",3
+0.012377076975245847,"[""agile practices"", ""python"", ""sql""]",3
+0.011916872547594826,"[""analytical skills"", ""communication skills"", ""problemsolving skills""]",3
+0.010657365692970983,"[""angular"", ""css"", ""javascript""]",3
+0.013612362544203846,"[""angular"", ""java"", ""javascript""]",3
+0.010076054836990747,"[""angular"", ""java"", ""react""]",3
+0.01271617497456765,"[""angular"", ""javascript"", ""react""]",3
+0.014605435256503416,"[""artificial intelligence"", ""machine learning"", ""python""]",3
+0.010366710264980865,"[""artificial intelligence"", ""machine learning"", ""sql""]",3
+0.010681586978636826,"[""attention to detail"", ""communication"", ""problem solving""]",3
+0.012134864118587415,"[""attention to detail"", ""communication"", ""teamwork""]",3
+0.01416945211451824,"[""aws"", ""azure"", ""cloud computing""]",3
+0.011892651261928983,"[""aws"", ""azure"", ""devops""]",3
+0.0157196143971322,"[""aws"", ""azure"", ""docker""]",3
+0.024245506951508986,"[""aws"", ""azure"", ""gcp""]",3
+0.021944484813253888,"[""aws"", ""azure"", ""java""]",3
+0.011311340405948748,"[""aws"", ""azure"", ""javascript""]",3
+0.017439325679407064,"[""aws"", ""azure"", ""kubernetes""]",3
+0.011965315118926513,"[""aws"", ""azure"", ""machine learning""]",3
+0.031778326793586206,"[""aws"", ""azure"", ""python""]",3
+0.019473913675337885,"[""aws"", ""azure"", ""sql""]",3
+0.011166012691953688,"[""aws"", ""bachelor's degree"", ""java""]",3
+0.011771544833599767,"[""aws"", ""bachelor's degree"", ""python""]",3
+0.01649469553843918,"[""aws"", ""cloud computing"", ""docker""]",3
+0.013152158116552827,"[""aws"", ""cloud computing"", ""go""]",3
+0.025601898948796203,"[""aws"", ""cloud computing"", ""java""]",3
+0.011965315118926513,"[""aws"", ""cloud computing"", ""javascript""]",3
+0.01702756382308773,"[""aws"", ""cloud computing"", ""kubernetes""]",3
+0.01056048055030761,"[""aws"", ""cloud computing"", ""machine learning""]",3
+0.012958387831226081,"[""aws"", ""cloud computing"", ""nosql""]",3
+0.028944436370682555,"[""aws"", ""cloud computing"", ""python""]",3
+0.010754250835634355,"[""aws"", ""cloud computing"", ""scala""]",3
+0.015428958969142082,"[""aws"", ""cloud computing"", ""software engineering""]",3
+0.022380467955239063,"[""aws"", ""cloud computing"", ""sql""]",3
+0.01017293997965412,"[""aws"", ""collaboration"", ""communication""]",3
+0.010342488979315022,"[""aws"", ""communication"", ""java""]",3
+0.012546625974906748,"[""aws"", ""communication"", ""python""]",3
+0.011650438405270552,"[""aws"", ""devops"", ""docker""]",3
+0.011601995833938866,"[""aws"", ""devops"", ""java""]",3
+0.012595068546238434,"[""aws"", ""devops"", ""kubernetes""]",3
+0.016300925253112435,"[""aws"", ""devops"", ""python""]",3
+0.010148718693988278,"[""aws"", ""devops"", ""sql""]",3
+0.013297485830547885,"[""aws"", ""docker"", ""gcp""]",3
+0.011287119120282905,"[""aws"", ""docker"", ""git""]",3
+0.02412440052317977,"[""aws"", ""docker"", ""go""]",3
+0.0342488979315022,"[""aws"", ""docker"", ""java""]",3
+0.01865038996269922,"[""aws"", ""docker"", ""javascript""]",3
+0.01140822554861212,"[""aws"", ""docker"", ""jenkins""]",3
+0.04815191590369617,"[""aws"", ""docker"", ""kubernetes""]",3
+0.011432446834277963,"[""aws"", ""docker"", ""microservices""]",3
+0.010415152836312551,"[""aws"", ""docker"", ""node.js""]",3
+0.0171244489657511,"[""aws"", ""docker"", ""nosql""]",3
+0.010923799835295258,"[""aws"", ""docker"", ""open source frameworks""]",3
+0.03751877149639103,"[""aws"", ""docker"", ""python""]",3
+0.010003390979993218,"[""aws"", ""docker"", ""scala""]",3
+0.01741510439374122,"[""aws"", ""docker"", ""software engineering""]",3
+0.030179721939640556,"[""aws"", ""docker"", ""sql""]",3
+0.010415152836312551,"[""aws"", ""docker"", ""terraform""]",3
+0.015501622826139611,"[""aws"", ""docker"", ""typescript""]",3
+0.010318267693649179,"[""aws"", ""gcp"", ""go""]",3
+0.01731821925107785,"[""aws"", ""gcp"", ""java""]",3
+0.014508550113840042,"[""aws"", ""gcp"", ""kubernetes""]",3
+0.02359153223853122,"[""aws"", ""gcp"", ""python""]",3
+0.016058712396454004,"[""aws"", ""gcp"", ""sql""]",3
+0.012062200261589886,"[""aws"", ""git"", ""python""]",3
+0.010366710264980865,"[""aws"", ""git"", ""sql""]",3
+0.02628009494743981,"[""aws"", ""go"", ""java""]",3
+0.014048345686189023,"[""aws"", ""go"", ""javascript""]",3
+0.024705711379160007,"[""aws"", ""go"", ""kubernetes""]",3
+0.01109334883495616,"[""aws"", ""go"", ""nosql""]",3
+0.011214455263285376,"[""aws"", ""go"", ""open source frameworks""]",3
+0.027709150801724557,"[""aws"", ""go"", ""python""]",3
+0.013733468972533061,"[""aws"", ""go"", ""software engineering""]",3
+0.022622680811897496,"[""aws"", ""go"", ""sql""]",3
+0.01240129826091169,"[""aws"", ""go"", ""typescript""]",3
+0.012837281402896866,"[""aws"", ""hadoop"", ""python""]",3
+0.01002761226565906,"[""aws"", ""hadoop"", ""spark""]",3
+0.026037882090781377,"[""aws"", ""java"", ""javascript""]",3
+0.01063314440730514,"[""aws"", ""java"", ""kafka""]",3
+0.0353146345007993,"[""aws"", ""java"", ""kubernetes""]",3
+0.010536259264641768,"[""aws"", ""java"", ""linux""]",3
+0.011916872547594826,"[""aws"", ""java"", ""machine learning""]",3
+0.014072566971854866,"[""aws"", ""java"", ""microservices""]",3
+0.01148088940560965,"[""aws"", ""java"", ""microsoft azure""]",3
+0.010754250835634355,"[""aws"", ""java"", ""node.js""]",3
+0.0217264932422613,"[""aws"", ""java"", ""nosql""]",3
+0.01433900111417914,"[""aws"", ""java"", ""open source frameworks""]",3
+0.010487816693310082,"[""aws"", ""java"", ""open source rdbms""]",3
+0.05287506660853558,"[""aws"", ""java"", ""python""]",3
+0.019982560674320592,"[""aws"", ""java"", ""scala""]",3
+0.011747323547933924,"[""aws"", ""java"", ""software development""]",3
+0.023107106525214357,"[""aws"", ""java"", ""software engineering""]",3
+0.04040110449062636,"[""aws"", ""java"", ""sql""]",3
+0.016058712396454004,"[""aws"", ""java"", ""typescript""]",3
+0.017245555394080316,"[""aws"", ""javascript"", ""kubernetes""]",3
+0.023979072809184713,"[""aws"", ""javascript"", ""python""]",3
+0.013224821973550356,"[""aws"", ""javascript"", ""software engineering""]",3
+0.020466986387637456,"[""aws"", ""javascript"", ""sql""]",3
+0.01935280724700867,"[""aws"", ""javascript"", ""typescript""]",3
+0.010802693406966041,"[""aws"", ""jenkins"", ""kubernetes""]",3
+0.011166012691953688,"[""aws"", ""jenkins"", ""python""]",3
+0.012837281402896866,"[""aws"", ""kafka"", ""python""]",3
+0.0120137576902582,"[""aws"", ""kubernetes"", ""microservices""]",3
+0.017293997965412006,"[""aws"", ""kubernetes"", ""nosql""]",3
+0.010681586978636826,"[""aws"", ""kubernetes"", ""open source frameworks""]",3
+0.03843918035169307,"[""aws"", ""kubernetes"", ""python""]",3
+0.017778423678728866,"[""aws"", ""kubernetes"", ""software engineering""]",3
+0.029913287797316283,"[""aws"", ""kubernetes"", ""sql""]",3
+0.011989536404592356,"[""aws"", ""kubernetes"", ""terraform""]",3
+0.015162524826817807,"[""aws"", ""kubernetes"", ""typescript""]",3
+0.013297485830547885,"[""aws"", ""linux"", ""python""]",3
+0.01957079881800126,"[""aws"", ""machine learning"", ""python""]",3
+0.01140822554861212,"[""aws"", ""machine learning"", ""sql""]",3
+0.011941093833260669,"[""aws"", ""microservices"", ""python""]",3
+0.01140822554861212,"[""aws"", ""microsoft azure"", ""python""]",3
+0.010366710264980865,"[""aws"", ""mysql"", ""python""]",3
+0.011335561691614591,"[""aws"", ""node.js"", ""python""]",3
+0.0240275153805164,"[""aws"", ""nosql"", ""python""]",3
+0.024536162379499103,"[""aws"", ""nosql"", ""sql""]",3
+0.013345928401879571,"[""aws"", ""open source frameworks"", ""python""]",3
+0.012449740832243376,"[""aws"", ""open source frameworks"", ""sql""]",3
+0.010342488979315022,"[""aws"", ""open source rdbms"", ""python""]",3
+0.022332025383907377,"[""aws"", ""python"", ""scala""]",3
+0.010851135978297729,"[""aws"", ""python"", ""software development""]",3
+0.0229617788112193,"[""aws"", ""python"", ""software engineering""]",3
+0.014678099113500945,"[""aws"", ""python"", ""spark""]",3
+0.04909654604466405,"[""aws"", ""python"", ""sql""]",3
+0.012595068546238434,"[""aws"", ""python"", ""terraform""]",3
+0.01472654168483263,"[""aws"", ""python"", ""typescript""]",3
+0.016058712396454004,"[""aws"", ""scala"", ""sql""]",3
+0.018311291963377416,"[""aws"", ""software engineering"", ""sql""]",3
+0.011311340405948748,"[""aws"", ""software engineering"", ""typescript""]",3
+0.013127936830886984,"[""aws"", ""sql"", ""typescript""]",3
+0.010439374121978394,"[""azure"", ""cloud computing"", ""python""]",3
+0.015380516397810396,"[""azure"", ""docker"", ""kubernetes""]",3
+0.011892651261928983,"[""azure"", ""docker"", ""python""]",3
+0.012134864118587415,"[""azure"", ""gcp"", ""java""]",3
+0.016930678680424357,"[""azure"", ""gcp"", ""python""]",3
+0.011117570120622002,"[""azure"", ""gcp"", ""sql""]",3
+0.018723053819696748,"[""azure"", ""java"", ""python""]",3
+0.012691953688901808,"[""azure"", ""java"", ""sql""]",3
+0.013249043259216199,"[""azure"", ""kubernetes"", ""python""]",3
+0.010899578549629415,"[""azure"", ""machine learning"", ""python""]",3
+0.018117521678050672,"[""azure"", ""python"", ""sql""]",3
+0.0134185922588771,"[""bachelor's degree"", ""java"", ""python""]",3
+0.01240129826091169,"[""bachelor's degree"", ""python"", ""sql""]",3
+0.010851135978297729,"[""business intelligence"", ""data visualization"", ""sql""]",3
+0.010512037978975925,"[""business intelligence"", ""python"", ""sql""]",3
+0.010003390979993218,"[""c#"", ""css"", ""javascript""]",3
+0.010754250835634355,"[""c#"", ""java"", ""python""]",3
+0.021629608099597925,"[""c++"", ""java"", ""python""]",3
+0.010875357263963572,"[""c++"", ""java"", ""sql""]",3
+0.011819987404931454,"[""c++"", ""linux"", ""python""]",3
+0.011166012691953688,"[""c++"", ""python"", ""sql""]",3
+0.011044906263624473,"[""cloud computing"", ""docker"", ""go""]",3
+0.015138303541151964,"[""cloud computing"", ""docker"", ""java""]",3
+0.01886838153369181,"[""cloud computing"", ""docker"", ""kubernetes""]",3
+0.015356295112144553,"[""cloud computing"", ""docker"", ""python""]",3
+0.010294046407983336,"[""cloud computing"", ""docker"", ""software engineering""]",3
+0.014266337257181612,"[""cloud computing"", ""docker"", ""sql""]",3
+0.014048345686189023,"[""cloud computing"", ""go"", ""java""]",3
+0.011287119120282905,"[""cloud computing"", ""go"", ""kubernetes""]",3
+0.013781911543864747,"[""cloud computing"", ""go"", ""python""]",3
+0.012280191832582473,"[""cloud computing"", ""go"", ""sql""]",3
+0.01395146054352565,"[""cloud computing"", ""java"", ""javascript""]",3
+0.016082933682119847,"[""cloud computing"", ""java"", ""kubernetes""]",3
+0.012740396260233494,"[""cloud computing"", ""java"", ""nosql""]",3
+0.027636486944727028,"[""cloud computing"", ""java"", ""python""]",3
+0.011529331976941335,"[""cloud computing"", ""java"", ""scala""]",3
+0.014387443685510827,"[""cloud computing"", ""java"", ""software engineering""]",3
+0.022864893668555927,"[""cloud computing"", ""java"", ""sql""]",3
+0.011553553262607178,"[""cloud computing"", ""javascript"", ""python""]",3
+0.010608923121639297,"[""cloud computing"", ""javascript"", ""sql""]",3
+0.01656735939543671,"[""cloud computing"", ""kubernetes"", ""python""]",3
+0.010608923121639297,"[""cloud computing"", ""kubernetes"", ""software engineering""]",3
+0.014702320399166788,"[""cloud computing"", ""kubernetes"", ""sql""]",3
+0.014702320399166788,"[""cloud computing"", ""machine learning"", ""python""]",3
+0.010366710264980865,"[""cloud computing"", ""machine learning"", ""sql""]",3
+0.013709247686867218,"[""cloud computing"", ""nosql"", ""python""]",3
+0.013806132829530592,"[""cloud computing"", ""nosql"", ""sql""]",3
+0.012813060117231023,"[""cloud computing"", ""python"", ""scala""]",3
+0.014145230828852395,"[""cloud computing"", ""python"", ""software engineering""]",3
+0.02618320980477644,"[""cloud computing"", ""python"", ""sql""]",3
+0.012110642832921572,"[""cloud computing"", ""software engineering"", ""sql""]",3
+0.014145230828852395,"[""collaboration"", ""communication"", ""leadership""]",3
+0.018383955820374945,"[""collaboration"", ""communication"", ""problem solving""]",3
+0.015889163396793103,"[""collaboration"", ""communication"", ""problemsolving""]",3
+0.01257084726057259,"[""collaboration"", ""communication"", ""project management""]",3
+0.015380516397810396,"[""collaboration"", ""communication"", ""python""]",3
+0.01225597054691663,"[""collaboration"", ""communication"", ""sql""]",3
+0.012207527975584944,"[""collaboration"", ""communication"", ""teamwork""]",3
+0.010899578549629415,"[""collaboration"", ""python"", ""sql""]",3
+0.010221382550985807,"[""communication"", ""data analysis"", ""data visualization""]",3
+0.01441166497117667,"[""communication"", ""data analysis"", ""problem solving""]",3
+0.011723102262268081,"[""communication"", ""data analysis"", ""project management""]",3
+0.01109334883495616,"[""communication"", ""data analysis"", ""python""]",3
+0.014096788257520709,"[""communication"", ""data analysis"", ""sql""]",3
+0.011262897834617062,"[""communication"", ""data analysis"", ""teamwork""]",3
+0.011166012691953688,"[""communication"", ""data visualization"", ""sql""]",3
+0.010003390979993218,"[""communication"", ""java"", ""problem solving""]",3
+0.014363222399844984,"[""communication"", ""java"", ""python""]",3
+0.010851135978297729,"[""communication"", ""java"", ""sql""]",3
+0.01726977667974616,"[""communication"", ""leadership"", ""problem solving""]",3
+0.013152158116552827,"[""communication"", ""leadership"", ""problemsolving""]",3
+0.015889163396793103,"[""communication"", ""leadership"", ""project management""]",3
+0.010802693406966041,"[""communication"", ""leadership"", ""python""]",3
+0.015598507968802983,"[""communication"", ""leadership"", ""teamwork""]",3
+0.012667732403235963,"[""communication"", ""machine learning"", ""python""]",3
+0.015428958969142082,"[""communication"", ""problem solving"", ""project management""]",3
+0.014702320399166788,"[""communication"", ""problem solving"", ""python""]",3
+0.010318267693649179,"[""communication"", ""problem solving"", ""software development""]",3
+0.015404737683476239,"[""communication"", ""problem solving"", ""sql""]",3
+0.020975633386620163,"[""communication"", ""problem solving"", ""teamwork""]",3
+0.011335561691614591,"[""communication"", ""problemsolving"", ""project management""]",3
+0.01240129826091169,"[""communication"", ""problemsolving"", ""python""]",3
+0.010778472121300198,"[""communication"", ""problemsolving"", ""sql""]",3
+0.01918325824734777,"[""communication"", ""problemsolving"", ""teamwork""]",3
+0.01056048055030761,"[""communication"", ""project management"", ""sql""]",3
+0.01303105168822361,"[""communication"", ""project management"", ""teamwork""]",3
+0.020999854672286006,"[""communication"", ""python"", ""sql""]",3
+0.013297485830547885,"[""communication"", ""python"", ""teamwork""]",3
+0.013878796686528121,"[""communication"", ""sql"", ""teamwork""]",3
+0.010051833551324904,"[""communication"", ""teamwork"", ""time management""]",3
+0.01148088940560965,"[""communication skills"", ""python"", ""sql""]",3
+0.010948021120961101,"[""css"", ""git"", ""html""]",3
+0.011601995833938866,"[""css"", ""git"", ""javascript""]",3
+0.015114082255486121,"[""css"", ""html"", ""java""]",3
+0.03657414135542315,"[""css"", ""html"", ""javascript""]",3
+0.011384004262946277,"[""css"", ""html"", ""python""]",3
+0.01264351111757012,"[""css"", ""html"", ""react""]",3
+0.014653877827835102,"[""css"", ""html"", ""sql""]",3
+0.015913384682458946,"[""css"", ""java"", ""javascript""]",3
+0.011359782977280434,"[""css"", ""javascript"", ""python""]",3
+0.013103715545221141,"[""css"", ""javascript"", ""react""]",3
+0.015089860969820278,"[""css"", ""javascript"", ""sql""]",3
+0.01664002325243424,"[""data analysis"", ""data visualization"", ""python""]",3
+0.010923799835295258,"[""data analysis"", ""data visualization"", ""r""]",3
+0.021411616528605338,"[""data analysis"", ""data visualization"", ""sql""]",3
+0.013806132829530592,"[""data analysis"", ""data visualization"", ""tableau""]",3
+0.013612362544203846,"[""data analysis"", ""machine learning"", ""python""]",3
+0.011529331976941335,"[""data analysis"", ""machine learning"", ""sql""]",3
+0.010948021120961101,"[""data analysis"", ""power bi"", ""sql""]",3
+0.014968754541491063,"[""data analysis"", ""python"", ""r""]",3
+0.025335464806471926,"[""data analysis"", ""python"", ""sql""]",3
+0.012667732403235963,"[""data analysis"", ""python"", ""tableau""]",3
+0.013055272973889455,"[""data analysis"", ""r"", ""sql""]",3
+0.01649469553843918,"[""data analysis"", ""sql"", ""tableau""]",3
+0.014072566971854866,"[""data analytics"", ""python"", ""sql""]",3
+0.016615801966768397,"[""data engineering"", ""python"", ""sql""]",3
+0.011238676548951219,"[""data mining"", ""data visualization"", ""sql""]",3
+0.010851135978297729,"[""data mining"", ""python"", ""sql""]",3
+0.013854575400862278,"[""data modeling"", ""python"", ""sql""]",3
+0.018165964249382358,"[""data science"", ""machine learning"", ""python""]",3
+0.01317637940221867,"[""data science"", ""machine learning"", ""sql""]",3
+0.011456668119943806,"[""data science"", ""python"", ""r""]",3
+0.018359734534709102,"[""data science"", ""python"", ""sql""]",3
+0.014314779828513298,"[""data visualization"", ""machine learning"", ""python""]",3
+0.013491256115874631,"[""data visualization"", ""machine learning"", ""sql""]",3
+0.011166012691953688,"[""data visualization"", ""power bi"", ""sql""]",3
+0.016155597539117376,"[""data visualization"", ""python"", ""r""]",3
+0.02434239209417236,"[""data visualization"", ""python"", ""sql""]",3
+0.015065639684154435,"[""data visualization"", ""python"", ""tableau""]",3
+0.014581213970837573,"[""data visualization"", ""r"", ""sql""]",3
+0.010996463692292787,"[""data visualization"", ""r"", ""tableau""]",3
+0.018141742963716515,"[""data visualization"", ""sql"", ""tableau""]",3
+0.013927239257859807,"[""data warehousing"", ""python"", ""sql""]",3
+0.015550065397471297,"[""devops"", ""docker"", ""kubernetes""]",3
+0.011892651261928983,"[""devops"", ""docker"", ""python""]",3
+0.015162524826817807,"[""devops"", ""java"", ""python""]",3
+0.010996463692292787,"[""devops"", ""java"", ""sql""]",3
+0.0134185922588771,"[""devops"", ""kubernetes"", ""python""]",3
+0.012982609116891924,"[""devops"", ""python"", ""sql""]",3
+0.012909945259894395,"[""docker"", ""gcp"", ""kubernetes""]",3
+0.011238676548951219,"[""docker"", ""gcp"", ""python""]",3
+0.010051833551324904,"[""docker"", ""git"", ""java""]",3
+0.014508550113840042,"[""docker"", ""git"", ""kubernetes""]",3
+0.012377076975245847,"[""docker"", ""git"", ""python""]",3
+0.023615753524197064,"[""docker"", ""go"", ""java""]",3
+0.012231749261250787,"[""docker"", ""go"", ""javascript""]",3
+0.027563823087729495,"[""docker"", ""go"", ""kubernetes""]",3
+0.010948021120961101,"[""docker"", ""go"", ""nosql""]",3
+0.010051833551324904,"[""docker"", ""go"", ""open source frameworks""]",3
+0.024754153950491693,"[""docker"", ""go"", ""python""]",3
+0.012037978975924042,"[""docker"", ""go"", ""software engineering""]",3
+0.022065591241583103,"[""docker"", ""go"", ""sql""]",3
+0.011262897834617062,"[""docker"", ""go"", ""typescript""]",3
+0.020079445816983964,"[""docker"", ""java"", ""javascript""]",3
+0.010536259264641768,"[""docker"", ""java"", ""jenkins""]",3
+0.04163639005958436,"[""docker"", ""java"", ""kubernetes""]",3
+0.010608923121639297,"[""docker"", ""java"", ""microservices""]",3
+0.015986048539456475,"[""docker"", ""java"", ""nosql""]",3
+0.011141791406287845,"[""docker"", ""java"", ""open source frameworks""]",3
+0.010415152836312551,"[""docker"", ""java"", ""open source rdbms""]",3
+0.0349755365014775,"[""docker"", ""java"", ""python""]",3
+0.01179576611926561,"[""docker"", ""java"", ""scala""]",3
+0.016833793537760985,"[""docker"", ""java"", ""software engineering""]",3
+0.03105168822361091,"[""docker"", ""java"", ""sql""]",3
+0.013297485830547885,"[""docker"", ""java"", ""typescript""]",3
+0.022259361526909847,"[""docker"", ""javascript"", ""kubernetes""]",3
+0.019934118102988906,"[""docker"", ""javascript"", ""python""]",3
+0.010003390979993218,"[""docker"", ""javascript"", ""software engineering""]",3
+0.017463546965072907,"[""docker"", ""javascript"", ""sql""]",3
+0.014823426827496003,"[""docker"", ""javascript"", ""typescript""]",3
+0.01472654168483263,"[""docker"", ""jenkins"", ""kubernetes""]",3
+0.011771544833599767,"[""docker"", ""jenkins"", ""python""]",3
+0.011747323547933924,"[""docker"", ""kubernetes"", ""linux""]",3
+0.013806132829530592,"[""docker"", ""kubernetes"", ""microservices""]",3
+0.010996463692292787,"[""docker"", ""kubernetes"", ""node.js""]",3
+0.018383955820374945,"[""docker"", ""kubernetes"", ""nosql""]",3
+0.010221382550985807,"[""docker"", ""kubernetes"", ""nosql databases""]",3
+0.011650438405270552,"[""docker"", ""kubernetes"", ""open source frameworks""]",3
+0.010948021120961101,"[""docker"", ""kubernetes"", ""open source rdbms""]",3
+0.047449498619386715,"[""docker"", ""kubernetes"", ""python""]",3
+0.011916872547594826,"[""docker"", ""kubernetes"", ""react""]",3
+0.011505110691275492,"[""docker"", ""kubernetes"", ""scala""]",3
+0.010003390979993218,"[""docker"", ""kubernetes"", ""software development""]",3
+0.020466986387637456,"[""docker"", ""kubernetes"", ""software engineering""]",3
+0.03601705178510875,"[""docker"", ""kubernetes"", ""sql""]",3
+0.013830354115196435,"[""docker"", ""kubernetes"", ""terraform""]",3
+0.01772998110739718,"[""docker"", ""kubernetes"", ""typescript""]",3
+0.010536259264641768,"[""docker"", ""linux"", ""python""]",3
+0.016228261396114906,"[""docker"", ""nosql"", ""python""]",3
+0.017923751392723924,"[""docker"", ""nosql"", ""sql""]",3
+0.010754250835634355,"[""docker"", ""open source frameworks"", ""python""]",3
+0.01148088940560965,"[""docker"", ""open source frameworks"", ""sql""]",3
+0.010294046407983336,"[""docker"", ""open source rdbms"", ""python""]",3
+0.010681586978636826,"[""docker"", ""open source rdbms"", ""sql""]",3
+0.011723102262268081,"[""docker"", ""python"", ""scala""]",3
+0.016930678680424357,"[""docker"", ""python"", ""software engineering""]",3
+0.03335271036186601,"[""docker"", ""python"", ""sql""]",3
+0.010705808264302669,"[""docker"", ""python"", ""terraform""]",3
+0.013055272973889455,"[""docker"", ""python"", ""typescript""]",3
+0.01056048055030761,"[""docker"", ""scala"", ""sql""]",3
+0.014968754541491063,"[""docker"", ""software engineering"", ""sql""]",3
+0.012352855689580004,"[""docker"", ""sql"", ""typescript""]",3
+0.010076054836990747,"[""gcp"", ""go"", ""python""]",3
+0.015259409969481181,"[""gcp"", ""java"", ""python""]",3
+0.011601995833938866,"[""gcp"", ""java"", ""sql""]",3
+0.012280191832582473,"[""gcp"", ""kubernetes"", ""python""]",3
+0.01479920554183016,"[""gcp"", ""python"", ""sql""]",3
+0.011214455263285376,"[""git"", ""html"", ""javascript""]",3
+0.010923799835295258,"[""git"", ""java"", ""jenkins""]",3
+0.013103715545221141,"[""git"", ""java"", ""python""]",3
+0.01179576611926561,"[""git"", ""java"", ""sql""]",3
+0.01010027612265659,"[""git"", ""kubernetes"", ""python""]",3
+0.012473962117909219,"[""git"", ""python"", ""sql""]",3
+0.017778423678728866,"[""go"", ""java"", ""javascript""]",3
+0.024536162379499103,"[""go"", ""java"", ""kubernetes""]",3
+0.01056048055030761,"[""go"", ""java"", ""nosql""]",3
+0.01179576611926561,"[""go"", ""java"", ""open source frameworks""]",3
+0.034103570217507144,"[""go"", ""java"", ""python""]",3
+0.014750762970498474,"[""go"", ""java"", ""scala""]",3
+0.015162524826817807,"[""go"", ""java"", ""software engineering""]",3
+0.025165915806811025,"[""go"", ""java"", ""sql""]",3
+0.013709247686867218,"[""go"", ""java"", ""typescript""]",3
+0.013006830402557767,"[""go"", ""javascript"", ""kubernetes""]",3
+0.018480840963038318,"[""go"", ""javascript"", ""python""]",3
+0.014121009543186552,"[""go"", ""javascript"", ""sql""]",3
+0.01433900111417914,"[""go"", ""javascript"", ""typescript""]",3
+0.01109334883495616,"[""go"", ""kubernetes"", ""nosql""]",3
+0.026473865232766555,"[""go"", ""kubernetes"", ""python""]",3
+0.012159085404253258,"[""go"", ""kubernetes"", ""software engineering""]",3
+0.022138255098580632,"[""go"", ""kubernetes"", ""sql""]",3
+0.011723102262268081,"[""go"", ""kubernetes"", ""typescript""]",3
+0.011166012691953688,"[""go"", ""nosql"", ""python""]",3
+0.01148088940560965,"[""go"", ""nosql"", ""sql""]",3
+0.011698880976602238,"[""go"", ""open source frameworks"", ""python""]",3
+0.011892651261928983,"[""go"", ""open source frameworks"", ""sql""]",3
+0.014653877827835102,"[""go"", ""python"", ""scala""]",3
+0.015356295112144553,"[""go"", ""python"", ""software engineering""]",3
+0.025916775662452162,"[""go"", ""python"", ""sql""]",3
+0.014460107542508356,"[""go"", ""python"", ""typescript""]",3
+0.010294046407983336,"[""go"", ""scala"", ""sql""]",3
+0.013006830402557767,"[""go"", ""software engineering"", ""sql""]",3
+0.012522404689240905,"[""go"", ""sql"", ""typescript""]",3
+0.01140822554861212,"[""hadoop"", ""hive"", ""python""]",3
+0.013999903114857336,"[""hadoop"", ""java"", ""python""]",3
+0.010003390979993218,"[""hadoop"", ""java"", ""scala""]",3
+0.012110642832921572,"[""hadoop"", ""java"", ""spark""]",3
+0.011577774548273021,"[""hadoop"", ""kafka"", ""python""]",3
+0.010657365692970983,"[""hadoop"", ""machine learning"", ""python""]",3
+0.010608923121639297,"[""hadoop"", ""nosql"", ""python""]",3
+0.011069127549290316,"[""hadoop"", ""python"", ""scala""]",3
+0.0169548999660902,"[""hadoop"", ""python"", ""spark""]",3
+0.015840720825461417,"[""hadoop"", ""python"", ""sql""]",3
+0.010415152836312551,"[""hadoop"", ""scala"", ""spark""]",3
+0.012764617545899337,"[""hadoop"", ""spark"", ""sql""]",3
+0.016397810395775807,"[""html"", ""java"", ""javascript""]",3
+0.011166012691953688,"[""html"", ""java"", ""sql""]",3
+0.011819987404931454,"[""html"", ""javascript"", ""python""]",3
+0.01240129826091169,"[""html"", ""javascript"", ""react""]",3
+0.01593760596812479,"[""html"", ""javascript"", ""sql""]",3
+0.011577774548273021,"[""html/css"", ""java"", ""javascript""]",3
+0.010124497408322435,"[""html/css"", ""java"", ""sql""]",3
+0.010899578549629415,"[""html/css"", ""java"", ""typescript""]",3
+0.010051833551324904,"[""html/css"", ""javascript"", ""python""]",3
+0.010875357263963572,"[""html/css"", ""javascript"", ""sql""]",3
+0.011553553262607178,"[""html/css"", ""javascript"", ""typescript""]",3
+0.01024560383665165,"[""html/css"", ""sql"", ""typescript""]",3
+0.019595020103667104,"[""java"", ""javascript"", ""kubernetes""]",3
+0.010681586978636826,"[""java"", ""javascript"", ""nosql""]",3
+0.03369180836118781,"[""java"", ""javascript"", ""python""]",3
+0.012110642832921572,"[""java"", ""javascript"", ""react""]",3
+0.01601026982512232,"[""java"", ""javascript"", ""software engineering""]",3
+0.029695296226323692,"[""java"", ""javascript"", ""sql""]",3
+0.02034587995930824,"[""java"", ""javascript"", ""typescript""]",3
+0.011311340405948748,"[""java"", ""jenkins"", ""python""]",3
+0.013103715545221141,"[""java"", ""kafka"", ""python""]",3
+0.0120137576902582,"[""java"", ""kubernetes"", ""microservices""]",3
+0.016325146538778278,"[""java"", ""kubernetes"", ""nosql""]",3
+0.010899578549629415,"[""java"", ""kubernetes"", ""open source frameworks""]",3
+0.01017293997965412,"[""java"", ""kubernetes"", ""open source rdbms""]",3
+0.03645303492709393,"[""java"", ""kubernetes"", ""python""]",3
+0.011819987404931454,"[""java"", ""kubernetes"", ""scala""]",3
+0.01731821925107785,"[""java"", ""kubernetes"", ""software engineering""]",3
+0.031197015937605967,"[""java"", ""kubernetes"", ""sql""]",3
+0.013152158116552827,"[""java"", ""kubernetes"", ""typescript""]",3
+0.01765731725039965,"[""java"", ""linux"", ""python""]",3
+0.012134864118587415,"[""java"", ""linux"", ""sql""]",3
+0.023300876810541105,"[""java"", ""machine learning"", ""python""]",3
+0.010778472121300198,"[""java"", ""machine learning"", ""scala""]",3
+0.01278883883156518,"[""java"", ""machine learning"", ""sql""]",3
+0.0121833066899191,"[""java"", ""microservices"", ""python""]",3
+0.012110642832921572,"[""java"", ""microservices"", ""sql""]",3
+0.010851135978297729,"[""java"", ""microsoft azure"", ""python""]",3
+0.011844208690597297,"[""java"", ""mysql"", ""python""]",3
+0.010802693406966041,"[""java"", ""node.js"", ""python""]",3
+0.02458460495083079,"[""java"", ""nosql"", ""python""]",3
+0.011166012691953688,"[""java"", ""nosql"", ""scala""]",3
+0.02550501380613283,"[""java"", ""nosql"", ""sql""]",3
+0.011601995833938866,"[""java"", ""nosql databases"", ""python""]",3
+0.010415152836312551,"[""java"", ""nosql databases"", ""sql""]",3
+0.013442813544542945,"[""java"", ""open source frameworks"", ""python""]",3
+0.013200600687884513,"[""java"", ""open source frameworks"", ""sql""]",3
+0.01225597054691663,"[""java"", ""open source rdbms"", ""python""]",3
+0.011698880976602238,"[""java"", ""open source rdbms"", ""sql""]",3
+0.01010027612265659,"[""java"", ""python"", ""rdbms""]",3
+0.03156033522259361,"[""java"", ""python"", ""scala""]",3
+0.016906457394758514,"[""java"", ""python"", ""software development""]",3
+0.027248946374073536,"[""java"", ""python"", ""software engineering""]",3
+0.01634936782444412,"[""java"", ""python"", ""spark""]",3
+0.05629026788741946,"[""java"", ""python"", ""sql""]",3
+0.016325146538778278,"[""java"", ""python"", ""typescript""]",3
+0.012037978975924042,"[""java"", ""scala"", ""spark""]",3
+0.020757641815627573,"[""java"", ""scala"", ""sql""]",3
+0.0204912076733033,"[""java"", ""software engineering"", ""sql""]",3
+0.011214455263285376,"[""java"", ""software engineering"", ""typescript""]",3
+0.010390931550646708,"[""java"", ""spark"", ""sql""]",3
+0.015162524826817807,"[""java"", ""sql"", ""typescript""]",3
+0.01896526667635518,"[""javascript"", ""kubernetes"", ""python""]",3
+0.01702756382308773,"[""javascript"", ""kubernetes"", ""sql""]",3
+0.013927239257859807,"[""javascript"", ""kubernetes"", ""typescript""]",3
+0.011916872547594826,"[""javascript"", ""nosql"", ""sql""]",3
+0.014266337257181612,"[""javascript"", ""python"", ""software engineering""]",3
+0.026619192946761613,"[""javascript"", ""python"", ""sql""]",3
+0.018311291963377416,"[""javascript"", ""python"", ""typescript""]",3
+0.010294046407983336,"[""javascript"", ""react"", ""typescript""]",3
+0.01257084726057259,"[""javascript"", ""software engineering"", ""sql""]",3
+0.012958387831226081,"[""javascript"", ""software engineering"", ""typescript""]",3
+0.017439325679407064,"[""javascript"", ""sql"", ""typescript""]",3
+0.010826914692631884,"[""jenkins"", ""kubernetes"", ""python""]",3
+0.011698880976602238,"[""kafka"", ""python"", ""spark""]",3
+0.012280191832582473,"[""kafka"", ""python"", ""sql""]",3
+0.01109334883495616,"[""kubernetes"", ""linux"", ""python""]",3
+0.016664244538100084,"[""kubernetes"", ""nosql"", ""python""]",3
+0.018238628106379887,"[""kubernetes"", ""nosql"", ""sql""]",3
+0.010536259264641768,"[""kubernetes"", ""open source frameworks"", ""python""]",3
+0.011238676548951219,"[""kubernetes"", ""open source frameworks"", ""sql""]",3
+0.010051833551324904,"[""kubernetes"", ""open source rdbms"", ""python""]",3
+0.010439374121978394,"[""kubernetes"", ""open source rdbms"", ""sql""]",3
+0.011916872547594826,"[""kubernetes"", ""python"", ""scala""]",3
+0.017148670251416944,"[""kubernetes"", ""python"", ""software engineering""]",3
+0.033231603933536795,"[""kubernetes"", ""python"", ""sql""]",3
+0.012837281402896866,"[""kubernetes"", ""python"", ""terraform""]",3
+0.012764617545899337,"[""kubernetes"", ""python"", ""typescript""]",3
+0.010584701835973454,"[""kubernetes"", ""scala"", ""sql""]",3
+0.015138303541151964,"[""kubernetes"", ""software engineering"", ""sql""]",3
+0.0121833066899191,"[""kubernetes"", ""sql"", ""typescript""]",3
+0.012740396260233494,"[""linux"", ""python"", ""sql""]",3
+0.01140822554861212,"[""linux"", ""python"", ""windows""]",3
+0.011069127549290316,"[""machine learning"", ""python"", ""pytorch""]",3
+0.015453180254807925,"[""machine learning"", ""python"", ""r""]",3
+0.01257084726057259,"[""machine learning"", ""python"", ""scala""]",3
+0.013321707116213728,"[""machine learning"", ""python"", ""spark""]",3
+0.02921087051300683,"[""machine learning"", ""python"", ""sql""]",3
+0.013103715545221141,"[""machine learning"", ""python"", ""tensorflow""]",3
+0.011117570120622002,"[""machine learning"", ""pytorch"", ""tensorflow""]",3
+0.012134864118587415,"[""machine learning"", ""r"", ""sql""]",3
+0.010003390979993218,"[""microservices"", ""python"", ""sql""]",3
+0.012231749261250787,"[""nosql"", ""python"", ""scala""]",3
+0.0279029210870513,"[""nosql"", ""python"", ""sql""]",3
+0.010778472121300198,"[""nosql databases"", ""python"", ""sql""]",3
+0.01271617497456765,"[""open source frameworks"", ""python"", ""sql""]",3
+0.011674659690936395,"[""open source rdbms"", ""python"", ""sql""]",3
+0.01140822554861212,"[""power bi"", ""python"", ""sql""]",3
+0.010269825122317493,"[""power bi"", ""python"", ""tableau""]",3
+0.012498183403575062,"[""power bi"", ""sql"", ""tableau""]",3
+0.01317637940221867,"[""problem solving"", ""python"", ""sql""]",3
+0.010948021120961101,"[""project management"", ""python"", ""sql""]",3
+0.013006830402557767,"[""python"", ""pytorch"", ""tensorflow""]",3
+0.026207431090442282,"[""python"", ""r"", ""sql""]",3
+0.01557428668313714,"[""python"", ""r"", ""tableau""]",3
+0.014096788257520709,"[""python"", ""scala"", ""spark""]",3
+0.0229617788112193,"[""python"", ""scala"", ""sql""]",3
+0.010923799835295258,"[""python"", ""snowflake"", ""sql""]",3
+0.010730029549968512,"[""python"", ""software development"", ""sql""]",3
+0.020951412100954317,"[""python"", ""software engineering"", ""sql""]",3
+0.01063314440730514,"[""python"", ""software engineering"", ""typescript""]",3
+0.018287070677711573,"[""python"", ""spark"", ""sql""]",3
+0.010342488979315022,"[""python"", ""sql"", ""statistics""]",3
+0.02218669766991232,"[""python"", ""sql"", ""tableau""]",3
+0.010754250835634355,"[""python"", ""sql"", ""teamwork""]",3
+0.015162524826817807,"[""python"", ""sql"", ""typescript""]",3
+0.014266337257181612,"[""r"", ""sql"", ""tableau""]",3
+0.01162621711960471,"[""agile"", ""aws"", ""cloud computing"", ""java""]",4
+0.011941093833260669,"[""agile"", ""aws"", ""cloud computing"", ""python""]",4
+0.010584701835973454,"[""agile"", ""aws"", ""cloud computing"", ""sql""]",4
+0.010730029549968512,"[""agile"", ""aws"", ""docker"", ""go""]",4
+0.01593760596812479,"[""agile"", ""aws"", ""docker"", ""java""]",4
+0.01748776825073875,"[""agile"", ""aws"", ""docker"", ""kubernetes""]",4
+0.010826914692631884,"[""agile"", ""aws"", ""docker"", ""nosql""]",4
+0.01557428668313714,"[""agile"", ""aws"", ""docker"", ""python""]",4
+0.015307852540812867,"[""agile"", ""aws"", ""docker"", ""sql""]",4
+0.012667732403235963,"[""agile"", ""aws"", ""go"", ""java""]",4
+0.010754250835634355,"[""agile"", ""aws"", ""go"", ""kubernetes""]",4
+0.012619289831904277,"[""agile"", ""aws"", ""go"", ""python""]",4
+0.012280191832582473,"[""agile"", ""aws"", ""go"", ""sql""]",4
+0.011384004262946277,"[""agile"", ""aws"", ""java"", ""javascript""]",4
+0.015501622826139611,"[""agile"", ""aws"", ""java"", ""kubernetes""]",4
+0.013127936830886984,"[""agile"", ""aws"", ""java"", ""nosql""]",4
+0.022937557525553456,"[""agile"", ""aws"", ""java"", ""python""]",4
+0.01010027612265659,"[""agile"", ""aws"", ""java"", ""scala""]",4
+0.01109334883495616,"[""agile"", ""aws"", ""java"", ""software engineering""]",4
+0.020297437387976555,"[""agile"", ""aws"", ""java"", ""sql""]",4
+0.01024560383665165,"[""agile"", ""aws"", ""javascript"", ""python""]",4
+0.010463595407644237,"[""agile"", ""aws"", ""javascript"", ""sql""]",4
+0.01063314440730514,"[""agile"", ""aws"", ""kubernetes"", ""nosql""]",4
+0.01494453325582522,"[""agile"", ""aws"", ""kubernetes"", ""python""]",4
+0.014968754541491063,"[""agile"", ""aws"", ""kubernetes"", ""sql""]",4
+0.013781911543864747,"[""agile"", ""aws"", ""nosql"", ""python""]",4
+0.014072566971854866,"[""agile"", ""aws"", ""nosql"", ""sql""]",4
+0.010948021120961101,"[""agile"", ""aws"", ""python"", ""scala""]",4
+0.010802693406966041,"[""agile"", ""aws"", ""python"", ""software engineering""]",4
+0.02143583781427118,"[""agile"", ""aws"", ""python"", ""sql""]",4
+0.011384004262946277,"[""agile"", ""cloud computing"", ""java"", ""python""]",4
+0.010366710264980865,"[""agile"", ""cloud computing"", ""java"", ""sql""]",4
+0.010705808264302669,"[""agile"", ""cloud computing"", ""python"", ""sql""]",4
+0.010463595407644237,"[""agile"", ""docker"", ""go"", ""java""]",4
+0.010972242406626944,"[""agile"", ""docker"", ""go"", ""kubernetes""]",4
+0.01056048055030761,"[""agile"", ""docker"", ""go"", ""python""]",4
+0.010608923121639297,"[""agile"", ""docker"", ""go"", ""sql""]",4
+0.016446252967107493,"[""agile"", ""docker"", ""java"", ""kubernetes""]",4
+0.010415152836312551,"[""agile"", ""docker"", ""java"", ""nosql""]",4
+0.014581213970837573,"[""agile"", ""docker"", ""java"", ""python""]",4
+0.014702320399166788,"[""agile"", ""docker"", ""java"", ""sql""]",4
+0.010851135978297729,"[""agile"", ""docker"", ""kubernetes"", ""nosql""]",4
+0.015671171825800512,"[""agile"", ""docker"", ""kubernetes"", ""python""]",4
+0.015404737683476239,"[""agile"", ""docker"", ""kubernetes"", ""sql""]",4
+0.010875357263963572,"[""agile"", ""docker"", ""nosql"", ""sql""]",4
+0.014484328828174199,"[""agile"", ""docker"", ""python"", ""sql""]",4
+0.010342488979315022,"[""agile"", ""go"", ""java"", ""kubernetes""]",4
+0.012740396260233494,"[""agile"", ""go"", ""java"", ""python""]",4
+0.012207527975584944,"[""agile"", ""go"", ""java"", ""sql""]",4
+0.010536259264641768,"[""agile"", ""go"", ""kubernetes"", ""python""]",4
+0.010536259264641768,"[""agile"", ""go"", ""kubernetes"", ""sql""]",4
+0.012037978975924042,"[""agile"", ""go"", ""python"", ""sql""]",4
+0.011335561691614591,"[""agile"", ""java"", ""javascript"", ""python""]",4
+0.011238676548951219,"[""agile"", ""java"", ""javascript"", ""sql""]",4
+0.010148718693988278,"[""agile"", ""java"", ""kubernetes"", ""nosql""]",4
+0.01402412440052318,"[""agile"", ""java"", ""kubernetes"", ""python""]",4
+0.014242115971515769,"[""agile"", ""java"", ""kubernetes"", ""sql""]",4
+0.013588141258538003,"[""agile"", ""java"", ""nosql"", ""python""]",4
+0.01395146054352565,"[""agile"", ""java"", ""nosql"", ""sql""]",4
+0.012110642832921572,"[""agile"", ""java"", ""python"", ""scala""]",4
+0.010754250835634355,"[""agile"", ""java"", ""python"", ""software engineering""]",4
+0.02126628881461028,"[""agile"", ""java"", ""python"", ""sql""]",4
+0.010318267693649179,"[""agile"", ""javascript"", ""python"", ""sql""]",4
+0.010730029549968512,"[""agile"", ""kubernetes"", ""nosql"", ""sql""]",4
+0.013999903114857336,"[""agile"", ""kubernetes"", ""python"", ""sql""]",4
+0.013999903114857336,"[""agile"", ""nosql"", ""python"", ""sql""]",4
+0.010415152836312551,"[""agile practices"", ""aws"", ""java"", ""python""]",4
+0.01002761226565906,"[""agile practices"", ""aws"", ""java"", ""sql""]",4
+0.010003390979993218,"[""agile practices"", ""docker"", ""go"", ""kubernetes""]",4
+0.010754250835634355,"[""agile practices"", ""docker"", ""java"", ""kubernetes""]",4
+0.010512037978975925,"[""agile practices"", ""docker"", ""java"", ""sql""]",4
+0.01056048055030761,"[""agile practices"", ""docker"", ""kubernetes"", ""python""]",4
+0.010875357263963572,"[""agile practices"", ""docker"", ""kubernetes"", ""sql""]",4
+0.010269825122317493,"[""agile practices"", ""docker"", ""python"", ""sql""]",4
+0.011384004262946277,"[""agile practices"", ""go"", ""java"", ""python""]",4
+0.011141791406287845,"[""agile practices"", ""go"", ""java"", ""sql""]",4
+0.011214455263285376,"[""agile practices"", ""go"", ""python"", ""sql""]",4
+0.010390931550646708,"[""agile practices"", ""java"", ""kubernetes"", ""sql""]",4
+0.01179576611926561,"[""agile practices"", ""java"", ""python"", ""sql""]",4
+0.010148718693988278,"[""agile practices"", ""kubernetes"", ""python"", ""sql""]",4
+0.01402412440052318,"[""aws"", ""azure"", ""docker"", ""kubernetes""]",4
+0.011190233977619531,"[""aws"", ""azure"", ""docker"", ""python""]",4
+0.011577774548273021,"[""aws"", ""azure"", ""gcp"", ""java""]",4
+0.016373589110109964,"[""aws"", ""azure"", ""gcp"", ""python""]",4
+0.010730029549968512,"[""aws"", ""azure"", ""gcp"", ""sql""]",4
+0.01726977667974616,"[""aws"", ""azure"", ""java"", ""python""]",4
+0.01148088940560965,"[""aws"", ""azure"", ""java"", ""sql""]",4
+0.012304413118248316,"[""aws"", ""azure"", ""kubernetes"", ""python""]",4
+0.015017197112822749,"[""aws"", ""azure"", ""python"", ""sql""]",4
+0.01024560383665165,"[""aws"", ""cloud computing"", ""docker"", ""go""]",4
+0.013079494259555298,"[""aws"", ""cloud computing"", ""docker"", ""java""]",4
+0.015622729254468826,"[""aws"", ""cloud computing"", ""docker"", ""kubernetes""]",4
+0.013127936830886984,"[""aws"", ""cloud computing"", ""docker"", ""python""]",4
+0.01264351111757012,"[""aws"", ""cloud computing"", ""docker"", ""sql""]",4
+0.012280191832582473,"[""aws"", ""cloud computing"", ""go"", ""java""]",4
+0.010294046407983336,"[""aws"", ""cloud computing"", ""go"", ""kubernetes""]",4
+0.011965315118926513,"[""aws"", ""cloud computing"", ""go"", ""python""]",4
+0.011335561691614591,"[""aws"", ""cloud computing"", ""go"", ""sql""]",4
+0.010608923121639297,"[""aws"", ""cloud computing"", ""java"", ""javascript""]",4
+0.013370149687545414,"[""aws"", ""cloud computing"", ""java"", ""kubernetes""]",4
+0.010681586978636826,"[""aws"", ""cloud computing"", ""java"", ""nosql""]",4
+0.020757641815627573,"[""aws"", ""cloud computing"", ""java"", ""python""]",4
+0.011601995833938866,"[""aws"", ""cloud computing"", ""java"", ""software engineering""]",4
+0.017705759821731337,"[""aws"", ""cloud computing"", ""java"", ""sql""]",4
+0.013515477401540474,"[""aws"", ""cloud computing"", ""kubernetes"", ""python""]",4
+0.012740396260233494,"[""aws"", ""cloud computing"", ""kubernetes"", ""sql""]",4
+0.011117570120622002,"[""aws"", ""cloud computing"", ""nosql"", ""python""]",4
+0.010705808264302669,"[""aws"", ""cloud computing"", ""nosql"", ""sql""]",4
+0.010608923121639297,"[""aws"", ""cloud computing"", ""python"", ""scala""]",4
+0.011190233977619531,"[""aws"", ""cloud computing"", ""python"", ""software engineering""]",4
+0.018844160248025967,"[""aws"", ""cloud computing"", ""python"", ""sql""]",4
+0.010342488979315022,"[""aws"", ""cloud computing"", ""software engineering"", ""sql""]",4
+0.010003390979993218,"[""aws"", ""devops"", ""docker"", ""kubernetes""]",4
+0.01232863440391416,"[""aws"", ""docker"", ""gcp"", ""kubernetes""]",4
+0.010923799835295258,"[""aws"", ""docker"", ""gcp"", ""python""]",4
+0.02024899481664487,"[""aws"", ""docker"", ""go"", ""java""]",4
+0.023615753524197064,"[""aws"", ""docker"", ""go"", ""kubernetes""]",4
+0.010536259264641768,"[""aws"", ""docker"", ""go"", ""nosql""]",4
+0.020927190815288474,"[""aws"", ""docker"", ""go"", ""python""]",4
+0.010512037978975925,"[""aws"", ""docker"", ""go"", ""software engineering""]",4
+0.01928014339001114,"[""aws"", ""docker"", ""go"", ""sql""]",4
+0.01433900111417914,"[""aws"", ""docker"", ""java"", ""javascript""]",4
+0.03146345007993024,"[""aws"", ""docker"", ""java"", ""kubernetes""]",4
+0.014290558542847455,"[""aws"", ""docker"", ""java"", ""nosql""]",4
+0.010221382550985807,"[""aws"", ""docker"", ""java"", ""open source frameworks""]",4
+0.026473865232766555,"[""aws"", ""docker"", ""java"", ""python""]",4
+0.013709247686867218,"[""aws"", ""docker"", ""java"", ""software engineering""]",4
+0.02514169452114518,"[""aws"", ""docker"", ""java"", ""sql""]",4
+0.010536259264641768,"[""aws"", ""docker"", ""java"", ""typescript""]",4
+0.01603449111078816,"[""aws"", ""docker"", ""javascript"", ""kubernetes""]",4
+0.014314779828513298,"[""aws"", ""docker"", ""javascript"", ""python""]",4
+0.013588141258538003,"[""aws"", ""docker"", ""javascript"", ""sql""]",4
+0.011335561691614591,"[""aws"", ""docker"", ""javascript"", ""typescript""]",4
+0.010003390979993218,"[""aws"", ""docker"", ""kubernetes"", ""microservices""]",4
+0.016082933682119847,"[""aws"", ""docker"", ""kubernetes"", ""nosql""]",4
+0.010657365692970983,"[""aws"", ""docker"", ""kubernetes"", ""open source frameworks""]",4
+0.033716029646853655,"[""aws"", ""docker"", ""kubernetes"", ""python""]",4
+0.01617981882478322,"[""aws"", ""docker"", ""kubernetes"", ""software engineering""]",4
+0.027854478515719615,"[""aws"", ""docker"", ""kubernetes"", ""sql""]",4
+0.014217894685849925,"[""aws"", ""docker"", ""kubernetes"", ""typescript""]",4
+0.014532771399505887,"[""aws"", ""docker"", ""nosql"", ""python""]",4
+0.01603449111078816,"[""aws"", ""docker"", ""nosql"", ""sql""]",4
+0.010512037978975925,"[""aws"", ""docker"", ""open source frameworks"", ""sql""]",4
+0.013273264544882042,"[""aws"", ""docker"", ""python"", ""software engineering""]",4
+0.025916775662452162,"[""aws"", ""docker"", ""python"", ""sql""]",4
+0.010294046407983336,"[""aws"", ""docker"", ""python"", ""typescript""]",4
+0.01264351111757012,"[""aws"", ""docker"", ""software engineering"", ""sql""]",4
+0.010051833551324904,"[""aws"", ""docker"", ""sql"", ""typescript""]",4
+0.014653877827835102,"[""aws"", ""gcp"", ""java"", ""python""]",4
+0.01109334883495616,"[""aws"", ""gcp"", ""java"", ""sql""]",4
+0.01162621711960471,"[""aws"", ""gcp"", ""kubernetes"", ""python""]",4
+0.013927239257859807,"[""aws"", ""gcp"", ""python"", ""sql""]",4
+0.012934166545560238,"[""aws"", ""go"", ""java"", ""javascript""]",4
+0.02056387153030083,"[""aws"", ""go"", ""java"", ""kubernetes""]",4
+0.01063314440730514,"[""aws"", ""go"", ""java"", ""open source frameworks""]",4
+0.02349464709586785,"[""aws"", ""go"", ""java"", ""python""]",4
+0.012280191832582473,"[""aws"", ""go"", ""java"", ""software engineering""]",4
+0.020951412100954317,"[""aws"", ""go"", ""java"", ""sql""]",4
+0.010778472121300198,"[""aws"", ""go"", ""java"", ""typescript""]",4
+0.010197161265319964,"[""aws"", ""go"", ""javascript"", ""kubernetes""]",4
+0.013345928401879571,"[""aws"", ""go"", ""javascript"", ""python""]",4
+0.01109334883495616,"[""aws"", ""go"", ""javascript"", ""sql""]",4
+0.01109334883495616,"[""aws"", ""go"", ""javascript"", ""typescript""]",4
+0.010657365692970983,"[""aws"", ""go"", ""kubernetes"", ""nosql""]",4
+0.021484280385602867,"[""aws"", ""go"", ""kubernetes"", ""python""]",4
+0.010487816693310082,"[""aws"", ""go"", ""kubernetes"", ""software engineering""]",4
+0.019304364675676984,"[""aws"", ""go"", ""kubernetes"", ""sql""]",4
+0.010536259264641768,"[""aws"", ""go"", ""nosql"", ""python""]",4
+0.010754250835634355,"[""aws"", ""go"", ""nosql"", ""sql""]",4
+0.010536259264641768,"[""aws"", ""go"", ""open source frameworks"", ""python""]",4
+0.010754250835634355,"[""aws"", ""go"", ""open source frameworks"", ""sql""]",4
+0.012304413118248316,"[""aws"", ""go"", ""python"", ""software engineering""]",4
+0.021532722956934553,"[""aws"", ""go"", ""python"", ""sql""]",4
+0.011262897834617062,"[""aws"", ""go"", ""python"", ""typescript""]",4
+0.011166012691953688,"[""aws"", ""go"", ""software engineering"", ""sql""]",4
+0.010197161265319964,"[""aws"", ""go"", ""sql"", ""typescript""]",4
+0.014145230828852395,"[""aws"", ""java"", ""javascript"", ""kubernetes""]",4
+0.019328585961342827,"[""aws"", ""java"", ""javascript"", ""python""]",4
+0.010705808264302669,"[""aws"", ""java"", ""javascript"", ""software engineering""]",4
+0.01656735939543671,"[""aws"", ""java"", ""javascript"", ""sql""]",4
+0.014387443685510827,"[""aws"", ""java"", ""javascript"", ""typescript""]",4
+0.014290558542847455,"[""aws"", ""java"", ""kubernetes"", ""nosql""]",4
+0.027103618660078477,"[""aws"", ""java"", ""kubernetes"", ""python""]",4
+0.01395146054352565,"[""aws"", ""java"", ""kubernetes"", ""software engineering""]",4
+0.025020588092815967,"[""aws"", ""java"", ""kubernetes"", ""sql""]",4
+0.010730029549968512,"[""aws"", ""java"", ""kubernetes"", ""typescript""]",4
+0.010681586978636826,"[""aws"", ""java"", ""machine learning"", ""python""]",4
+0.018819938962360123,"[""aws"", ""java"", ""nosql"", ""python""]",4
+0.01896526667635518,"[""aws"", ""java"", ""nosql"", ""sql""]",4
+0.012037978975924042,"[""aws"", ""java"", ""open source frameworks"", ""python""]",4
+0.01186842997626314,"[""aws"", ""java"", ""open source frameworks"", ""sql""]",4
+0.019546577532335418,"[""aws"", ""java"", ""python"", ""scala""]",4
+0.017439325679407064,"[""aws"", ""java"", ""python"", ""software engineering""]",4
+0.03439422564549726,"[""aws"", ""java"", ""python"", ""sql""]",4
+0.011989536404592356,"[""aws"", ""java"", ""python"", ""typescript""]",4
+0.014532771399505887,"[""aws"", ""java"", ""scala"", ""sql""]",4
+0.015501622826139611,"[""aws"", ""java"", ""software engineering"", ""sql""]",4
+0.011359782977280434,"[""aws"", ""java"", ""sql"", ""typescript""]",4
+0.013781911543864747,"[""aws"", ""javascript"", ""kubernetes"", ""python""]",4
+0.01317637940221867,"[""aws"", ""javascript"", ""kubernetes"", ""sql""]",4
+0.010996463692292787,"[""aws"", ""javascript"", ""kubernetes"", ""typescript""]",4
+0.01610715496778569,"[""aws"", ""javascript"", ""python"", ""sql""]",4
+0.012813060117231023,"[""aws"", ""javascript"", ""python"", ""typescript""]",4
+0.012377076975245847,"[""aws"", ""javascript"", ""sql"", ""typescript""]",4
+0.014678099113500945,"[""aws"", ""kubernetes"", ""nosql"", ""python""]",4
+0.015986048539456475,"[""aws"", ""kubernetes"", ""nosql"", ""sql""]",4
+0.010269825122317493,"[""aws"", ""kubernetes"", ""open source frameworks"", ""sql""]",4
+0.013055272973889455,"[""aws"", ""kubernetes"", ""python"", ""software engineering""]",4
+0.025723005377125418,"[""aws"", ""kubernetes"", ""python"", ""sql""]",4
+0.01017293997965412,"[""aws"", ""kubernetes"", ""python"", ""typescript""]",4
+0.01264351111757012,"[""aws"", ""kubernetes"", ""software engineering"", ""sql""]",4
+0.010584701835973454,"[""aws"", ""machine learning"", ""python"", ""sql""]",4
+0.02056387153030083,"[""aws"", ""nosql"", ""python"", ""sql""]",4
+0.01140822554861212,"[""aws"", ""open source frameworks"", ""python"", ""sql""]",4
+0.015792278254129728,"[""aws"", ""python"", ""scala"", ""sql""]",4
+0.01518674611248365,"[""aws"", ""python"", ""software engineering"", ""sql""]",4
+0.011214455263285376,"[""aws"", ""python"", ""sql"", ""typescript""]",4
+0.010730029549968512,"[""azure"", ""docker"", ""kubernetes"", ""python""]",4
+0.010051833551324904,"[""azure"", ""gcp"", ""java"", ""python""]",4
+0.01056048055030761,"[""azure"", ""java"", ""python"", ""sql""]",4
+0.010342488979315022,"[""cloud computing"", ""docker"", ""go"", ""java""]",4
+0.010875357263963572,"[""cloud computing"", ""docker"", ""go"", ""kubernetes""]",4
+0.010221382550985807,"[""cloud computing"", ""docker"", ""go"", ""sql""]",4
+0.014532771399505887,"[""cloud computing"", ""docker"", ""java"", ""kubernetes""]",4
+0.012425519546577533,"[""cloud computing"", ""docker"", ""java"", ""python""]",4
+0.012982609116891924,"[""cloud computing"", ""docker"", ""java"", ""sql""]",4
+0.014508550113840042,"[""cloud computing"", ""docker"", ""kubernetes"", ""python""]",4
+0.013733468972533061,"[""cloud computing"", ""docker"", ""kubernetes"", ""sql""]",4
+0.011989536404592356,"[""cloud computing"", ""docker"", ""python"", ""sql""]",4
+0.010415152836312551,"[""cloud computing"", ""go"", ""java"", ""kubernetes""]",4
+0.012764617545899337,"[""cloud computing"", ""go"", ""java"", ""python""]",4
+0.011941093833260669,"[""cloud computing"", ""go"", ""java"", ""sql""]",4
+0.010051833551324904,"[""cloud computing"", ""go"", ""kubernetes"", ""python""]",4
+0.01024560383665165,"[""cloud computing"", ""go"", ""kubernetes"", ""sql""]",4
+0.011214455263285376,"[""cloud computing"", ""go"", ""python"", ""sql""]",4
+0.01017293997965412,"[""cloud computing"", ""java"", ""javascript"", ""python""]",4
+0.01303105168822361,"[""cloud computing"", ""java"", ""kubernetes"", ""python""]",4
+0.013442813544542945,"[""cloud computing"", ""java"", ""kubernetes"", ""sql""]",4
+0.010996463692292787,"[""cloud computing"", ""java"", ""nosql"", ""python""]",4
+0.011214455263285376,"[""cloud computing"", ""java"", ""nosql"", ""sql""]",4
+0.011384004262946277,"[""cloud computing"", ""java"", ""python"", ""scala""]",4
+0.010899578549629415,"[""cloud computing"", ""java"", ""python"", ""software engineering""]",4
+0.019401249818340356,"[""cloud computing"", ""java"", ""python"", ""sql""]",4
+0.010730029549968512,"[""cloud computing"", ""java"", ""software engineering"", ""sql""]",4
+0.012425519546577533,"[""cloud computing"", ""kubernetes"", ""python"", ""sql""]",4
+0.011384004262946277,"[""cloud computing"", ""nosql"", ""python"", ""sql""]",4
+0.010076054836990747,"[""cloud computing"", ""python"", ""software engineering"", ""sql""]",4
+0.010124497408322435,"[""css"", ""git"", ""html"", ""javascript""]",4
+0.01356391997287216,"[""css"", ""html"", ""java"", ""javascript""]",4
+0.010197161265319964,"[""css"", ""html"", ""javascript"", ""python""]",4
+0.011650438405270552,"[""css"", ""html"", ""javascript"", ""react""]",4
+0.012982609116891924,"[""css"", ""html"", ""javascript"", ""sql""]",4
+0.01017293997965412,"[""data analysis"", ""data visualization"", ""python"", ""r""]",4
+0.013878796686528121,"[""data analysis"", ""data visualization"", ""python"", ""sql""]",4
+0.01186842997626314,"[""data analysis"", ""data visualization"", ""sql"", ""tableau""]",4
+0.01240129826091169,"[""data analysis"", ""python"", ""r"", ""sql""]",4
+0.011262897834617062,"[""data analysis"", ""python"", ""sql"", ""tableau""]",4
+0.011287119120282905,"[""data science"", ""machine learning"", ""python"", ""sql""]",4
+0.01102068497795863,"[""data visualization"", ""machine learning"", ""python"", ""sql""]",4
+0.013975681829191493,"[""data visualization"", ""python"", ""r"", ""sql""]",4
+0.010439374121978394,"[""data visualization"", ""python"", ""r"", ""tableau""]",4
+0.013224821973550356,"[""data visualization"", ""python"", ""sql"", ""tableau""]",4
+0.010463595407644237,"[""docker"", ""gcp"", ""kubernetes"", ""python""]",4
+0.011044906263624473,"[""docker"", ""go"", ""java"", ""javascript""]",4
+0.023107106525214357,"[""docker"", ""go"", ""java"", ""kubernetes""]",4
+0.020999854672286006,"[""docker"", ""go"", ""java"", ""python""]",4
+0.010923799835295258,"[""docker"", ""go"", ""java"", ""software engineering""]",4
+0.020273216102310712,"[""docker"", ""go"", ""java"", ""sql""]",4
+0.012037978975924042,"[""docker"", ""go"", ""javascript"", ""kubernetes""]",4
+0.011529331976941335,"[""docker"", ""go"", ""javascript"", ""python""]",4
+0.011044906263624473,"[""docker"", ""go"", ""javascript"", ""sql""]",4
+0.010051833551324904,"[""docker"", ""go"", ""javascript"", ""typescript""]",4
+0.010826914692631884,"[""docker"", ""go"", ""kubernetes"", ""nosql""]",4
+0.024003294094850556,"[""docker"", ""go"", ""kubernetes"", ""python""]",4
+0.01179576611926561,"[""docker"", ""go"", ""kubernetes"", ""software engineering""]",4
+0.021750714527927144,"[""docker"", ""go"", ""kubernetes"", ""sql""]",4
+0.011190233977619531,"[""docker"", ""go"", ""kubernetes"", ""typescript""]",4
+0.010342488979315022,"[""docker"", ""go"", ""nosql"", ""python""]",4
+0.010681586978636826,"[""docker"", ""go"", ""nosql"", ""sql""]",4
+0.010778472121300198,"[""docker"", ""go"", ""python"", ""software engineering""]",4
+0.020999854672286006,"[""docker"", ""go"", ""python"", ""sql""]",4
+0.010294046407983336,"[""docker"", ""go"", ""python"", ""typescript""]",4
+0.010657365692970983,"[""docker"", ""go"", ""software engineering"", ""sql""]",4
+0.017536210822070436,"[""docker"", ""java"", ""javascript"", ""kubernetes""]",4
+0.015816499539795574,"[""docker"", ""java"", ""javascript"", ""python""]",4
+0.014750762970498474,"[""docker"", ""java"", ""javascript"", ""sql""]",4
+0.01186842997626314,"[""docker"", ""java"", ""javascript"", ""typescript""]",4
+0.014968754541491063,"[""docker"", ""java"", ""kubernetes"", ""nosql""]",4
+0.010875357263963572,"[""docker"", ""java"", ""kubernetes"", ""open source frameworks""]",4
+0.01017293997965412,"[""docker"", ""java"", ""kubernetes"", ""open source rdbms""]",4
+0.031584556508259455,"[""docker"", ""java"", ""kubernetes"", ""python""]",4
+0.011141791406287845,"[""docker"", ""java"", ""kubernetes"", ""scala""]",4
+0.01557428668313714,"[""docker"", ""java"", ""kubernetes"", ""software engineering""]",4
+0.028774887371021653,"[""docker"", ""java"", ""kubernetes"", ""sql""]",4
+0.012498183403575062,"[""docker"", ""java"", ""kubernetes"", ""typescript""]",4
+0.013685026401201375,"[""docker"", ""java"", ""nosql"", ""python""]",4
+0.014823426827496003,"[""docker"", ""java"", ""nosql"", ""sql""]",4
+0.010051833551324904,"[""docker"", ""java"", ""open source frameworks"", ""python""]",4
+0.010899578549629415,"[""docker"", ""java"", ""open source frameworks"", ""sql""]",4
+0.010051833551324904,"[""docker"", ""java"", ""open source rdbms"", ""sql""]",4
+0.011359782977280434,"[""docker"", ""java"", ""python"", ""scala""]",4
+0.0134185922588771,"[""docker"", ""java"", ""python"", ""software engineering""]",4
+0.026909848374751733,"[""docker"", ""java"", ""python"", ""sql""]",4
+0.010802693406966041,"[""docker"", ""java"", ""python"", ""typescript""]",4
+0.010294046407983336,"[""docker"", ""java"", ""scala"", ""sql""]",4
+0.0134185922588771,"[""docker"", ""java"", ""software engineering"", ""sql""]",4
+0.010899578549629415,"[""docker"", ""java"", ""sql"", ""typescript""]",4
+0.017245555394080316,"[""docker"", ""javascript"", ""kubernetes"", ""python""]",4
+0.016155597539117376,"[""docker"", ""javascript"", ""kubernetes"", ""sql""]",4
+0.013152158116552827,"[""docker"", ""javascript"", ""kubernetes"", ""typescript""]",4
+0.014532771399505887,"[""docker"", ""javascript"", ""python"", ""sql""]",4
+0.011747323547933924,"[""docker"", ""javascript"", ""python"", ""typescript""]",4
+0.01162621711960471,"[""docker"", ""javascript"", ""sql"", ""typescript""]",4
+0.015259409969481181,"[""docker"", ""kubernetes"", ""nosql"", ""python""]",4
+0.016664244538100084,"[""docker"", ""kubernetes"", ""nosql"", ""sql""]",4
+0.010512037978975925,"[""docker"", ""kubernetes"", ""open source frameworks"", ""python""]",4
+0.011238676548951219,"[""docker"", ""kubernetes"", ""open source frameworks"", ""sql""]",4
+0.010051833551324904,"[""docker"", ""kubernetes"", ""open source rdbms"", ""python""]",4
+0.010439374121978394,"[""docker"", ""kubernetes"", ""open source rdbms"", ""sql""]",4
+0.011141791406287845,"[""docker"", ""kubernetes"", ""python"", ""scala""]",4
+0.01533207382647871,"[""docker"", ""kubernetes"", ""python"", ""software engineering""]",4
+0.030809475366952478,"[""docker"", ""kubernetes"", ""python"", ""sql""]",4
+0.012207527975584944,"[""docker"", ""kubernetes"", ""python"", ""typescript""]",4
+0.01010027612265659,"[""docker"", ""kubernetes"", ""scala"", ""sql""]",4
+0.014266337257181612,"[""docker"", ""kubernetes"", ""software engineering"", ""sql""]",4
+0.01179576611926561,"[""docker"", ""kubernetes"", ""sql"", ""typescript""]",4
+0.015235188683815336,"[""docker"", ""nosql"", ""python"", ""sql""]",4
+0.010584701835973454,"[""docker"", ""open source frameworks"", ""python"", ""sql""]",4
+0.01002761226565906,"[""docker"", ""open source rdbms"", ""python"", ""sql""]",4
+0.010366710264980865,"[""docker"", ""python"", ""scala"", ""sql""]",4
+0.013152158116552827,"[""docker"", ""python"", ""software engineering"", ""sql""]",4
+0.010948021120961101,"[""docker"", ""python"", ""sql"", ""typescript""]",4
+0.01056048055030761,"[""gcp"", ""java"", ""python"", ""sql""]",4
+0.011723102262268081,"[""go"", ""java"", ""javascript"", ""kubernetes""]",4
+0.016761129680763456,"[""go"", ""java"", ""javascript"", ""python""]",4
+0.013224821973550356,"[""go"", ""java"", ""javascript"", ""sql""]",4
+0.013127936830886984,"[""go"", ""java"", ""javascript"", ""typescript""]",4
+0.021920263527588045,"[""go"", ""java"", ""kubernetes"", ""python""]",4
+0.010948021120961101,"[""go"", ""java"", ""kubernetes"", ""software engineering""]",4
+0.020321658673642398,"[""go"", ""java"", ""kubernetes"", ""sql""]",4
+0.010318267693649179,"[""go"", ""java"", ""nosql"", ""sql""]",4
+0.011069127549290316,"[""go"", ""java"", ""open source frameworks"", ""python""]",4
+0.01140822554861212,"[""go"", ""java"", ""open source frameworks"", ""sql""]",4
+0.014629656542169259,"[""go"", ""java"", ""python"", ""scala""]",4
+0.013903017972193964,"[""go"", ""java"", ""python"", ""software engineering""]",4
+0.02395485152351887,"[""go"", ""java"", ""python"", ""sql""]",4
+0.013224821973550356,"[""go"", ""java"", ""python"", ""typescript""]",4
+0.010294046407983336,"[""go"", ""java"", ""scala"", ""sql""]",4
+0.01257084726057259,"[""go"", ""java"", ""software engineering"", ""sql""]",4
+0.011723102262268081,"[""go"", ""java"", ""sql"", ""typescript""]",4
+0.012231749261250787,"[""go"", ""javascript"", ""kubernetes"", ""python""]",4
+0.011117570120622002,"[""go"", ""javascript"", ""kubernetes"", ""sql""]",4
+0.01017293997965412,"[""go"", ""javascript"", ""kubernetes"", ""typescript""]",4
+0.013515477401540474,"[""go"", ""javascript"", ""python"", ""sql""]",4
+0.013878796686528121,"[""go"", ""javascript"", ""python"", ""typescript""]",4
+0.012280191832582473,"[""go"", ""javascript"", ""sql"", ""typescript""]",4
+0.010463595407644237,"[""go"", ""kubernetes"", ""nosql"", ""python""]",4
+0.010778472121300198,"[""go"", ""kubernetes"", ""nosql"", ""sql""]",4
+0.010802693406966041,"[""go"", ""kubernetes"", ""python"", ""software engineering""]",4
+0.021072518529283536,"[""go"", ""kubernetes"", ""python"", ""sql""]",4
+0.010415152836312551,"[""go"", ""kubernetes"", ""python"", ""typescript""]",4
+0.01063314440730514,"[""go"", ""kubernetes"", ""software engineering"", ""sql""]",4
+0.010802693406966041,"[""go"", ""nosql"", ""python"", ""sql""]",4
+0.011166012691953688,"[""go"", ""open source frameworks"", ""python"", ""sql""]",4
+0.01024560383665165,"[""go"", ""python"", ""scala"", ""sql""]",4
+0.012304413118248316,"[""go"", ""python"", ""software engineering"", ""sql""]",4
+0.012449740832243376,"[""go"", ""python"", ""sql"", ""typescript""]",4
+0.011214455263285376,"[""hadoop"", ""java"", ""python"", ""spark""]",4
+0.011601995833938866,"[""hadoop"", ""python"", ""spark"", ""sql""]",4
+0.01002761226565906,"[""html/css"", ""java"", ""javascript"", ""sql""]",4
+0.010754250835634355,"[""html/css"", ""java"", ""javascript"", ""typescript""]",4
+0.010148718693988278,"[""html/css"", ""javascript"", ""sql"", ""typescript""]",4
+0.015840720825461417,"[""java"", ""javascript"", ""kubernetes"", ""python""]",4
+0.014678099113500945,"[""java"", ""javascript"", ""kubernetes"", ""sql""]",4
+0.011698880976602238,"[""java"", ""javascript"", ""kubernetes"", ""typescript""]",4
+0.011505110691275492,"[""java"", ""javascript"", ""python"", ""software engineering""]",4
+0.020975633386620163,"[""java"", ""javascript"", ""python"", ""sql""]",4
+0.01479920554183016,"[""java"", ""javascript"", ""python"", ""typescript""]",4
+0.010730029549968512,"[""java"", ""javascript"", ""software engineering"", ""sql""]",4
+0.010318267693649179,"[""java"", ""javascript"", ""software engineering"", ""typescript""]",4
+0.014121009543186552,"[""java"", ""javascript"", ""sql"", ""typescript""]",4
+0.013830354115196435,"[""java"", ""kubernetes"", ""nosql"", ""python""]",4
+0.014968754541491063,"[""java"", ""kubernetes"", ""nosql"", ""sql""]",4
+0.010657365692970983,"[""java"", ""kubernetes"", ""open source frameworks"", ""sql""]",4
+0.01148088940560965,"[""java"", ""kubernetes"", ""python"", ""scala""]",4
+0.013660805115535532,"[""java"", ""kubernetes"", ""python"", ""software engineering""]",4
+0.026861405803420047,"[""java"", ""kubernetes"", ""python"", ""sql""]",4
+0.010851135978297729,"[""java"", ""kubernetes"", ""python"", ""typescript""]",4
+0.010221382550985807,"[""java"", ""kubernetes"", ""scala"", ""sql""]",4
+0.013612362544203846,"[""java"", ""kubernetes"", ""software engineering"", ""sql""]",4
+0.010851135978297729,"[""java"", ""kubernetes"", ""sql"", ""typescript""]",4
+0.010536259264641768,"[""java"", ""machine learning"", ""python"", ""scala""]",4
+0.011771544833599767,"[""java"", ""machine learning"", ""python"", ""sql""]",4
+0.010851135978297729,"[""java"", ""nosql"", ""python"", ""scala""]",4
+0.02133895267160781,"[""java"", ""nosql"", ""python"", ""sql""]",4
+0.012062200261589886,"[""java"", ""open source frameworks"", ""python"", ""sql""]",4
+0.011044906263624473,"[""java"", ""open source rdbms"", ""python"", ""sql""]",4
+0.011069127549290316,"[""java"", ""python"", ""scala"", ""spark""]",4
+0.01964346267499879,"[""java"", ""python"", ""scala"", ""sql""]",4
+0.0167853509664293,"[""java"", ""python"", ""software engineering"", ""sql""]",4
+0.013006830402557767,"[""java"", ""python"", ""sql"", ""typescript""]",4
+0.01441166497117667,"[""javascript"", ""kubernetes"", ""python"", ""sql""]",4
+0.011384004262946277,"[""javascript"", ""kubernetes"", ""python"", ""typescript""]",4
+0.011553553262607178,"[""javascript"", ""kubernetes"", ""sql"", ""typescript""]",4
+0.010221382550985807,"[""javascript"", ""python"", ""software engineering"", ""sql""]",4
+0.014121009543186552,"[""javascript"", ""python"", ""sql"", ""typescript""]",4
+0.015428958969142082,"[""kubernetes"", ""nosql"", ""python"", ""sql""]",4
+0.010342488979315022,"[""kubernetes"", ""open source frameworks"", ""python"", ""sql""]",4
+0.010390931550646708,"[""kubernetes"", ""python"", ""scala"", ""sql""]",4
+0.013055272973889455,"[""kubernetes"", ""python"", ""software engineering"", ""sql""]",4
+0.01102068497795863,"[""kubernetes"", ""python"", ""sql"", ""typescript""]",4
+0.01010027612265659,"[""machine learning"", ""python"", ""pytorch"", ""tensorflow""]",4
+0.0120137576902582,"[""machine learning"", ""python"", ""r"", ""sql""]",4
+0.013781911543864747,"[""python"", ""r"", ""sql"", ""tableau""]",4
+0.010148718693988278,"[""agile"", ""aws"", ""docker"", ""go"", ""java""]",5
+0.010536259264641768,"[""agile"", ""aws"", ""docker"", ""go"", ""kubernetes""]",5
+0.010148718693988278,"[""agile"", ""aws"", ""docker"", ""go"", ""python""]",5
+0.010318267693649179,"[""agile"", ""aws"", ""docker"", ""go"", ""sql""]",5
+0.014750762970498474,"[""agile"", ""aws"", ""docker"", ""java"", ""kubernetes""]",5
+0.013442813544542945,"[""agile"", ""aws"", ""docker"", ""java"", ""python""]",5
+0.013806132829530592,"[""agile"", ""aws"", ""docker"", ""java"", ""sql""]",5
+0.01024560383665165,"[""agile"", ""aws"", ""docker"", ""kubernetes"", ""nosql""]",5
+0.014314779828513298,"[""agile"", ""aws"", ""docker"", ""kubernetes"", ""python""]",5
+0.014363222399844984,"[""agile"", ""aws"", ""docker"", ""kubernetes"", ""sql""]",5
+0.010342488979315022,"[""agile"", ""aws"", ""docker"", ""nosql"", ""sql""]",5
+0.013539698687206317,"[""agile"", ""aws"", ""docker"", ""python"", ""sql""]",5
+0.010051833551324904,"[""agile"", ""aws"", ""go"", ""java"", ""kubernetes""]",5
+0.011916872547594826,"[""agile"", ""aws"", ""go"", ""java"", ""python""]",5
+0.011844208690597297,"[""agile"", ""aws"", ""go"", ""java"", ""sql""]",5
+0.010148718693988278,"[""agile"", ""aws"", ""go"", ""kubernetes"", ""python""]",5
+0.010269825122317493,"[""agile"", ""aws"", ""go"", ""kubernetes"", ""sql""]",5
+0.011650438405270552,"[""agile"", ""aws"", ""go"", ""python"", ""sql""]",5
+0.012958387831226081,"[""agile"", ""aws"", ""java"", ""kubernetes"", ""python""]",5
+0.013394370973211257,"[""agile"", ""aws"", ""java"", ""kubernetes"", ""sql""]",5
+0.01179576611926561,"[""agile"", ""aws"", ""java"", ""nosql"", ""python""]",5
+0.011989536404592356,"[""agile"", ""aws"", ""java"", ""nosql"", ""sql""]",5
+0.010076054836990747,"[""agile"", ""aws"", ""java"", ""python"", ""scala""]",5
+0.017826866250060552,"[""agile"", ""aws"", ""java"", ""python"", ""sql""]",5
+0.010124497408322435,"[""agile"", ""aws"", ""kubernetes"", ""nosql"", ""sql""]",5
+0.013055272973889455,"[""agile"", ""aws"", ""kubernetes"", ""python"", ""sql""]",5
+0.012231749261250787,"[""agile"", ""aws"", ""nosql"", ""python"", ""sql""]",5
+0.01024560383665165,"[""agile"", ""docker"", ""go"", ""java"", ""kubernetes""]",5
+0.010197161265319964,"[""agile"", ""docker"", ""go"", ""java"", ""sql""]",5
+0.010318267693649179,"[""agile"", ""docker"", ""go"", ""kubernetes"", ""python""]",5
+0.010439374121978394,"[""agile"", ""docker"", ""go"", ""kubernetes"", ""sql""]",5
+0.010124497408322435,"[""agile"", ""docker"", ""go"", ""python"", ""sql""]",5
+0.013491256115874631,"[""agile"", ""docker"", ""java"", ""kubernetes"", ""python""]",5
+0.013709247686867218,"[""agile"", ""docker"", ""java"", ""kubernetes"", ""sql""]",5
+0.013152158116552827,"[""agile"", ""docker"", ""java"", ""python"", ""sql""]",5
+0.010197161265319964,"[""agile"", ""docker"", ""kubernetes"", ""nosql"", ""sql""]",5
+0.013467034830208788,"[""agile"", ""docker"", ""kubernetes"", ""python"", ""sql""]",5
+0.010076054836990747,"[""agile"", ""go"", ""java"", ""kubernetes"", ""sql""]",5
+0.011601995833938866,"[""agile"", ""go"", ""java"", ""python"", ""sql""]",5
+0.01002761226565906,"[""agile"", ""go"", ""kubernetes"", ""python"", ""sql""]",5
+0.012691953688901808,"[""agile"", ""java"", ""kubernetes"", ""python"", ""sql""]",5
+0.012304413118248316,"[""agile"", ""java"", ""nosql"", ""python"", ""sql""]",5
+0.010366710264980865,"[""agile practices"", ""docker"", ""java"", ""kubernetes"", ""sql""]",5
+0.010124497408322435,"[""agile practices"", ""docker"", ""kubernetes"", ""python"", ""sql""]",5
+0.010730029549968512,"[""agile practices"", ""go"", ""java"", ""python"", ""sql""]",5
+0.01017293997965412,"[""aws"", ""azure"", ""docker"", ""kubernetes"", ""python""]",5
+0.010124497408322435,"[""aws"", ""cloud computing"", ""docker"", ""go"", ""kubernetes""]",5
+0.012667732403235963,"[""aws"", ""cloud computing"", ""docker"", ""java"", ""kubernetes""]",5
+0.01109334883495616,"[""aws"", ""cloud computing"", ""docker"", ""java"", ""python""]",5
+0.011747323547933924,"[""aws"", ""cloud computing"", ""docker"", ""java"", ""sql""]",5
+0.012595068546238434,"[""aws"", ""cloud computing"", ""docker"", ""kubernetes"", ""python""]",5
+0.01225597054691663,"[""aws"", ""cloud computing"", ""docker"", ""kubernetes"", ""sql""]",5
+0.010754250835634355,"[""aws"", ""cloud computing"", ""docker"", ""python"", ""sql""]",5
+0.011238676548951219,"[""aws"", ""cloud computing"", ""go"", ""java"", ""python""]",5
+0.011117570120622002,"[""aws"", ""cloud computing"", ""go"", ""java"", ""sql""]",5
+0.010439374121978394,"[""aws"", ""cloud computing"", ""go"", ""python"", ""sql""]",5
+0.011384004262946277,"[""aws"", ""cloud computing"", ""java"", ""kubernetes"", ""python""]",5
+0.01186842997626314,"[""aws"", ""cloud computing"", ""java"", ""kubernetes"", ""sql""]",5
+0.015550065397471297,"[""aws"", ""cloud computing"", ""java"", ""python"", ""sql""]",5
+0.010996463692292787,"[""aws"", ""cloud computing"", ""kubernetes"", ""python"", ""sql""]",5
+0.010197161265319964,"[""aws"", ""docker"", ""gcp"", ""kubernetes"", ""python""]",5
+0.01995833938865475,"[""aws"", ""docker"", ""go"", ""java"", ""kubernetes""]",5
+0.017851087535726395,"[""aws"", ""docker"", ""go"", ""java"", ""python""]",5
+0.017754202393063023,"[""aws"", ""docker"", ""go"", ""java"", ""sql""]",5
+0.010439374121978394,"[""aws"", ""docker"", ""go"", ""kubernetes"", ""nosql""]",5
+0.020515428958969142,"[""aws"", ""docker"", ""go"", ""kubernetes"", ""python""]",5
+0.010390931550646708,"[""aws"", ""docker"", ""go"", ""kubernetes"", ""software engineering""]",5
+0.019062151819018554,"[""aws"", ""docker"", ""go"", ""kubernetes"", ""sql""]",5
+0.01002761226565906,"[""aws"", ""docker"", ""go"", ""nosql"", ""python""]",5
+0.010318267693649179,"[""aws"", ""docker"", ""go"", ""nosql"", ""sql""]",5
+0.018383955820374945,"[""aws"", ""docker"", ""go"", ""python"", ""sql""]",5
+0.013249043259216199,"[""aws"", ""docker"", ""java"", ""javascript"", ""kubernetes""]",5
+0.011916872547594826,"[""aws"", ""docker"", ""java"", ""javascript"", ""python""]",5
+0.011747323547933924,"[""aws"", ""docker"", ""java"", ""javascript"", ""sql""]",5
+0.013612362544203846,"[""aws"", ""docker"", ""java"", ""kubernetes"", ""nosql""]",5
+0.024851039093155065,"[""aws"", ""docker"", ""java"", ""kubernetes"", ""python""]",5
+0.01317637940221867,"[""aws"", ""docker"", ""java"", ""kubernetes"", ""software engineering""]",5
+0.02383374509518965,"[""aws"", ""docker"", ""java"", ""kubernetes"", ""sql""]",5
+0.010221382550985807,"[""aws"", ""docker"", ""java"", ""kubernetes"", ""typescript""]",5
+0.012546625974906748,"[""aws"", ""docker"", ""java"", ""nosql"", ""python""]",5
+0.013612362544203846,"[""aws"", ""docker"", ""java"", ""nosql"", ""sql""]",5
+0.011287119120282905,"[""aws"", ""docker"", ""java"", ""python"", ""software engineering""]",5
+0.022428910526570752,"[""aws"", ""docker"", ""java"", ""python"", ""sql""]",5
+0.011771544833599767,"[""aws"", ""docker"", ""java"", ""software engineering"", ""sql""]",5
+0.013127936830886984,"[""aws"", ""docker"", ""javascript"", ""kubernetes"", ""python""]",5
+0.012837281402896866,"[""aws"", ""docker"", ""javascript"", ""kubernetes"", ""sql""]",5
+0.01056048055030761,"[""aws"", ""docker"", ""javascript"", ""kubernetes"", ""typescript""]",5
+0.011650438405270552,"[""aws"", ""docker"", ""javascript"", ""python"", ""sql""]",5
+0.013830354115196435,"[""aws"", ""docker"", ""kubernetes"", ""nosql"", ""python""]",5
+0.015114082255486121,"[""aws"", ""docker"", ""kubernetes"", ""nosql"", ""sql""]",5
+0.010269825122317493,"[""aws"", ""docker"", ""kubernetes"", ""open source frameworks"", ""sql""]",5
+0.012425519546577533,"[""aws"", ""docker"", ""kubernetes"", ""python"", ""software engineering""]",5
+0.02443927723683573,"[""aws"", ""docker"", ""kubernetes"", ""python"", ""sql""]",5
+0.012280191832582473,"[""aws"", ""docker"", ""kubernetes"", ""software engineering"", ""sql""]",5
+0.01395146054352565,"[""aws"", ""docker"", ""nosql"", ""python"", ""sql""]",5
+0.011287119120282905,"[""aws"", ""docker"", ""python"", ""software engineering"", ""sql""]",5
+0.01024560383665165,"[""aws"", ""gcp"", ""java"", ""python"", ""sql""]",5
+0.01232863440391416,"[""aws"", ""go"", ""java"", ""javascript"", ""python""]",5
+0.010415152836312551,"[""aws"", ""go"", ""java"", ""javascript"", ""sql""]",5
+0.010390931550646708,"[""aws"", ""go"", ""java"", ""javascript"", ""typescript""]",5
+0.0181901855350482,"[""aws"", ""go"", ""java"", ""kubernetes"", ""python""]",5
+0.017754202393063023,"[""aws"", ""go"", ""java"", ""kubernetes"", ""sql""]",5
+0.010318267693649179,"[""aws"", ""go"", ""java"", ""open source frameworks"", ""sql""]",5
+0.011311340405948748,"[""aws"", ""go"", ""java"", ""python"", ""software engineering""]",5
+0.01995833938865475,"[""aws"", ""go"", ""java"", ""python"", ""sql""]",5
+0.010512037978975925,"[""aws"", ""go"", ""java"", ""python"", ""typescript""]",5
+0.010851135978297729,"[""aws"", ""go"", ""java"", ""software engineering"", ""sql""]",5
+0.010608923121639297,"[""aws"", ""go"", ""javascript"", ""python"", ""sql""]",5
+0.010948021120961101,"[""aws"", ""go"", ""javascript"", ""python"", ""typescript""]",5
+0.010124497408322435,"[""aws"", ""go"", ""kubernetes"", ""nosql"", ""python""]",5
+0.010390931550646708,"[""aws"", ""go"", ""kubernetes"", ""nosql"", ""sql""]",5
+0.01840817710604079,"[""aws"", ""go"", ""kubernetes"", ""python"", ""sql""]",5
+0.010221382550985807,"[""aws"", ""go"", ""nosql"", ""python"", ""sql""]",5
+0.010076054836990747,"[""aws"", ""go"", ""open source frameworks"", ""python"", ""sql""]",5
+0.01056048055030761,"[""aws"", ""go"", ""python"", ""software engineering"", ""sql""]",5
+0.010124497408322435,"[""aws"", ""go"", ""python"", ""sql"", ""typescript""]",5
+0.011965315118926513,"[""aws"", ""java"", ""javascript"", ""kubernetes"", ""python""]",5
+0.01162621711960471,"[""aws"", ""java"", ""javascript"", ""kubernetes"", ""sql""]",5
+0.013927239257859807,"[""aws"", ""java"", ""javascript"", ""python"", ""sql""]",5
+0.011287119120282905,"[""aws"", ""java"", ""javascript"", ""python"", ""typescript""]",5
+0.010948021120961101,"[""aws"", ""java"", ""javascript"", ""sql"", ""typescript""]",5
+0.01257084726057259,"[""aws"", ""java"", ""kubernetes"", ""nosql"", ""python""]",5
+0.01356391997287216,"[""aws"", ""java"", ""kubernetes"", ""nosql"", ""sql""]",5
+0.011262897834617062,"[""aws"", ""java"", ""kubernetes"", ""python"", ""software engineering""]",5
+0.02218669766991232,"[""aws"", ""java"", ""kubernetes"", ""python"", ""sql""]",5
+0.011747323547933924,"[""aws"", ""java"", ""kubernetes"", ""software engineering"", ""sql""]",5
+0.016930678680424357,"[""aws"", ""java"", ""nosql"", ""python"", ""sql""]",5
+0.010826914692631884,"[""aws"", ""java"", ""open source frameworks"", ""python"", ""sql""]",5
+0.01441166497117667,"[""aws"", ""java"", ""python"", ""scala"", ""sql""]",5
+0.013539698687206317,"[""aws"", ""java"", ""python"", ""software engineering"", ""sql""]",5
+0.010124497408322435,"[""aws"", ""java"", ""python"", ""sql"", ""typescript""]",5
+0.01148088940560965,"[""aws"", ""javascript"", ""kubernetes"", ""python"", ""sql""]",5
+0.010851135978297729,"[""aws"", ""javascript"", ""python"", ""sql"", ""typescript""]",5
+0.013903017972193964,"[""aws"", ""kubernetes"", ""nosql"", ""python"", ""sql""]",5
+0.011117570120622002,"[""aws"", ""kubernetes"", ""python"", ""software engineering"", ""sql""]",5
+0.01017293997965412,"[""cloud computing"", ""docker"", ""go"", ""java"", ""kubernetes""]",5
+0.010124497408322435,"[""cloud computing"", ""docker"", ""go"", ""kubernetes"", ""sql""]",5
+0.012062200261589886,"[""cloud computing"", ""docker"", ""java"", ""kubernetes"", ""python""]",5
+0.012691953688901808,"[""cloud computing"", ""docker"", ""java"", ""kubernetes"", ""sql""]",5
+0.011238676548951219,"[""cloud computing"", ""docker"", ""java"", ""python"", ""sql""]",5
+0.011723102262268081,"[""cloud computing"", ""docker"", ""kubernetes"", ""python"", ""sql""]",5
+0.010003390979993218,"[""cloud computing"", ""go"", ""java"", ""kubernetes"", ""sql""]",5
+0.010972242406626944,"[""cloud computing"", ""go"", ""java"", ""python"", ""sql""]",5
+0.01162621711960471,"[""cloud computing"", ""java"", ""kubernetes"", ""python"", ""sql""]",5
+0.010899578549629415,"[""docker"", ""go"", ""java"", ""javascript"", ""kubernetes""]",5
+0.010390931550646708,"[""docker"", ""go"", ""java"", ""javascript"", ""python""]",5
+0.010269825122317493,"[""docker"", ""go"", ""java"", ""javascript"", ""sql""]",5
+0.02056387153030083,"[""docker"", ""go"", ""java"", ""kubernetes"", ""python""]",5
+0.010778472121300198,"[""docker"", ""go"", ""java"", ""kubernetes"", ""software engineering""]",5
+0.02003100324565228,"[""docker"", ""go"", ""java"", ""kubernetes"", ""sql""]",5
+0.010051833551324904,"[""docker"", ""go"", ""java"", ""python"", ""software engineering""]",5
+0.019328585961342827,"[""docker"", ""go"", ""java"", ""python"", ""sql""]",5
+0.010269825122317493,"[""docker"", ""go"", ""java"", ""software engineering"", ""sql""]",5
+0.011384004262946277,"[""docker"", ""go"", ""javascript"", ""kubernetes"", ""python""]",5
+0.011044906263624473,"[""docker"", ""go"", ""javascript"", ""kubernetes"", ""sql""]",5
+0.01002761226565906,"[""docker"", ""go"", ""javascript"", ""kubernetes"", ""typescript""]",5
+0.01056048055030761,"[""docker"", ""go"", ""javascript"", ""python"", ""sql""]",5
+0.010221382550985807,"[""docker"", ""go"", ""kubernetes"", ""nosql"", ""python""]",5
+0.01056048055030761,"[""docker"", ""go"", ""kubernetes"", ""nosql"", ""sql""]",5
+0.010536259264641768,"[""docker"", ""go"", ""kubernetes"", ""python"", ""software engineering""]",5
+0.020757641815627573,"[""docker"", ""go"", ""kubernetes"", ""python"", ""sql""]",5
+0.010269825122317493,"[""docker"", ""go"", ""kubernetes"", ""python"", ""typescript""]",5
+0.01056048055030761,"[""docker"", ""go"", ""kubernetes"", ""software engineering"", ""sql""]",5
+0.010124497408322435,"[""docker"", ""go"", ""nosql"", ""python"", ""sql""]",5
+0.010076054836990747,"[""docker"", ""go"", ""python"", ""software engineering"", ""sql""]",5
+0.01455699268517173,"[""docker"", ""java"", ""javascript"", ""kubernetes"", ""python""]",5
+0.014048345686189023,"[""docker"", ""java"", ""javascript"", ""kubernetes"", ""sql""]",5
+0.011335561691614591,"[""docker"", ""java"", ""javascript"", ""kubernetes"", ""typescript""]",5
+0.012958387831226081,"[""docker"", ""java"", ""javascript"", ""python"", ""sql""]",5
+0.010221382550985807,"[""docker"", ""java"", ""javascript"", ""python"", ""typescript""]",5
+0.010487816693310082,"[""docker"", ""java"", ""javascript"", ""sql"", ""typescript""]",5
+0.012982609116891924,"[""docker"", ""java"", ""kubernetes"", ""nosql"", ""python""]",5
+0.01402412440052318,"[""docker"", ""java"", ""kubernetes"", ""nosql"", ""sql""]",5
+0.010657365692970983,"[""docker"", ""java"", ""kubernetes"", ""open source frameworks"", ""sql""]",5
+0.010851135978297729,"[""docker"", ""java"", ""kubernetes"", ""python"", ""scala""]",5
+0.012861502688562709,"[""docker"", ""java"", ""kubernetes"", ""python"", ""software engineering""]",5
+0.025529235091798674,"[""docker"", ""java"", ""kubernetes"", ""python"", ""sql""]",5
+0.010608923121639297,"[""docker"", ""java"", ""kubernetes"", ""python"", ""typescript""]",5
+0.012982609116891924,"[""docker"", ""java"", ""kubernetes"", ""software engineering"", ""sql""]",5
+0.01063314440730514,"[""docker"", ""java"", ""kubernetes"", ""sql"", ""typescript""]",5
+0.013152158116552827,"[""docker"", ""java"", ""nosql"", ""python"", ""sql""]",5
+0.010003390979993218,"[""docker"", ""java"", ""open source frameworks"", ""python"", ""sql""]",5
+0.010148718693988278,"[""docker"", ""java"", ""python"", ""scala"", ""sql""]",5
+0.011916872547594826,"[""docker"", ""java"", ""python"", ""software engineering"", ""sql""]",5
+0.010051833551324904,"[""docker"", ""java"", ""python"", ""sql"", ""typescript""]",5
+0.013999903114857336,"[""docker"", ""javascript"", ""kubernetes"", ""python"", ""sql""]",5
+0.011141791406287845,"[""docker"", ""javascript"", ""kubernetes"", ""python"", ""typescript""]",5
+0.011311340405948748,"[""docker"", ""javascript"", ""kubernetes"", ""sql"", ""typescript""]",5
+0.010608923121639297,"[""docker"", ""javascript"", ""python"", ""sql"", ""typescript""]",5
+0.01441166497117667,"[""docker"", ""kubernetes"", ""nosql"", ""python"", ""sql""]",5
+0.010342488979315022,"[""docker"", ""kubernetes"", ""open source frameworks"", ""python"", ""sql""]",5
+0.012667732403235963,"[""docker"", ""kubernetes"", ""python"", ""software engineering"", ""sql""]",5
+0.010923799835295258,"[""docker"", ""kubernetes"", ""python"", ""sql"", ""typescript""]",5
+0.011117570120622002,"[""go"", ""java"", ""javascript"", ""kubernetes"", ""python""]",5
+0.010342488979315022,"[""go"", ""java"", ""javascript"", ""kubernetes"", ""sql""]",5
+0.01264351111757012,"[""go"", ""java"", ""javascript"", ""python"", ""sql""]",5
+0.012885723974228552,"[""go"", ""java"", ""javascript"", ""python"", ""typescript""]",5
+0.011553553262607178,"[""go"", ""java"", ""javascript"", ""sql"", ""typescript""]",5
+0.010051833551324904,"[""go"", ""java"", ""kubernetes"", ""python"", ""software engineering""]",5
+0.019377028532674513,"[""go"", ""java"", ""kubernetes"", ""python"", ""sql""]",5
+0.010269825122317493,"[""go"", ""java"", ""kubernetes"", ""software engineering"", ""sql""]",5
+0.010681586978636826,"[""go"", ""java"", ""open source frameworks"", ""python"", ""sql""]",5
+0.01024560383665165,"[""go"", ""java"", ""python"", ""scala"", ""sql""]",5
+0.011892651261928983,"[""go"", ""java"", ""python"", ""software engineering"", ""sql""]",5
+0.011674659690936395,"[""go"", ""java"", ""python"", ""sql"", ""typescript""]",5
+0.01063314440730514,"[""go"", ""javascript"", ""kubernetes"", ""python"", ""sql""]",5
+0.010003390979993218,"[""go"", ""javascript"", ""kubernetes"", ""python"", ""typescript""]",5
+0.01225597054691663,"[""go"", ""javascript"", ""python"", ""sql"", ""typescript""]",5
+0.010197161265319964,"[""go"", ""kubernetes"", ""nosql"", ""python"", ""sql""]",5
+0.010051833551324904,"[""go"", ""kubernetes"", ""python"", ""software engineering"", ""sql""]",5
+0.012837281402896866,"[""java"", ""javascript"", ""kubernetes"", ""python"", ""sql""]",5
+0.01024560383665165,"[""java"", ""javascript"", ""kubernetes"", ""python"", ""typescript""]",5
+0.010439374121978394,"[""java"", ""javascript"", ""kubernetes"", ""sql"", ""typescript""]",5
+0.012595068546238434,"[""java"", ""javascript"", ""python"", ""sql"", ""typescript""]",5
+0.013200600687884513,"[""java"", ""kubernetes"", ""nosql"", ""python"", ""sql""]",5
+0.01010027612265659,"[""java"", ""kubernetes"", ""python"", ""scala"", ""sql""]",5
+0.011965315118926513,"[""java"", ""kubernetes"", ""python"", ""software engineering"", ""sql""]",5
+0.010076054836990747,"[""java"", ""kubernetes"", ""python"", ""sql"", ""typescript""]",5
+0.010657365692970983,"[""javascript"", ""kubernetes"", ""python"", ""sql"", ""typescript""]",5
