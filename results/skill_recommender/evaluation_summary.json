@@ -1,0 +1,49 @@
+{
+  "queries": 10262,
+  "k": 10,
+  "mask_fraction": 0.3,
+  "duplicate_train_profiles_excluded": 53,
+  "target_recoverability": 0.6612251992085139,
+  "metrics": [
+    {
+      "method": "rules",
+      "precision_at_k": 0.0744591697524849,
+      "recall_at_k": 0.10830568265532119,
+      "hit_rate_at_k": 0.44913272266614696,
+      "returned": 5.769830442408887,
+      "recoverable_recall_at_k": 0.145122101417522,
+      "catalog_coverage": 0.015775298191612157,
+      "query_coverage": 0.8720522315338141
+    },
+    {
+      "method": "jaccard",
+      "precision_at_k": 0.16917754823621128,
+      "recall_at_k": 0.2531794728832498,
+      "hit_rate_at_k": 0.7202299746638082,
+      "returned": 9.968816994737868,
+      "recoverable_recall_at_k": 0.3561829257039971,
+      "catalog_coverage": 0.5325125048095422,
+      "query_coverage": 0.9968816994737868
+    },
+    {
+      "method": "tfidf",
+      "precision_at_k": 0.17340674332488792,
+      "recall_at_k": 0.25793138296472096,
+      "hit_rate_at_k": 0.7240304034301306,
+      "returned": 9.968816994737868,
+      "recoverable_recall_at_k": 0.36438548929714987,
+      "catalog_coverage": 0.5688726433243555,
+      "query_coverage": 0.9968816994737868
+    },
+    {
+      "method": "svd",
+      "precision_at_k": 0.1425258234262327,
+      "recall_at_k": 0.21247447002695846,
+      "hit_rate_at_k": 0.644123952445917,
+      "returned": 9.987331904112258,
+      "recoverable_recall_at_k": 0.2878988655559056,
+      "catalog_coverage": 0.4447864563293574,
+      "query_coverage": 0.9987331904112259
+    }
+  ]
+}
