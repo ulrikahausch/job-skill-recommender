@@ -17,11 +17,12 @@ MIN_PAIR_COUNT = 20
 SEED = 1
 
 
-def build_skill_graph(matrix, skills, counts):
+def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
+                      min_pair_count=MIN_PAIR_COUNT):
     """Connects frequent skills that occur together more often than chance."""
     frequent_columns = []
     for column, count in enumerate(counts):
-        if count >= MIN_SKILL_COUNT:
+        if count >= min_skill_count:
             frequent_columns.append(column)
 
     frequent_matrix = matrix[:, frequent_columns]
@@ -39,7 +40,7 @@ def build_skill_graph(matrix, skills, counts):
         row = pairs.row[pair_index]
         column = pairs.col[pair_index]
         pair_count = pairs.data[pair_index]
-        if pair_count < MIN_PAIR_COUNT:
+        if pair_count < min_pair_count:
             continue
 
         first = frequent_columns[row]
