@@ -10,6 +10,8 @@ from skill_recommender import METHODS, SkillRecommender
 TEST_DATA_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "skill_recommender"
 TOP_N = 10
+APPROACHES = {"rules": "Association", "tfidf": "Similarity",
+              "svd": "Similarity", "kmeans": "Clustering", "louvain": "Graph"}
 
 
 def ranking_metrics(predicted, target, k):
@@ -66,9 +68,12 @@ def evaluate(model, test_jobs, folder=OUTPUT_PATH, k=TOP_N):
     metrics["catalog_coverage"] = [len(catalog[method]) / model.candidates.sum() for method in metrics.index]
     metrics["query_coverage"] = details.returned.gt(0).groupby(details.method).mean()
     metrics = metrics.reset_index()
+    metrics.insert(1, "approach", metrics.method.map(APPROACHES))
     metrics.to_csv(folder / "evaluation_metrics.csv", index=False)
     target_recoverability = sum(row["recoverable_targets"] for row in queries) / sum(row["targets"] for row in queries)
     summary = {"queries": len(eligible), "k": k, "mask_fraction": 0.3,
+               "seed": 1, "model_config": model.config,
+               "best_method": metrics.loc[metrics.recall_at_k.idxmax(), "method"],
                "duplicate_train_profiles_excluded": excluded,
                "target_recoverability": target_recoverability,
                "metrics": metrics.to_dict("records")}
@@ -93,7 +98,7 @@ def main():
     model = SkillRecommender.load()
     test_jobs = pd.read_csv(TEST_DATA_PATH).drop_duplicates("job_link")
     summary = evaluate(model, test_jobs, k=TOP_N)
-    columns = ["method", "precision_at_k", "recall_at_k", "hit_rate_at_k"]
+    columns = ["method", "approach", "precision_at_k", "recall_at_k", "hit_rate_at_k"]
     print(pd.DataFrame(summary["metrics"])[columns].to_string(index=False))
 
 

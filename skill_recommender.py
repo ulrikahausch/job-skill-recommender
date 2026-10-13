@@ -1,31 +1,34 @@
-"""Train and recommend skills using association rules, Jaccard, TF-IDF and SVD."""
-
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import sparse
+from sklearn.cluster import KMeans
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfTransformer
+from sklearn.metrics import pairwise_distances_argmin
 from sklearn.preprocessing import MultiLabelBinarizer, normalize
 
 from paths import PROJECT_ROOT
+from skill_graph_analysis import build_skill_graph, find_skill_communities
 
 TRAIN_DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 ANALYSIS_PATH = PROJECT_ROOT / "results" / "skill_analysis"
 MODEL_PATH = PROJECT_ROOT / "data" / "skill_model"
-METHODS = ("rules", "jaccard", "tfidf", "svd")
-METHOD = "tfidf"
+EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender" / "evaluation_summary.json"
+METHODS = ("rules", "tfidf", "svd", "kmeans", "louvain")
+METHOD = "tfidf"  # Fallback before the first experiment
 TOP_N = 10
 SHOW_JOBS = False
 MIN_SKILL_COUNT = 20
 SVD_COMPONENTS = 50
+KMEANS_CLUSTERS = 34
 SKILL_COLUMNS = ["skill", "score", "method", "jobs_count", "support", "explanation"]
 
 
 def parse_user_skills(value):
-    """Clean new user input; dataset skills are already cleaned by preprocessing."""
+    """Cleans the user input; dataset skills are already cleaned by preprocessing."""
     if value is None:
         return []
     values = value.split(",") if isinstance(value, str) else value
@@ -44,11 +47,68 @@ def load_rules(path):
     return rules
 
 
+def fit_job_clusters(binary, tfidf, candidates, n_clusters):
+    """Groups training jobs and calculate skill demand within each cluster."""
+    profiles = normalize(tfidf[:, candidates])
+    model = KMeans(n_clusters=min(n_clusters, profiles.shape[0]),
+                   n_init=10, random_state=1)
+    labels = model.fit_predict(profiles)
+    sizes = np.bincount(labels, minlength=model.n_clusters)
+    frequencies = np.zeros((model.n_clusters, candidates.sum()))
+    for cluster, size in enumerate(sizes):
+        if size:
+            frequencies[cluster] = np.asarray(binary[labels == cluster][:, candidates].sum(axis=0)).ravel() / size
+    return {"cluster_centers": model.cluster_centers_,
+            "cluster_frequencies": frequencies, "cluster_sizes": sizes}
+
+
+def fit_skill_communities(binary, skills, counts, min_skill_count):
+    """Finds Louvain communities and normalized internal connection strengths."""
+    graph = build_skill_graph(binary, skills, counts, min_skill_count=min_skill_count)
+    membership, _ = find_skill_communities(graph)
+    lookup = {skill: index for index, skill in enumerate(skills)}
+    communities = np.full(len(skills), -1, dtype=int)
+    strengths = np.zeros(len(skills))
+    for community, rows in membership.groupby("community"):
+        nodes = rows.skill.tolist()
+        indices = [lookup[skill] for skill in nodes]
+        degree = dict(graph.subgraph(nodes).degree(weight="weight"))
+        weights = np.array([degree[skill] for skill in nodes])
+        communities[indices] = community
+        if weights.max() > 0:
+            strengths[indices] = weights / weights.max()
+    return {"communities": communities, "community_strengths": strengths}
+
+
+def group_skill_scores(query, idf, candidates, groups, method):
+    """Scores skills using the assigned job cluster or input skill communities."""
+    scores = np.zeros(query.shape[1])
+    if method == "kmeans":
+        profile = normalize(query.multiply(idf).tocsr()[:, candidates])
+        if not profile.nnz:
+            return scores, "No eligible input skills for cluster matching."
+        cluster = pairwise_distances_argmin(profile, groups["cluster_centers"])[0]
+        scores[candidates] = groups["cluster_frequencies"][cluster]
+        size = groups["cluster_sizes"][cluster]
+        explanation = f"Skill demand in K-Means cluster {cluster} ({size:,} training jobs)."
+    else:
+        communities = groups["communities"]
+        user_groups = communities[query.indices]
+        user_groups = user_groups[user_groups >= 0]
+        if not len(user_groups):
+            return scores, "No graph communities for the input skills."
+        weights = np.bincount(user_groups, minlength=communities.max() + 1) / len(user_groups)
+        included = communities >= 0
+        scores[included] = weights[communities[included]] * groups["community_strengths"][included]
+        explanation = "Input community share × normalized internal connection strength (Louvain)."
+    return scores, explanation
+
+
 class SkillRecommender:
-    """Load once and call recommend_skills() for each terminal or dashboard user."""
+    """Loads once and calls recommend_skills() for each terminal/dashboard user."""
 
     def __init__(self, jobs, skills, counts, binary, tfidf, idf, rules,
-                 svd_components, svd_jobs, config=None):
+                 svd_components, svd_jobs, config=None, groups=None):
         self.jobs = jobs.reset_index(drop=True)
         self.skills = np.asarray(skills)
         self.counts = np.asarray(counts)
@@ -57,10 +117,14 @@ class SkillRecommender:
         self.rules = rules
         self.svd_components, self.svd_jobs = svd_components, svd_jobs
         self.config = config or {"min_skill_count": MIN_SKILL_COUNT}
-        self.job_sizes = np.asarray(binary.sum(axis=1)).ravel()
         self.candidates = self.counts >= self.config["min_skill_count"]
+        self.groups = groups or {}
+        self.default_method = METHOD
+        if EVALUATION_PATH.exists():
+            summary = json.loads(EVALUATION_PATH.read_text())
+            self.default_method = summary.get("best_method", METHOD)
 
-    # 1. Training and storage: binary skills -> TF-IDF -> truncated SVD
+    # 1. Training and storage: representations, job clusters and skill communities
 
     @classmethod
     def fit(cls, jobs, rules, min_skill_count=MIN_SKILL_COUNT, svd_components=SVD_COMPONENTS):
@@ -73,8 +137,16 @@ class SkillRecommender:
         svd = TruncatedSVD(n_components=dimensions, random_state=1)
         reduced_jobs = normalize(svd.fit_transform(tfidf))
         config = {"min_skill_count": min_skill_count, "svd_components": dimensions}
-        return cls(jobs, encoder.classes_, counts, binary, tfidf, transformer.idf_,
-                   rules, svd.components_, reduced_jobs, config)
+        model = cls(jobs, encoder.classes_, counts, binary, tfidf, transformer.idf_,
+                    rules, svd.components_, reduced_jobs, config)
+        model.fit_groups()
+        return model
+
+    def fit_groups(self, n_clusters=KMEANS_CLUSTERS):
+        self.groups = fit_job_clusters(self.binary, self.tfidf, self.candidates, n_clusters)
+        self.groups.update(fit_skill_communities(
+            self.binary, self.skills, self.counts, self.config["min_skill_count"]))
+        self.config["kmeans_clusters"] = len(self.groups["cluster_centers"])
 
     def save(self, model_dir=MODEL_PATH):
         folder = Path(model_dir)
@@ -92,7 +164,8 @@ class SkillRecommender:
         np.save(folder / "idf.npy", self.idf, allow_pickle=False)
         np.save(folder / "svd_components.npy", self.svd_components, allow_pickle=False)
         np.save(folder / "svd_jobs.npy", self.svd_jobs, allow_pickle=False)
-        metadata = {"schema_version": 2, "config": self.config}
+        np.savez_compressed(folder / "groups.npz", **self.groups)
+        metadata = {"schema_version": 3, "config": self.config}
         (folder / "model.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
     @classmethod
@@ -100,13 +173,21 @@ class SkillRecommender:
         folder = Path(model_dir)
         config = json.loads((folder / "model.json").read_text())["config"]
         frequency = pd.read_csv(folder / "skill_frequency.csv", keep_default_na=False)
-        return cls(
+        model = cls(
             pd.read_csv(folder / "jobs.csv"), frequency.skill, frequency.jobs_count,
             sparse.load_npz(folder / "binary.npz"), sparse.load_npz(folder / "tfidf.npz"),
             np.load(folder / "idf.npy", allow_pickle=False), load_rules(folder / "rules.csv"),
             np.load(folder / "svd_components.npy", allow_pickle=False),
             np.load(folder / "svd_jobs.npy", allow_pickle=False), config,
         )
+        if (folder / "groups.npz").exists():
+            with np.load(folder / "groups.npz", allow_pickle=False) as groups:
+                model.groups = dict(groups)
+        else:
+            # Add missing group models once, using the saved training jobs
+            model.fit_groups()
+            model.save(folder)
+        return model
 
     # 2. Similarity methods: compare the user skills with the training postings
 
@@ -116,17 +197,13 @@ class SkillRecommender:
             return np.zeros(len(self.jobs))
         query = sparse.csr_matrix((np.ones(len(indices)), ([0] * len(indices), indices)),
                                   shape=(1, len(self.skills)))
-        if method == "jaccard":
-            intersections = (self.binary @ query.T).toarray().ravel()
-            unions = self.job_sizes + len(skills) - intersections
-            return intersections / unions
         weighted = normalize(query.multiply(self.idf))
         if method == "tfidf":
             return (self.tfidf @ weighted.T).toarray().ravel()
         if method == "svd":
             reduced_user = normalize(weighted @ self.svd_components.T)
             return (self.svd_jobs @ reduced_user.T).ravel()
-        raise ValueError("Choose jaccard, tfidf or svd for job similarity.")
+        raise ValueError("Choose tfidf or svd for job similarity.")
 
     def _row(self, skill, score, method, explanation):
         index = self.lookup[skill]
@@ -138,7 +215,7 @@ class SkillRecommender:
 
     def _rule_results(self, skills, n):
         user = set(skills)
-        matches = self.rules[self.rules.antecedents.map(lambda values: values <= user)].copy()
+        matches = self.rules.loc[self.rules.antecedents.map(lambda values: values <= user)].copy()
         matches["skill"] = matches.consequents.map(lambda values: next(iter(values)))
         matches = matches[~matches.skill.isin(user) & matches.skill.isin(self.skills[self.candidates])]
         matches = matches.sort_values(["confidence", "lift", "support", "skill"],
@@ -153,27 +230,34 @@ class SkillRecommender:
 
     # 4. Skill recommendations: score missing skills and return the top results
 
-    def recommend_skills(self, user_skills, n=TOP_N, method=METHOD, neighbors=50):
+    def recommend_skills(self, user_skills, n=TOP_N, method=None, neighbors=50):
+        method = method or self.default_method
         skills = parse_user_skills(user_skills)
         if not any(skill in self.lookup for skill in skills):
             return pd.DataFrame(columns=SKILL_COLUMNS)
         if method == "rules":
             return self._rule_results(skills, n)
-        similarities = self._job_scores(skills, method)
-        nearest = rank_scores(similarities, neighbors)
-        if not len(nearest):
-            return pd.DataFrame(columns=SKILL_COLUMNS)
-        weights = similarities[nearest]
-        scores = np.asarray(self.binary[nearest].T @ weights).ravel() / weights.sum()
+        if method in ("kmeans", "louvain"):
+            indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
+            query = sparse.csr_matrix((np.ones(len(indices)), ([0] * len(indices), indices)),
+                                     shape=(1, len(self.skills)))
+            scores, explanation = group_skill_scores(query, self.idf, self.candidates, self.groups, method)
+        else:
+            similarities = self._job_scores(skills, method)
+            nearest = rank_scores(similarities, neighbors)
+            if not len(nearest):
+                return pd.DataFrame(columns=SKILL_COLUMNS)
+            weights = similarities[nearest]
+            scores = np.asarray(self.binary[nearest].T @ weights).ravel() / weights.sum()
+            explanation = f"Similarity-weighted demand among {len(nearest)} matching jobs ({method})."
         scores[~self.candidates] = 0
         scores[[self.lookup[skill] for skill in skills if skill in self.lookup]] = 0
-        explanation = f"Similarity-weighted demand among {len(nearest)} matching jobs ({method})."
         rows = [self._row(self.skills[index], scores[index], method, explanation)
                 for index in rank_scores(scores, n)]
         return pd.DataFrame(rows, columns=SKILL_COLUMNS)
 
     def recommend_jobs(self, user_skills, n=10, method="svd"):
-        """Return matching postings with their matched and missing skills."""
+        """Returns matching postings with their matched and missing skills."""
         skills = set(parse_user_skills(user_skills))
         scores = self._job_scores(skills, method)
         columns = [column for column in ("job_link", "job_title", "company", "job_location", "job_level", "job_type")
@@ -202,26 +286,25 @@ def train_model(data_path=TRAIN_DATA_PATH, analysis_dir=ANALYSIS_PATH, model_dir
     return model
 
 
-# 5. Run in order: prepare the model, read user skills, then recommend.
-
+# 5. Runs in order: prepare the model, read user skills, then recommend
 def main():
-    # 1. Reuse the saved model, or train it on the first run.
+    # 1. Reuse the saved model or train it on the first run
     if (MODEL_PATH / "model.json").exists():
         model = SkillRecommender.load()
     else:
         model = train_model()
 
-    # 2. Ask for the user's skills.
+    # 2. Ask for the user's skills
     skills = input("Enter your skills, separated by commas: ")
 
-    # 3. Recommend and display additional skills using the selected method.
-    results = model.recommend_skills(skills, TOP_N, METHOD)
+    # 3. Recommend and display additional skills using the selected method
+    results = model.recommend_skills(skills, TOP_N)
     if results.empty:
         print("No matching skills found.")
     else:
         print(results[["skill", "score", "jobs_count"]].to_string(index=False))
     if SHOW_JOBS:
-        method = METHOD if METHOD != "rules" else "svd"
+        method = model.default_method if model.default_method in ("tfidf", "svd") else "tfidf"
         print(model.recommend_jobs(skills, TOP_N, method).to_string(index=False))
 
 
