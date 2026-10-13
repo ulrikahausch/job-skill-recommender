@@ -1,9 +1,23 @@
-# Content based filtering
+"""Recommend job postings using the same saved model as the skill recommender."""
 
-# 1. Option: Jaccard Similarity - Jobs and the user input are sets of skills
-# 2. Option: TF-IDF + Cosine Similarity to represent each job as a weighted skill vector
-#             Common skills get lower weight + specific skills get higher weight
-# 3. Option: MinHash + LSH
-# 4. Option: Node2Vec, build a graph with node = skill; edge = two skills appear together in the same job,
-#            edge weight = how often they appear together
-#            then compute the cosine similarity -> recommends then jobs close to the skill cluster
+from skill_recommender import SkillRecommender
+
+METHOD = "tfidf"  # Alternative: "svd".
+TOP_N = 10
+
+
+def main():
+    model = SkillRecommender.load()
+    skills = input("Enter your skills, separated by commas: ")
+    jobs = model.recommend_jobs(skills, n=TOP_N, method=METHOD)
+    if jobs.empty:
+        print("No matching jobs found.")
+    else:
+        jobs = jobs.drop(columns=["job_link", "company", "job_location", "job_type"],
+                         errors="ignore")
+        print(jobs.to_string(index=False, max_colwidth=60,
+                             float_format=lambda value: f"{value:.4f}"))
+
+
+if __name__ == "__main__":
+    main()
