@@ -1,6 +1,6 @@
 """Recommend job postings using the same saved model as the skill recommender."""
 
-from skill_recommender import SkillRecommender
+from src.skills.skill_recommender import SkillRecommender
 
 METHOD = "tfidf"  # Alternative: "svd".
 TOP_N = 10
