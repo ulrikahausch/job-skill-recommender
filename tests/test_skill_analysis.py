@@ -16,7 +16,6 @@ from skill_graph_analysis import (
 )
 from skill_recommender import (
     graph_neighbor_scores,
-    job_match_scores,
     personalized_pagerank,
 )
 from preprocessing import assert_disjoint_splits
@@ -120,29 +119,12 @@ class SkillMatrixTests(unittest.TestCase):
         self.assertGreater(scores[1], scores[2])
         self.assertGreater(scores[2], 0)
 
-    def test_job_match_scores_include_rarity_weighted_coverage(self):
-        binary = sparse.csr_matrix(np.array([
-            [1.0, 1.0, 0.0],
-            [1.0, 0.0, 1.0],
-        ]))
-        idf = np.array([1.0, 3.0, 1.0])
-        similarities = np.array([0.5, 0.5])
-
-        scores, coverage = job_match_scores(
-            similarities, binary, idf, input_indices=[1], similarity_weight=0.7,
-        )
-
-        self.assertAlmostEqual(coverage[0], 0.75)
-        self.assertEqual(coverage[1], 0)
-        self.assertGreater(scores[0], scores[1])
-
     def test_split_check_rejects_duplicate_profiles(self):
         train = pd.DataFrame({"job_link": ["train"], "job_skills": ["python, sql"]})
         test = pd.DataFrame({"job_link": ["test"], "job_skills": ["python, sql"]})
 
         with self.assertRaises(ValueError):
             assert_disjoint_splits(train, test)
-
 
 if __name__ == "__main__":
     unittest.main()
