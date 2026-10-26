@@ -1,6 +1,8 @@
 import unittest
 
 import pandas as pd
+import numpy as np
+from scipy import sparse
 
 from skill_analysis import skill_matrix
 from skill_graph_analysis import (
@@ -10,6 +12,7 @@ from skill_graph_analysis import (
     summarize_communities,
     summarize_graph,
 )
+from skill_recommender import graph_neighbor_scores
 
 
 class SkillMatrixTests(unittest.TestCase):
@@ -76,6 +79,21 @@ class SkillMatrixTests(unittest.TestCase):
         communities = summarize_communities(graph, metrics)
         self.assertEqual(communities["skills"].sum(), 3)
         self.assertIn("python", "; ".join(communities["representative_skills"]))
+
+    def test_graph_neighbor_scores_reward_multiple_input_connections(self):
+        adjacency = sparse.csr_matrix(np.array([
+            [0.0, 0.0, 0.8, 0.9],
+            [0.0, 0.0, 0.8, 0.0],
+            [0.8, 0.8, 0.0, 0.0],
+            [0.9, 0.0, 0.0, 0.0],
+        ]))
+        query = sparse.csr_matrix([[1.0, 1.0, 0.0, 0.0]])
+
+        scores = graph_neighbor_scores(query, adjacency)
+
+        self.assertGreater(scores[2], scores[3])
+        self.assertEqual(scores[0], 0)
+        self.assertEqual(scores[1], 0)
 
 
 if __name__ == "__main__":

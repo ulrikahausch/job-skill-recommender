@@ -181,16 +181,16 @@ The interface should accept a set of known skills and return ranked missing skil
 The existing Louvain score uses the user's community share multiplied by a skill's internal community strength. It discards the direct edges between the user's skills and each candidate. Users with different skills in the same community therefore receive nearly identical results.
 
 - [ ] Keep the current Louvain method as a baseline, but rename it clearly, such as `community_degree`.
-- [ ] Add a direct weighted-neighbor recommender:
+- [x] Add a direct weighted-neighbor recommender:
 
   ```text
   score(candidate) = sum(edge strength from each known skill to candidate)
   ```
 
-- [ ] Reward candidates connected to several different input skills.
+- [x] Reward candidates connected to several different input skills.
 - [ ] Penalize unreliable low-count edges.
-- [ ] Exclude skills the user already supplied.
-- [ ] Return an explanation naming the strongest input-to-candidate edges.
+- [x] Exclude skills the user already supplied.
+- [x] Return an explanation naming the strongest input-to-candidate edges.
 
 ### 5.3 Personalized PageRank — preferred outside method
 

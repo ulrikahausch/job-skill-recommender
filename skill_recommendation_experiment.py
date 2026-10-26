@@ -11,7 +11,8 @@ TEST_DATA_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "skill_recommender"
 TOP_N = 10
 APPROACHES = {"rules": "Association", "tfidf": "Similarity",
-              "svd": "Similarity", "kmeans": "Clustering", "louvain": "Graph"}
+              "svd": "Similarity", "kmeans": "Clustering", "louvain": "Graph",
+              "graph_neighbors": "Graph"}
 
 
 def ranking_metrics(predicted, target, k):
