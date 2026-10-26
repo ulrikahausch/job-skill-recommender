@@ -236,18 +236,18 @@ The repository already supports job recommendations through similarity, matched 
 ### 6.1 Ranking
 
 - [ ] Keep TF-IDF and/or SVD job similarity as baselines.
-- [ ] Compare at least these job-ranking scores:
+- [x] Compare at least these job-ranking scores:
   - cosine similarity between user and job skill vectors;
   - skill coverage: matched job skills divided by required job skills;
   - weighted coverage using skill rarity or importance;
   - optional hybrid of similarity and coverage.
-- [ ] Avoid ranking jobs highly because of only one generic skill.
+- [x] Avoid ranking jobs highly because of only one generic skill by using rarity-weighted coverage.
 - [ ] Decide how to handle jobs with very long skill lists.
 - [ ] Deduplicate equivalent postings before returning results.
 
 ### 6.2 Skill gaps
 
-- [ ] For every recommended job, return:
+- [x] For every recommended job, return:
   - matched skills;
   - missing skills;
   - skill coverage;
@@ -259,21 +259,21 @@ The repository already supports job recommendations through similarity, matched 
 
 ### 6.3 User filters
 
-- [ ] Add optional location filtering.
-- [ ] Add optional job-level filtering.
-- [ ] Add optional job-type filtering.
+- [x] Add optional location filtering.
+- [x] Add optional job-level filtering.
+- [x] Add optional job-type filtering.
 - [ ] Ensure filters are applied before final ranking or explain any post-ranking behavior.
 
 ### 6.4 Explanations
 
-- [ ] Produce concise explanations such as:
+- [x] Produce concise explanations such as:
 
   ```text
   6 of 9 job skills matched. The largest gaps are Docker and Kubernetes;
   both are strongly connected to your AWS and CI/CD skills.
   ```
 
-- [ ] Show why a job was ranked rather than showing only a numeric similarity.
+- [x] Show why a job was ranked rather than showing only a numeric similarity.
 
 ## 7. Evaluation
 

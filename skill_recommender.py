@@ -131,6 +131,25 @@ def personalized_pagerank(query, adjacency, damping=PAGERANK_DAMPING,
     return rank
 
 
+def job_match_scores(similarities, binary, idf, input_indices, similarity_weight=0.7):
+    """Blend job similarity with IDF-weighted coverage of required skills."""
+    weighted_coverage = np.zeros(binary.shape[0])
+    if input_indices:
+        matched_weight = np.asarray(
+            binary[:, input_indices] @ idf[input_indices],
+        ).ravel()
+        required_weight = np.asarray(binary @ idf).ravel()
+        np.divide(
+            matched_weight, required_weight, out=weighted_coverage,
+            where=required_weight > 0,
+        )
+    scores = (
+        similarity_weight * np.clip(similarities, 0, None)
+        + (1 - similarity_weight) * weighted_coverage
+    )
+    return scores, weighted_coverage
+
+
 def group_skill_scores(query, idf, candidates, groups, method):
     """Scores skills using the assigned job cluster or input skill communities."""
     scores = np.zeros(query.shape[1])
@@ -366,10 +385,24 @@ class SkillRecommender:
                 for index in rank_scores(scores, n)]
         return pd.DataFrame(rows, columns=SKILL_COLUMNS)
 
-    def recommend_jobs(self, user_skills, n=10, method="svd"):
-        """Returns matching postings with their matched and missing skills."""
+    def recommend_jobs(self, user_skills, n=10, method="svd", ranking="hybrid",
+                       similarity_weight=0.7, filters=None):
+        """Return explained job matches with optional metadata filters."""
         skills = set(parse_user_skills(user_skills))
-        scores = self._job_scores(skills, method)
+        similarities = self._job_scores(skills, method)
+        input_indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
+        hybrid_scores, weighted_coverage = job_match_scores(
+            similarities, self.binary, self.idf, input_indices, similarity_weight,
+        )
+        if ranking not in ("hybrid", "similarity"):
+            raise ValueError("Choose hybrid or similarity for job ranking.")
+        scores = hybrid_scores if ranking == "hybrid" else similarities.copy()
+        for column, value in (filters or {}).items():
+            if value and column in self.jobs:
+                matches = self.jobs[column].fillna("").astype(str).str.contains(
+                    str(value), case=False, regex=False,
+                )
+                scores[~matches.to_numpy()] = 0
         columns = [column for column in ("job_link", "job_title", "company", "job_location", "job_level", "job_type")
                    if column in self.jobs]
         rows, seen = [], set()
@@ -380,12 +413,30 @@ class SkillRecommender:
                 continue
             seen.add(key)
             required = set(job.job_skills.split(", "))
-            rows.append({**{column: job[column] for column in columns}, "score": float(scores[index]),
-                         "matched_skills": sorted(skills & required), "missing_skills": sorted(required - skills),
-                         "skill_coverage": len(skills & required) / len(required)})
+            matched = sorted(skills & required)
+            missing = sorted(required - skills)
+            coverage = len(matched) / len(required)
+            explanation = (
+                f"Matched {len(matched)} of {len(required)} listed skills; "
+                f"weighted coverage {weighted_coverage[index]:.1%}."
+            )
+            rows.append({
+                **{column: job[column] for column in columns},
+                "score": float(scores[index]),
+                "similarity_score": float(similarities[index]),
+                "skill_coverage": coverage,
+                "weighted_skill_coverage": float(weighted_coverage[index]),
+                "matched_skills": matched,
+                "missing_skills": missing,
+                "explanation": explanation,
+            })
             if len(rows) == n:
                 break
-        return pd.DataFrame(rows, columns=columns + ["score", "matched_skills", "missing_skills", "skill_coverage"])
+        result_columns = columns + [
+            "score", "similarity_score", "skill_coverage", "weighted_skill_coverage",
+            "matched_skills", "missing_skills", "explanation",
+        ]
+        return pd.DataFrame(rows, columns=result_columns)
 
 
 def train_model(data_path=TRAIN_DATA_PATH, analysis_dir=ANALYSIS_PATH, model_dir=MODEL_PATH):
