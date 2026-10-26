@@ -56,12 +56,12 @@ Do not implement every optional graph algorithm unless the must-have system and 
 - [ ] Confirm that `job_link` is unique before splitting.
 - [ ] Confirm that skills are normalized and unique within each job.
 - [x] Make the job–skill matrix explicitly binary, including for duplicate input labels.
-- [ ] Use separate train, validation, and test sets:
+- [x] Use separate train, validation, and test sets:
   - training: fit rules, TF-IDF/SVD, graph, and communities;
   - validation: choose thresholds, graph resolution, PageRank settings, and hybrid weights;
   - test: perform the final comparison once.
-- [ ] Do not select the default method from test-set results. Currently `SkillRecommender` reads `evaluation_summary.json` and selects its best method; replace this with a method selected using validation data or an explicit configuration value.
-- [ ] Check train/validation/test overlap using both `job_link` and identical normalized skill profiles.
+- [x] Do not select the default method from test-set results. Use explicit configuration until validation-based selection is implemented.
+- [x] Check train/validation/test overlap using both `job_link` and identical normalized skill profiles.
 - [ ] Record dataset and split sizes in a reproducible summary file.
 
 ## 2. Correct and improve the skill graph

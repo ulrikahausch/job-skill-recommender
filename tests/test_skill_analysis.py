@@ -19,6 +19,7 @@ from skill_recommender import (
     job_match_scores,
     personalized_pagerank,
 )
+from preprocessing import assert_disjoint_splits
 
 
 class SkillMatrixTests(unittest.TestCase):
@@ -134,6 +135,13 @@ class SkillMatrixTests(unittest.TestCase):
         self.assertAlmostEqual(coverage[0], 0.75)
         self.assertEqual(coverage[1], 0)
         self.assertGreater(scores[0], scores[1])
+
+    def test_split_check_rejects_duplicate_profiles(self):
+        train = pd.DataFrame({"job_link": ["train"], "job_skills": ["python, sql"]})
+        test = pd.DataFrame({"job_link": ["test"], "job_skills": ["python, sql"]})
+
+        with self.assertRaises(ValueError):
+            assert_disjoint_splits(train, test)
 
 
 if __name__ == "__main__":

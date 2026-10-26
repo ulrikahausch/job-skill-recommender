@@ -15,6 +15,7 @@ SKILLS_PATH = PROJECT_ROOT / "data" / "job_skills.csv"
 JOB_POSTINGS_PATH = PROJECT_ROOT / "data" / "linkedin_job_postings.csv"
 
 TRAIN_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
+VALIDATION_PATH = PROJECT_ROOT / "data" / "validation_jobs.csv"
 TEST_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
 CLEANED_JOBS_PATH = PROJECT_ROOT / "data" / "cleaned_jobs.csv"
 FIGURES_PATH = PROJECT_ROOT / "figures"
@@ -87,6 +88,16 @@ def build_skill_matrix(df: pd.DataFrame):
         max_df=0.8,  # Drop skills that are in at least 80% of the jobs
     )
     return vectorizer.fit_transform(df["job_skills"]), vectorizer
+
+
+def assert_disjoint_splits(*splits):
+    """Reject leakage through repeated links or identical skill profiles."""
+    for first_index, first in enumerate(splits):
+        for second in splits[first_index + 1:]:
+            if set(first["job_link"]) & set(second["job_link"]):
+                raise ValueError("Dataset splits contain overlapping job links.")
+            if set(first["job_skills"]) & set(second["job_skills"]):
+                raise ValueError("Dataset splits contain identical skill profiles.")
 
 
 def plot_cluster_evaluation(ks, db_scores, silhouette_scores, best_k):
@@ -201,15 +212,28 @@ def main():
     tech_jobs = filter_for_tech_jobs(cleaned)
     tech_jobs.to_csv(CLEANED_JOBS_PATH, index=False)
 
-    train_df, test_df = train_test_split(
+    development_df, test_df = train_test_split(
         tech_jobs,
         test_size=0.2,
         random_state=SEED
     )
+    train_df, validation_df = train_test_split(
+        development_df,
+        test_size=0.2,
+        random_state=SEED,
+    )
 
     train_df = filter_outlier_clusters(train_df)
 
+    # Repeated skill profiles are unsuitable for a strict held-out evaluation.
+    train_profiles = set(train_df["job_skills"])
+    validation_df = validation_df[~validation_df["job_skills"].isin(train_profiles)].copy()
+    seen_profiles = train_profiles | set(validation_df["job_skills"])
+    test_df = test_df[~test_df["job_skills"].isin(seen_profiles)].copy()
+    assert_disjoint_splits(train_df, validation_df, test_df)
+
     train_df.to_csv(TRAIN_PATH, index=False)
+    validation_df.to_csv(VALIDATION_PATH, index=False)
     test_df.to_csv(TEST_PATH, index=False)
 
 
