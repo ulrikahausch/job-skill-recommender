@@ -218,3 +218,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS metadata
+.DS_Store
+
+# Local backup virtual environments
+.venv-*/
+
+# Scratch notebooks
+/try.ipynb
+
+# Generated outputs from local notebook smoke tests
+/results/notebook_smoke_test/
+/results/graph_notebook/
