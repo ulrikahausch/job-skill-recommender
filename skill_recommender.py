@@ -16,6 +16,7 @@ from skill_graph_analysis import build_skill_graph, find_skill_communities
 TRAIN_DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 ANALYSIS_PATH = PROJECT_ROOT / "results" / "skill_analysis"
 MODEL_PATH = PROJECT_ROOT / "data" / "skill_model"
+EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender" / "evaluation_summary.json"
 METHODS = (
     "rules", "tfidf", "svd", "kmeans", "louvain", "graph_neighbors", "pagerank",
 )
@@ -171,6 +172,9 @@ class SkillRecommender:
         self.groups = groups or {}
         self.skill_graph = skill_graph
         self.default_method = METHOD
+        if EVALUATION_PATH.exists():
+            summary = json.loads(EVALUATION_PATH.read_text())
+            self.default_method = summary.get("best_method", METHOD)
 
     # 1. Training and storage: representations, job clusters and skill communities
 

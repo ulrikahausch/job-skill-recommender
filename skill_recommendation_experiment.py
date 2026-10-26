@@ -74,7 +74,7 @@ def evaluate(model, test_jobs, folder=OUTPUT_PATH, k=TOP_N):
     target_recoverability = sum(row["recoverable_targets"] for row in queries) / sum(row["targets"] for row in queries)
     summary = {"queries": len(eligible), "k": k, "mask_fraction": 0.3,
                "seed": 1, "model_config": model.config,
-               "best_test_method_for_reporting": metrics.loc[metrics.recall_at_k.idxmax(), "method"],
+               "best_method": metrics.loc[metrics.recall_at_k.idxmax(), "method"],
                "duplicate_train_profiles_excluded": excluded,
                "target_recoverability": target_recoverability,
                "metrics": metrics.to_dict("records")}
