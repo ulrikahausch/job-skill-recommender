@@ -28,11 +28,15 @@ def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
     frequent_matrix = matrix[:, frequent_columns]
     # Matrix multiplication counts the jobs containing each pair of skills.
     pair_counts = frequent_matrix.T @ frequent_matrix
-    # Use only the upper triangle so each pair is included once.
+    # Use only the upper triangle so each pair is included once (e.g. python and sql is the same as sql and python).
+    # The main diagonal is excluded as it contains the count of each single skill (e.g. python and python)
     pairs = sparse.triu(pair_counts, k=1).tocoo()
 
     graph = nx.Graph()
     for column in frequent_columns:
+        # We add all frequent skills as nodes in the graph, each with its own jobs_count attribute that
+        # counts the occurences of that skill in the job postings. Note that some nodes may be isolated:
+        # this happens if the skill is frequent but it doesn't occur in any frequent pair
         graph.add_node(skills[column], jobs_count=int(counts[column]))
 
     number_of_jobs = matrix.shape[0]
@@ -40,29 +44,52 @@ def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
         row = pairs.row[pair_index]
         column = pairs.col[pair_index]
         pair_count = pairs.data[pair_index]
+        # First filter: does the skill pair occur enough times to be considered frequent? 
+        # This filters out "noise" from very rare combinations
         if pair_count < min_pair_count:
             continue
 
         first = frequent_columns[row]
         second = frequent_columns[column]
+        # Lift compares the observed co-occurrence of two skills with the co-occurence we would
+        # expect if the two skills were statistically independent -> "How 'surprising' is it to see this many occurrences?"
+        # (< 1 if they occur together less often, = 1 if they occur as often as if they were independent, > 1 if they occur more often than if they were independent)
         lift = pair_count * number_of_jobs / (counts[first] * counts[second])
+        # We only add edges between pairs of skills who occur more often than we would expect if they were statistically independent
         if lift > 1:
-            weight = float(np.log(lift))  # Positive PMI.
-            graph.add_edge(skills[first], skills[second], weight=weight)
+            weight = float(np.log(lift))  # Positive PMI (Positive pointwise mutual information)
+            graph.add_edge(skills[first], skills[second], weight=weight) # Add the edge with the log(lift) as weight (strength of the connection)
     return graph
+
+# TODO:
+# Use normalized PMI
+# 
 
 
 def find_skill_communities(graph):
     """Finds Louvain communities, isolated skills form singleton communities."""
+    # A community is a group of nodes that are more strongly connected to one another than would be expected under a suitable graph model
     if graph.number_of_edges():
+        '''
+        Louvain (heuristic optimization algorithm):
+            Starts from an initial partition of the graph.
+            Considers moving nodes between communities.
+            Prefers moves that increase modularity.
+            Aggregates communities into larger graph units.
+            Repeats the process on the aggregated graph.
+        '''
         communities = nx.community.louvain_communities(graph, weight="weight", seed=SEED)
+        # Modularity measures how strongly a partition separates a graph into communities relative to a null model
         modularity = nx.community.modularity(graph, communities, weight="weight")
+        # A higher modularity generally indicates that the partition captures stronger community structure relative to that null model
     else:
+        # The graph has no edges, manually assign each node to its own singleton community
         communities = []
         for skill in graph.nodes:
             communities.append({skill})
         modularity = 0.0
 
+    # We detected the communities, now we sort them by descending community size
     communities = sorted(communities, key=lambda group: (-len(group), sorted(group)))
     rows = []
     for community_id, community in enumerate(communities):
@@ -72,11 +99,15 @@ def find_skill_communities(graph):
                 "community": community_id,
                 "jobs_count": graph.nodes[skill]["jobs_count"],
             })
+    # For every skill, record the skill name, its community (id) and the number of job postings it appears in
     membership = pd.DataFrame(rows, columns=["skill", "community", "jobs_count"])
     return membership, float(modularity)
 
 
 def analyze_communities(graph, membership, folder):
+    '''
+        Save the communities dataframe into a csv file and draw the corresponding graph
+    '''
     membership.to_csv(folder / "skill_communities.csv", index=False)
     edges = [
         {"skill_a": first, "skill_b": second, "positive_pmi": data["weight"]}
@@ -86,7 +117,7 @@ def analyze_communities(graph, membership, folder):
         folder / "skill_graph_edges.csv", index=False,
     )
 
-    # Draw only the most frequent skills; fit communities on the full graph.
+    # Draw only the (70) most frequent skills; fit communities on the full graph.
     drawing = graph.subgraph(membership.nlargest(70, "jobs_count")["skill"])
     if not drawing.number_of_nodes():
         return

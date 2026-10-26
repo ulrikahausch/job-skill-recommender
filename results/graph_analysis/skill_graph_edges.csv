@@ -2859,7 +2859,7 @@ agile practices,html/css,3.351388840074192
 agile practices,innovation,0.6657678454449458
 agile practices,java,1.51315325489616
 agile practices,javascript,1.472197491578522
-agile practices,kafka,0.23527909026062835
+agile practices,kafka,0.23527909026062838
 agile practices,kotlin,1.0651393111739713
 agile practices,kubernetes,1.8504437993800598
 agile practices,master's degree,1.7500854247048894
@@ -5942,7 +5942,7 @@ applied mathematics,machine learning,1.3595057647366728
 applied mathematics,python,0.628094213030203
 applied mathematics,r,1.7183410033155133
 applied mathematics,software development,0.6327362988107547
-applied mathematics,sql,0.09058777155873073
+applied mathematics,sql,0.09058777155873074
 applied mathematics,statistics,2.900633501860597
 arcgis,data visualization,1.7821775616282882
 arcgis,python,0.7503638826149271
@@ -9706,7 +9706,7 @@ backend engineering,envoy,4.728475862622218
 backend engineering,fullstack engineering,5.1694672181330645
 backend engineering,go,1.7810338781960073
 backend engineering,hadoop,2.1569606093859437
-backend engineering,hive,2.670576342761569
+backend engineering,hive,2.6705763427615694
 backend engineering,infrastructure engineering,4.859176797653691
 backend engineering,java,0.03876303560454617
 backend engineering,kafka,1.9194078952963178
@@ -10005,7 +10005,7 @@ basic soldiering skills,tuition assistance,4.808085911929923
 basic soldiering skills,va home loans,5.534272946568068
 basic training,communication,1.122534460110275
 basic training,computer consoles,5.658465438854535
-basic training,computer installation,5.2922210438996515
+basic training,computer installation,5.292221043899651
 basic training,computer programmer,5.694833083025409
 basic training,computer programming,4.936880322974055
 basic training,computer science,2.019939870886213
@@ -10855,7 +10855,7 @@ business acumen,data mining,1.821266225224133
 business acumen,data modeling,1.0914618671225693
 business acumen,data science,1.5078338986238449
 business acumen,data visualization,1.3516476499647612
-business acumen,data warehousing,0.729200894383107
+business acumen,data warehousing,0.7292008943831069
 business acumen,excel,1.461775655096367
 business acumen,innovation,1.7377118870308943
 business acumen,leadership,1.1620831520535717
@@ -13108,7 +13108,7 @@ ci/cd,gitops,2.451373750838257
 ci/cd,go,0.8691495913321733
 ci/cd,golang,0.6308556879060482
 ci/cd,google cloud,0.15369865134176722
-ci/cd,google cloud platform,0.8627803761991277
+ci/cd,google cloud platform,0.8627803761991276
 ci/cd,gradle,1.133077577775847
 ci/cd,grafana,1.462857283579431
 ci/cd,graphql,1.112257949993457
@@ -13140,7 +13140,7 @@ ci/cd,jira,0.5793286491207014
 ci/cd,json,0.9335142145473864
 ci/cd,junit,1.1894690223847946
 ci/cd,kafka,1.0755770716774995
-ci/cd,kanban,1.2276307651531018
+ci/cd,kanban,1.227630765153102
 ci/cd,kotlin,0.9960084572657613
 ci/cd,kubernetes,1.1023494418388458
 ci/cd,lambda,1.1674790044931795
@@ -14291,7 +14291,7 @@ cloud computing,kanban,1.2351419768775596
 cloud computing,keras,1.1587835737589116
 cloud computing,kotlin,0.4970063169149731
 cloud computing,kubernetes,1.0438798325463436
-cloud computing,lambda,0.6245080544930355
+cloud computing,lambda,0.6245080544930356
 cloud computing,lan/wan,1.158424313830492
 cloud computing,leadership,0.4675259988337595
 cloud computing,linux,0.36384014327372294
@@ -14710,7 +14710,7 @@ cloud platforms,leadership,0.6951494215162044
 cloud platforms,machine learning,0.8161990554147316
 cloud platforms,mentoring,0.630999399645661
 cloud platforms,microservices,0.7168536539694622
-cloud platforms,mongodb,0.9110777357517355
+cloud platforms,mongodb,0.9110777357517356
 cloud platforms,mysql,0.894713162021009
 cloud platforms,networking,0.22505973263108575
 cloud platforms,node.js,1.1419221532257244
@@ -17365,7 +17365,7 @@ compute,storage,4.673332309777078
 computer architecture,linux,1.3684817577417596
 computer architecture,machine learning,1.0545495113420709
 computer architecture,python,0.6255075587167912
-computer consoles,computer installation,5.2922210438996515
+computer consoles,computer installation,5.292221043899651
 computer consoles,computer programmer,5.489389108810601
 computer consoles,computer programming,4.897659609820774
 computer consoles,computer science,2.0019213653835344
@@ -18383,7 +18383,7 @@ configuration management,software development,0.3942732989630316
 configuration management,software engineering,0.12338682081631692
 configuration management,software testing,0.9478941130337895
 configuration management,system administration,0.8739218782736655
-configuration management,system design,0.9203085161157634
+configuration management,system design,0.9203085161157633
 configuration management,system integration,1.574641137306613
 configuration management,systems engineering,1.4835553636750882
 configuration management,technical documentation,0.8866779623018799
@@ -18400,7 +18400,7 @@ configuration management,us citizenship,1.195335651020677
 configuration management,validation,1.3926215584705623
 configuration management,verbal communication,0.3753482390100394
 configuration management,verification,2.0435233759105844
-configuration management,virtualization,0.9127393114107272
+configuration management,virtualization,0.9127393114107273
 configuration management,vmware,0.9973876209281468
 configuration management,windows,0.6799212321618932
 configuration management,written communication,0.4860130744092484
@@ -18805,7 +18805,7 @@ containers,docker,1.1380498200792952
 containers,gcp,1.085739955511692
 containers,git,0.6902991835690238
 containers,github,1.238594724098011
-containers,go,0.5403290646013412
+containers,go,0.5403290646013413
 containers,java,0.6306396857581904
 containers,javascript,0.28039648497402514
 containers,jenkins,1.6373122462026588
@@ -19596,7 +19596,7 @@ critical thinking,development,0.3664344569492055
 critical thinking,devops,0.270552685245923
 critical thinking,disaster recovery,0.5248246343873288
 critical thinking,distributed systems,0.12124385349386295
-critical thinking,diversity,1.0471768557124728
+critical thinking,diversity,1.0471768557124725
 critical thinking,documentation,0.6105860789785541
 critical thinking,engineering,0.23903492492551792
 critical thinking,ethics,2.178780559785649
@@ -19927,7 +19927,7 @@ css,jquery,2.3220771463311367
 css,json,1.4230809788117829
 css,jsp,1.876970820791141
 css,junit,1.0838690144494496
-css,kafka,0.06723929827270296
+css,kafka,0.06723929827270295
 css,kanban,1.1069018756214566
 css,karma,2.1733865732116766
 css,kibana,1.1280187990623793
@@ -20132,7 +20132,7 @@ css3,scrum,1.0594251132419799
 css3,soap,1.9853343417087372
 css3,sql,0.030387652019757707
 css3,sql server,1.2324844656740812
-css3,teamwork,0.34829448523940243
+css3,teamwork,0.3482944852394025
 css3,time management,0.6669416529076323
 css3,typescript,1.3448649428669437
 css3,unit testing,1.4374505743878563
@@ -20446,7 +20446,7 @@ customization,testing,2.3522476038311857
 cvs,git,2.1011550183373893
 cyber security,data analytics,0.6163985071868933
 cyber security,data loss prevention (dlp),3.038942915259918
-cyber security,data protection,1.7695128942793383
+cyber security,data protection,1.7695128942793381
 cyber security,electrical engineering,0.13804474437676584
 cyber security,endpoint security,2.4725474403391163
 cyber security,engineering,0.5200524126563191
@@ -21691,7 +21691,7 @@ data cleansing,hypothesis testing,3.550253397741256
 data cleansing,machine learning,0.5638158876587688
 data cleansing,power bi,2.2841546186831327
 data cleansing,problem solving,0.46275914443903765
-data cleansing,problemsolving,0.4384949998102389
+data cleansing,problemsolving,0.4384949998102388
 data cleansing,problemsolving skills,0.893663589364357
 data cleansing,project management,0.3702174061893193
 data cleansing,python,0.4654733925689609
@@ -22404,7 +22404,7 @@ data integration,snowflake,1.3963123648086122
 data integration,spark,1.1213785107048255
 data integration,spss,2.2058777657455266
 data integration,sql,0.9255340244816865
-data integration,sql server,0.8134961857545803
+data integration,sql server,0.8134961857545804
 data integration,ssis,1.6424009691526444
 data integration,ssrs,1.5185988335540135
 data integration,stakeholder management,0.18390757798016946
@@ -24344,7 +24344,7 @@ data structures,spring,0.9185403706593842
 data structures,spring boot,0.527255399127743
 data structures,springboot,1.4410739418565088
 data structures,sql,0.36159598952142963
-data structures,sql server,0.08860294327273142
+data structures,sql server,0.08860294327273141
 data structures,sre,1.909928013555258
 data structures,statistics,0.5080432812919198
 data structures,swift,0.9646497448078507
@@ -24516,7 +24516,7 @@ data visualization,microsoft power bi,2.29488820009005
 data visualization,microsoft sql server,1.1529846193964202
 data visualization,mlops,0.7552135752056609
 data visualization,modeling,1.142066836119226
-data visualization,mongodb,0.20394175006416726
+data visualization,mongodb,0.20394175006416723
 data visualization,ms access,1.6458252926621244
 data visualization,ms excel,1.4314755277049946
 data visualization,multitasking,0.3834144837906146
@@ -25424,7 +25424,7 @@ debugging,objectoriented design,1.0503571863826187
 debugging,objectoriented programming,0.7527874495354687
 debugging,operating systems,0.7499010382949809
 debugging,optimization,1.2685861940581484
-debugging,oracle,0.43448755273767425
+debugging,oracle,0.4344875527376743
 debugging,oral communication,0.7124270289906366
 debugging,performance,0.5780436661335365
 debugging,performance analysis,1.5014385594993191
@@ -27600,7 +27600,7 @@ docker,serverless,1.4492698246367637
 docker,shell,1.0825258043904482
 docker,shell scripting,0.3559933038643329
 docker,slack,1.5617899390486933
-docker,snowflake,0.0681518815596134
+docker,snowflake,0.06815188155961341
 docker,snowflake sql,2.097256609077856
 docker,sns,1.1203877572822263
 docker,soa,0.5439081632947989
@@ -28213,7 +28213,7 @@ effective communication,project management,0.45371805566181256
 effective communication,troubleshooting,0.48402620790288187
 efficiency,engineering,1.3387421708172056
 efficiency,english,2.9107049720847598
-efficiency,leadership,0.6782329478495036
+efficiency,leadership,0.6782329478495037
 efficiency,problem solving,0.5331000804855598
 efficiency,problemsolving,0.6488820095024773
 efficiency,productivity,4.528800947261974
@@ -28573,7 +28573,7 @@ embedded systems,software testing,1.3404301499430966
 embedded systems,spi,3.2078196006706348
 embedded systems,systems engineering,0.6330278291777408
 embedded systems,testing,0.42072619222797175
-embedded systems,troubleshooting,0.05184371145600429
+embedded systems,troubleshooting,0.051843711456004284
 embedded systems,uart,3.3995900466625217
 embedded systems,uml,2.079354348852844
 embedded systems,unit testing,0.7366732637228516
@@ -28938,7 +28938,7 @@ english (spoken and written),mongodb,3.7183828949492868
 english (spoken and written),mysql,3.312553554456837
 english (spoken and written),postgresql,3.6829524579697863
 english (spoken and written),react,2.8645490635822974
-english (spoken and written),symfony,5.9123341469405375
+english (spoken and written),symfony,5.912334146940537
 english (spoken and written),vue.js,4.846947505900748
 english (spoken and written),zend framework,6.288811718175449
 english proficiency,teamwork,0.9589294823201501
@@ -29591,7 +29591,7 @@ feature engineering,model evaluation,5.639254602588856
 feature engineering,monitoring and maintenance,5.953116180622408
 feature engineering,python,1.1307230695920152
 feature engineering,pytorch,3.665547112084827
-feature engineering,sql,0.09058777155873073
+feature engineering,sql,0.09058777155873074
 feature engineering,tensorflow,3.5469510021499726
 federal benefits,promotion potential,6.505763299241738
 federal information security act (fisma),nist 80053r5,6.10866644080409
@@ -30309,7 +30309,7 @@ full stack development,typescript,2.0490766310826016
 full stack development,unit testing,0.38670371311637053
 full stack development,vue.js,1.8337063675584135
 full stack development,web development,1.4866723428860922
-full stack development,web services,0.9134921387433317
+full stack development,web services,0.9134921387433318
 full stack software engineer,go,2.49557224873727
 full stack software engineer,html/css,3.810733622994309
 full stack software engineer,java,1.6124337241800155
@@ -30751,7 +30751,7 @@ git,jest,1.5753878145731994
 git,jira,1.5601551616217881
 git,jmeter,1.5149056327541566
 git,jms,1.3156345176464288
-git,jpa,1.637861499131593
+git,jpa,1.6378614991315927
 git,jquery,1.1334923169645144
 git,json,1.1572223701013071
 git,jsp,0.97253165125324
@@ -31514,7 +31514,7 @@ google cloud,people management,2.286010526058033
 google cloud,performance optimization,1.4144776948253712
 google cloud,postgresql,0.8152332343018711
 google cloud,powershell,0.3081487771961172
-google cloud,problemsolving,0.04803877929793063
+google cloud,problemsolving,0.048038779297930635
 google cloud,programming languages,0.6049569221122761
 google cloud,prometheus,2.530065967122708
 google cloud,puppet,2.001432439543843
@@ -34332,7 +34332,7 @@ it infrastructure,teamwork,0.017076712395770258
 it infrastructure,time management,0.61369713838882
 it infrastructure,troubleshooting,0.7371168355850438
 it infrastructure,vmware,1.457340914320381
-it infrastructure,windows,0.98680551159761
+it infrastructure,windows,0.9868055115976099
 it management,leadership,1.2443212502905439
 it management,problem solving,0.5297508566926775
 it management,problemsolving,0.6799342124269274
@@ -37896,7 +37896,7 @@ mathematics,power bi,0.6130546765179766
 mathematics,predictive modeling,2.1207618413448293
 mathematics,presentation skills,0.24071851315038129
 mathematics,problem solving,0.26709335551822805
-mathematics,programming,0.9149621353917992
+mathematics,programming,0.914962135391799
 mathematics,python,0.44856818947455795
 mathematics,pytorch,1.2474057236114855
 mathematics,quality assurance,0.20877335073213055
@@ -41496,7 +41496,7 @@ people management,scalability,0.8125301002024135
 people management,snowflake,1.033457860495254
 people management,snowflake sql,3.6352636154975744
 people management,software architecture,0.8739019558515767
-people management,software design,0.2283732033508733
+people management,software design,0.22837320335087333
 people management,software development,0.6451588188093118
 people management,software engineering,1.5629208284864962
 people management,spark,1.0027209669035093
@@ -41949,7 +41949,7 @@ postgresql,snowflake,0.2223929732128003
 postgresql,snowflake sql,3.4962924995772333
 postgresql,soap,0.6524407573159617
 postgresql,software architecture,0.587773195594948
-postgresql,software design,0.1319617018493285
+postgresql,software design,0.13196170184932848
 postgresql,software development,0.2529666963374832
 postgresql,software engineering,0.3212946808810869
 postgresql,software project management,2.762323324497033
@@ -43467,7 +43467,7 @@ python,software engineering,0.4479779660077346
 python,software engineering experience,0.6167403792732574
 python,software engineering principles,0.12742096072823042
 python,software implementation,0.1044003097378499
-python,software integration,0.0960984895991891
+python,software integration,0.09609848959918908
 python,software project management,0.4595547957508451
 python,software quality,0.42383671314876586
 python,software quality assurance,0.10378935619495329
@@ -43587,7 +43587,7 @@ python,visualization tools,0.9349784924659199
 python,voice analysis,1.2443823880645364
 python,vpc,0.6847666001291138
 python,vue,0.344333962291804
-python,vuejs,0.1712235833866232
+python,vuejs,0.17122358338662316
 python,vxworks,0.5016710494884702
 python,wandb,1.3313937650541663
 python,web application development,0.2538348855838889
@@ -43773,7 +43773,7 @@ r,swift,0.6378492557605985
 r,switching,1.1798434423462016
 r,system administration,0.06466139027963216
 r,tableau,2.3643911731412928
-r,tcp/ip,0.09885275502791163
+r,tcp/ip,0.09885275502791165
 r,teamwork,0.22829169284470613
 r,technical skills,1.4145295489338487
 r,tensorflow,1.400025429102809
@@ -46163,7 +46163,7 @@ spark,tsql,0.49262288045589586
 spark,unit testing,0.4088919875454278
 spark,unix,0.9091521893677206
 spark,unix/linux,2.7098874400062165
-spark,version control,0.14059847150250407
+spark,version control,0.1405984715025041
 spark,yarn,2.4938949588438755
 sparkstreaming,sql,1.501423241594739
 sparkstreaming,storm,5.504314759027276
@@ -46759,7 +46759,7 @@ systems engineering,virtualization,0.5604899252383425
 systems engineering,vmware,0.2693273419083211
 systems engineering,windchill,2.702102879452912
 systems engineering,windows,0.18642457099815807
-systems engineering,windows server,0.1319617018493285
+systems engineering,windows server,0.13196170184932848
 systems engineering,workflow management,2.2125546541342063
 systems engineering,workshops,2.121460924708816
 systems engineering,written communication,0.21673465568948863
@@ -46871,7 +46871,7 @@ teamwork,technical communication,0.3932817932870208
 teamwork,technical design,0.49202052427399423
 teamwork,technical documentation,0.11181286343774707
 teamwork,technical expertise,0.8584054951216821
-teamwork,technical leadership,0.18419637297948177
+teamwork,technical leadership,0.1841963729794818
 teamwork,technical skills,0.6574733275701865
 teamwork,technical support,0.43181545728926374
 teamwork,technical writing,0.7496115099888275
