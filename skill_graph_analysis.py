@@ -13,13 +13,17 @@ from skill_analysis import save_figure, skill_matrix
 DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "graph_analysis"
 MIN_SKILL_COUNT = 20
-MIN_PAIR_COUNT = 20
+MIN_PAIR_COUNT = 5
 SEED = 1
 
 
 def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
                       min_pair_count=MIN_PAIR_COUNT):
-    """Connects frequent skills that occur together more often than chance."""
+    """Connect frequent skills that co-occur more often than chance.
+
+    ``weight`` and ``strength`` contain normalized positive PMI, while
+    ``distance`` is its inverse for algorithms that interpret weights as costs.
+    """
     frequent_columns = []
     for column, count in enumerate(counts):
         if count >= min_skill_count:
@@ -45,10 +49,26 @@ def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
 
         first = frequent_columns[row]
         second = frequent_columns[column]
+        pair_count = int(pair_count)
         lift = pair_count * number_of_jobs / (counts[first] * counts[second])
         if lift > 1:
-            weight = float(np.log(lift))  # Positive PMI.
-            graph.add_edge(skills[first], skills[second], weight=weight)
+            pmi = float(np.log(lift))
+            pair_support = pair_count / number_of_jobs
+            npmi = float(pmi / -np.log(pair_support))
+            graph.add_edge(
+                skills[first],
+                skills[second],
+                weight=npmi,
+                strength=npmi,
+                distance=1.0 / npmi,
+                pair_count=pair_count,
+                support=pair_support,
+                confidence_a_to_b=pair_count / counts[first],
+                confidence_b_to_a=pair_count / counts[second],
+                lift=float(lift),
+                pmi=pmi,
+                npmi=npmi,
+            )
     return graph
 
 
@@ -78,11 +98,16 @@ def find_skill_communities(graph):
 
 def analyze_communities(graph, membership, folder):
     membership.to_csv(folder / "skill_communities.csv", index=False)
+    edge_attributes = [
+        "pair_count", "support", "confidence_a_to_b", "confidence_b_to_a",
+        "lift", "pmi", "npmi", "distance",
+    ]
     edges = [
-        {"skill_a": first, "skill_b": second, "positive_pmi": data["weight"]}
+        {"skill_a": first, "skill_b": second,
+         **{attribute: data[attribute] for attribute in edge_attributes}}
         for first, second, data in graph.edges(data=True)
     ]
-    pd.DataFrame(edges, columns=["skill_a", "skill_b", "positive_pmi"]).to_csv(
+    pd.DataFrame(edges, columns=["skill_a", "skill_b", *edge_attributes]).to_csv(
         folder / "skill_graph_edges.csv", index=False,
     )
 

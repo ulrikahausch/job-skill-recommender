@@ -72,22 +72,22 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
 
 - [ ] Keep the graph undirected because co-occurrence is symmetric.
 - [ ] Keep nodes restricted to skills with enough training observations.
-- [ ] Decouple `MIN_SKILL_COUNT` and `MIN_PAIR_COUNT`.
+- [x] Decouple `MIN_SKILL_COUNT` and `MIN_PAIR_COUNT`.
   - The current values are both 20.
   - A skill appearing exactly 20 times can only connect to another skill if the pair appears in all 20 jobs.
   - This contributes to the current 2,216 isolated nodes.
 - [ ] Evaluate candidate pair thresholds such as 3, 5, 10, and 20.
-- [ ] Calculate and store the following attributes for every retained edge:
+- [x] Calculate and store the following attributes for every retained edge:
   - pair count;
   - pair support;
   - confidence in both directions;
   - lift;
   - PMI;
   - normalized PMI (NPMI).
-- [ ] Prefer NPMI or a reliability-adjusted weight over unbounded raw PMI.
+- [x] Prefer NPMI or a reliability-adjusted weight over unbounded raw PMI.
 - [ ] Consider retaining only the top `k` reliable neighbors per skill so the graph stays sparse and useful.
-- [ ] Make the chosen edge weight explicit with names such as `strength` and `distance`.
-- [ ] For shortest-path algorithms, convert strength to distance, for example:
+- [x] Make the chosen edge weight explicit with names such as `strength` and `distance`.
+- [x] For shortest-path algorithms, convert strength to distance, for example:
 
   ```text
   distance = 1 / (epsilon + strength)
@@ -367,7 +367,7 @@ The repository already supports job recommendations through similarity, matched 
 - [ ] Add tests for:
   - [x] binary matrix construction;
   - pair counts on a tiny example;
-  - PMI/NPMI calculations;
+  - [x] PMI/NPMI calculations;
   - isolate handling;
   - deterministic Louvain output with a fixed seed;
   - exclusion of known skills from recommendations;
