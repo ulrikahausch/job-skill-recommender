@@ -55,7 +55,7 @@ Do not implement every optional graph algorithm unless the must-have system and 
 - [ ] Document every preprocessing step and the number of rows removed by each step.
 - [ ] Confirm that `job_link` is unique before splitting.
 - [ ] Confirm that skills are normalized and unique within each job.
-- [ ] Add an assertion that the job–skill matrix is binary.
+- [x] Make the job–skill matrix explicitly binary, including for duplicate input labels.
 - [ ] Use separate train, validation, and test sets:
   - training: fit rules, TF-IDF/SVD, graph, and communities;
   - validation: choose thresholds, graph resolution, PageRank settings, and hybrid weights;
@@ -365,7 +365,7 @@ The repository already supports job recommendations through similarity, matched 
 - [ ] Move major thresholds into a configuration object or command-line arguments.
 - [ ] Save configuration with every experiment.
 - [ ] Add tests for:
-  - binary matrix construction;
+  - [x] binary matrix construction;
   - pair counts on a tiny example;
   - PMI/NPMI calculations;
   - isolate handling;

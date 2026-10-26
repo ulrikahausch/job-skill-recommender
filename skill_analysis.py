@@ -24,12 +24,14 @@ def skill_matrix(jobs):
     columns = []
 
     for row, job_skills in enumerate(jobs["skills_list"]):
-        for skill in job_skills:
+        # Treat a skill as present or absent. This also protects downstream
+        # co-occurrence counts if an alternative input has duplicate labels.
+        for skill in set(job_skills):
             rows.append(row)
             columns.append(column_index[skill])
 
     matrix = sparse.csr_matrix(
-        (np.ones(len(rows)), (rows, columns)),
+        (np.ones(len(rows), dtype=np.uint8), (rows, columns)),
         shape=(len(jobs), len(skills)),
     )
     counts = np.asarray(matrix.sum(axis=0)).ravel().astype(int)
