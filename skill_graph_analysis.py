@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -133,6 +134,43 @@ def analyze_communities(graph, membership, folder):
     save_figure(folder, "skill_louvain_communities.pdf")
 
 
+def summarize_graph(graph, membership, modularity, configuration):
+    """Return report-ready structural metrics and graph configuration."""
+    node_count = graph.number_of_nodes()
+    edge_count = graph.number_of_edges()
+    if node_count:
+        component_sizes = [len(component) for component in nx.connected_components(graph)]
+        degrees = np.fromiter((degree for _, degree in graph.degree()), dtype=float)
+        weighted_degrees = np.fromiter(
+            (degree for _, degree in graph.degree(weight="weight")), dtype=float,
+        )
+        average_clustering = nx.average_clustering(graph, weight="weight")
+    else:
+        component_sizes = []
+        degrees = np.array([], dtype=float)
+        weighted_degrees = np.array([], dtype=float)
+        average_clustering = 0.0
+
+    return {
+        "configuration": configuration,
+        "nodes": node_count,
+        "edges": edge_count,
+        "density": nx.density(graph) if node_count > 1 else 0.0,
+        "isolates": nx.number_of_isolates(graph),
+        "isolate_fraction": nx.number_of_isolates(graph) / node_count if node_count else 0.0,
+        "connected_components": len(component_sizes),
+        "largest_component_nodes": max(component_sizes, default=0),
+        "average_degree": float(degrees.mean()) if degrees.size else 0.0,
+        "average_weighted_degree": (
+            float(weighted_degrees.mean()) if weighted_degrees.size else 0.0
+        ),
+        "transitivity": float(nx.transitivity(graph)) if node_count else 0.0,
+        "average_weighted_clustering": float(average_clustering),
+        "communities": int(membership["community"].nunique()) if len(membership) else 0,
+        "modularity": float(modularity),
+    }
+
+
 def run_graph_analysis(data_path: Path, output_dir: Path):
     """Analyzes the graph and saves tables and plot."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -144,8 +182,18 @@ def run_graph_analysis(data_path: Path, output_dir: Path):
     communities, modularity = find_skill_communities(graph)
     analyze_communities(graph, communities, output_dir)
 
-    print(f"Graph nodes: {graph.number_of_nodes():,}; edges: {graph.number_of_edges():,}")
-    print(f"Modularity: {modularity:.3f}; isolated skills: {nx.number_of_isolates(graph):,}")
+    configuration = {
+        "min_skill_count": MIN_SKILL_COUNT,
+        "min_pair_count": MIN_PAIR_COUNT,
+        "edge_weight": "normalized_positive_pmi",
+        "louvain_resolution": 1.0,
+        "seed": SEED,
+    }
+    summary = summarize_graph(graph, communities, modularity, configuration)
+    (output_dir / "graph_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+
+    print(f"Graph nodes: {summary['nodes']:,}; edges: {summary['edges']:,}")
+    print(f"Modularity: {modularity:.3f}; isolated skills: {summary['isolates']:,}")
     print(f"Graph analysis saved in {output_dir}")
 
 

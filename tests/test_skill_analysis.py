@@ -3,7 +3,7 @@ import unittest
 import pandas as pd
 
 from skill_analysis import skill_matrix
-from skill_graph_analysis import build_skill_graph
+from skill_graph_analysis import build_skill_graph, find_skill_communities, summarize_graph
 
 
 class SkillMatrixTests(unittest.TestCase):
@@ -50,6 +50,16 @@ class SkillMatrixTests(unittest.TestCase):
         self.assertLessEqual(edge["npmi"], 1)
         self.assertAlmostEqual(edge["weight"], edge["npmi"])
         self.assertAlmostEqual(edge["distance"], 1 / edge["npmi"])
+
+        membership, modularity = find_skill_communities(graph)
+        summary = summarize_graph(graph, membership, modularity, {"test": True})
+        self.assertEqual(summary["configuration"], {"test": True})
+        self.assertEqual(summary["nodes"], 3)
+        self.assertEqual(summary["edges"], 1)
+        self.assertEqual(summary["isolates"], 1)
+        self.assertEqual(summary["connected_components"], 2)
+        self.assertEqual(summary["largest_component_nodes"], 2)
+        self.assertAlmostEqual(summary["isolate_fraction"], 1 / 3)
 
 
 if __name__ == "__main__":

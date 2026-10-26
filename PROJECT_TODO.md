@@ -94,7 +94,7 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
   ```
 
   Do not pass PMI strength directly as a shortest-path distance.
-- [ ] Save the exact graph parameters and random seed alongside the outputs.
+- [x] Save the exact graph parameters and random seed alongside the outputs.
 
 ### 2.2 Graph threshold experiment
 
