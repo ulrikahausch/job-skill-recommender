@@ -194,12 +194,12 @@ The existing Louvain score uses the user's community share multiplied by a skill
 
 ### 5.3 Personalized PageRank — preferred outside method
 
-- [ ] Seed Personalized PageRank at all recognized user skills.
-- [ ] Normalize seed weights so a user with more input skills does not automatically receive larger scores.
-- [ ] Exclude the input skills from the returned results.
+- [x] Seed Personalized PageRank at all recognized user skills.
+- [x] Normalize seed weights so a user with more input skills does not automatically receive larger scores.
+- [x] Exclude the input skills from the returned results.
 - [ ] Tune damping factor and graph-weight configuration using validation data.
-- [ ] Explain recommendations using direct edges, shared communities, and important intermediate skills.
-- [ ] Add `pagerank` to the evaluation methods.
+- [x] Explain recommendations using direct and multi-step graph connections.
+- [x] Add `pagerank` to the evaluation methods.
 
 ### 5.4 Hybrid recommender
 

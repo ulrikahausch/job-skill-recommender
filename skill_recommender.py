@@ -17,13 +17,16 @@ TRAIN_DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 ANALYSIS_PATH = PROJECT_ROOT / "results" / "skill_analysis"
 MODEL_PATH = PROJECT_ROOT / "data" / "skill_model"
 EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender" / "evaluation_summary.json"
-METHODS = ("rules", "tfidf", "svd", "kmeans", "louvain", "graph_neighbors")
+METHODS = (
+    "rules", "tfidf", "svd", "kmeans", "louvain", "graph_neighbors", "pagerank",
+)
 METHOD = "tfidf"  # Fallback before the first experiment
 TOP_N = 10
 SHOW_JOBS = False
 MIN_SKILL_COUNT = 20
 SVD_COMPONENTS = 50
 KMEANS_CLUSTERS = 34
+PAGERANK_DAMPING = 0.85
 SKILL_COLUMNS = ["skill", "score", "method", "jobs_count", "support", "explanation"]
 
 
@@ -100,6 +103,32 @@ def graph_neighbor_scores(query, adjacency):
     binary_adjacency.data = np.ones_like(binary_adjacency.data)
     connected_inputs = (query @ binary_adjacency).toarray().ravel()
     return strengths * connected_inputs / query.nnz
+
+
+def personalized_pagerank(query, adjacency, damping=PAGERANK_DAMPING,
+                          tolerance=1e-10, max_iterations=100):
+    """Calculate sparse Personalized PageRank seeded at the query skills."""
+    if not query.nnz or adjacency is None:
+        return np.zeros(query.shape[1])
+    seed = query.toarray().ravel().astype(float)
+    seed /= seed.sum()
+    row_sums = np.asarray(adjacency.sum(axis=1)).ravel()
+    inverse_sums = np.zeros_like(row_sums, dtype=float)
+    connected = row_sums > 0
+    inverse_sums[connected] = 1.0 / row_sums[connected]
+    transition = sparse.diags(inverse_sums) @ adjacency
+
+    rank = seed.copy()
+    for _ in range(max_iterations):
+        dangling_mass = rank[~connected].sum()
+        propagated = np.asarray(rank @ transition).ravel()
+        updated = (1 - damping) * seed + damping * (
+            propagated + dangling_mass * seed
+        )
+        if np.abs(updated - rank).sum() < tolerance:
+            return updated
+        rank = updated
+    return rank
 
 
 def group_skill_scores(query, idf, candidates, groups, method):
@@ -281,6 +310,28 @@ class SkillRecommender:
             ))
         return pd.DataFrame(rows, columns=SKILL_COLUMNS)
 
+    def _pagerank_results(self, skills, query, n):
+        scores = personalized_pagerank(query, self.skill_graph)
+        scores[~self.candidates] = 0
+        input_indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
+        scores[input_indices] = 0
+        rows = []
+        for candidate in rank_scores(scores, n):
+            direct = sorted(
+                ((self.skill_graph[index, candidate], self.skills[index])
+                 for index in input_indices if self.skill_graph[index, candidate] > 0),
+                reverse=True,
+            )
+            if direct:
+                names = ", ".join(skill for _, skill in direct[:3])
+                explanation = f"Personalized PageRank; direct connections to: {names}."
+            else:
+                explanation = "Personalized PageRank through multi-step skill connections."
+            rows.append(self._row(
+                self.skills[candidate], scores[candidate], "pagerank", explanation,
+            ))
+        return pd.DataFrame(rows, columns=SKILL_COLUMNS)
+
     # 4. Skill recommendations: score missing skills and return the top results
 
     def recommend_skills(self, user_skills, n=TOP_N, method=None, neighbors=50):
@@ -290,12 +341,14 @@ class SkillRecommender:
             return pd.DataFrame(columns=SKILL_COLUMNS)
         if method == "rules":
             return self._rule_results(skills, n)
-        if method in ("kmeans", "louvain", "graph_neighbors"):
+        if method in ("kmeans", "louvain", "graph_neighbors", "pagerank"):
             indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
             query = sparse.csr_matrix((np.ones(len(indices)), ([0] * len(indices), indices)),
                                      shape=(1, len(self.skills)))
             if method == "graph_neighbors":
                 return self._graph_neighbor_results(skills, query, n)
+            if method == "pagerank":
+                return self._pagerank_results(skills, query, n)
             scores, explanation = group_skill_scores(
                 query, self.idf, self.candidates, self.groups, method,
             )

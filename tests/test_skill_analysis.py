@@ -12,7 +12,7 @@ from skill_graph_analysis import (
     summarize_communities,
     summarize_graph,
 )
-from skill_recommender import graph_neighbor_scores
+from skill_recommender import graph_neighbor_scores, personalized_pagerank
 
 
 class SkillMatrixTests(unittest.TestCase):
@@ -94,6 +94,20 @@ class SkillMatrixTests(unittest.TestCase):
         self.assertGreater(scores[2], scores[3])
         self.assertEqual(scores[0], 0)
         self.assertEqual(scores[1], 0)
+
+    def test_personalized_pagerank_propagates_from_seed_skills(self):
+        adjacency = sparse.csr_matrix(np.array([
+            [0.0, 1.0, 0.0],
+            [1.0, 0.0, 1.0],
+            [0.0, 1.0, 0.0],
+        ]))
+        query = sparse.csr_matrix([[1.0, 0.0, 0.0]])
+
+        scores = personalized_pagerank(query, adjacency)
+
+        self.assertAlmostEqual(scores.sum(), 1.0)
+        self.assertGreater(scores[1], scores[2])
+        self.assertGreater(scores[2], 0)
 
 
 if __name__ == "__main__":

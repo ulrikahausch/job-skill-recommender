@@ -12,7 +12,7 @@ OUTPUT_PATH = PROJECT_ROOT / "results" / "skill_recommender"
 TOP_N = 10
 APPROACHES = {"rules": "Association", "tfidf": "Similarity",
               "svd": "Similarity", "kmeans": "Clustering", "louvain": "Graph",
-              "graph_neighbors": "Graph"}
+              "graph_neighbors": "Graph", "pagerank": "Graph"}
 
 
 def ranking_metrics(predicted, target, k):
