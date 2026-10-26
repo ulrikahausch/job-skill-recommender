@@ -17,6 +17,7 @@ MIN_SKILL_COUNT = 20
 MIN_PAIR_COUNT = 5
 SEED = 1
 BETWEENNESS_SAMPLES = 200
+VISUALIZATION_NODES = 70
 
 
 def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
@@ -98,6 +99,89 @@ def find_skill_communities(graph):
     return membership, float(modularity)
 
 
+def select_visualization_subgraph(graph, limit=VISUALIZATION_NODES):
+    """Select connected, structurally important nodes for a readable plot."""
+    connected = [node for node, degree in graph.degree() if degree > 0]
+    ranked = sorted(
+        connected,
+        key=lambda node: (-graph.degree(node, weight="weight"), node),
+    )[:limit]
+    drawing = graph.subgraph(ranked).copy()
+    if drawing.number_of_edges():
+        cutoff = np.quantile(
+            [data["weight"] for _, _, data in drawing.edges(data=True)], 0.5,
+        )
+        weak_edges = [
+            (first, second) for first, second, data in drawing.edges(data=True)
+            if data["weight"] < cutoff
+        ]
+        drawing.remove_edges_from(weak_edges)
+        drawing.remove_nodes_from(list(nx.isolates(drawing)))
+    return drawing
+
+
+def draw_skill_graph(graph, membership, folder):
+    """Save a report-ready overview of important connected skills."""
+    drawing = select_visualization_subgraph(graph)
+    if not drawing.number_of_nodes():
+        return
+    community_lookup = dict(zip(membership["skill"], membership["community"]))
+    visible_communities = sorted({community_lookup[skill] for skill in drawing})
+    color_lookup = {community: index for index, community in enumerate(visible_communities)}
+    colors = [color_lookup[community_lookup[skill]] for skill in drawing]
+    frequencies = np.array([graph.nodes[skill]["jobs_count"] for skill in drawing])
+    node_sizes = 100 + 700 * np.log1p(frequencies) / np.log1p(frequencies.max())
+    weights = np.array([data["weight"] for _, _, data in drawing.edges(data=True)])
+    widths = 0.4 + 2.2 * weights / weights.max()
+    positions = nx.spring_layout(drawing, seed=SEED, weight="weight")
+    important = sorted(
+        drawing,
+        key=lambda skill: (-drawing.degree(skill, weight="weight"), skill),
+    )[:30]
+
+    plt.figure(figsize=(13, 10))
+    nx.draw_networkx_edges(
+        drawing, positions, width=widths, alpha=0.28, edge_color="#667085",
+    )
+    nx.draw_networkx_nodes(
+        drawing, positions, node_color=colors, cmap="tab20", node_size=node_sizes,
+        alpha=0.9, edgecolors="white", linewidths=0.5,
+    )
+    nx.draw_networkx_labels(
+        drawing, positions, labels={skill: skill for skill in important}, font_size=7,
+    )
+    plt.title("Structurally important skills, colored by Louvain community")
+    plt.axis("off")
+    save_figure(folder, "skill_louvain_communities.pdf")
+
+
+def draw_skill_ego_graph(graph, membership, folder, center="python", neighbors=25):
+    """Save an explanatory neighborhood centered on one recognizable skill."""
+    if center not in graph or not graph.degree(center):
+        return
+    strongest = sorted(
+        graph[center], key=lambda skill: (-graph[center][skill]["weight"], skill),
+    )[:neighbors]
+    drawing = graph.subgraph([center, *strongest]).copy()
+    community_lookup = dict(zip(membership["skill"], membership["community"]))
+    communities = sorted({community_lookup[skill] for skill in drawing})
+    color_lookup = {community: index for index, community in enumerate(communities)}
+    colors = [color_lookup[community_lookup[skill]] for skill in drawing]
+    sizes = [900 if skill == center else 260 for skill in drawing]
+    weights = np.array([data["weight"] for _, _, data in drawing.edges(data=True)])
+    widths = 0.5 + 2.5 * weights / weights.max()
+
+    plt.figure(figsize=(11, 8))
+    positions = nx.spring_layout(drawing, seed=SEED, weight="weight")
+    nx.draw_networkx(
+        drawing, positions, node_color=colors, cmap="tab20", node_size=sizes,
+        width=widths, edge_color="#98a2b3", alpha=0.85, font_size=8,
+    )
+    plt.title(f"Strongest skill associations around {center}")
+    plt.axis("off")
+    save_figure(folder, f"skill_ego_{center.replace(' ', '_')}.pdf")
+
+
 def analyze_communities(graph, membership, folder):
     membership.to_csv(folder / "skill_communities.csv", index=False)
     edge_attributes = [
@@ -113,26 +197,8 @@ def analyze_communities(graph, membership, folder):
         folder / "skill_graph_edges.csv", index=False,
     )
 
-    # Draw only the most frequent skills; fit communities on the full graph.
-    drawing = graph.subgraph(membership.nlargest(70, "jobs_count")["skill"])
-    if not drawing.number_of_nodes():
-        return
-    community_lookup = dict(zip(membership["skill"], membership["community"]))
-    colors = [community_lookup[skill] for skill in drawing.nodes]
-    plt.figure(figsize=(12, 9))
-    nx.draw_networkx(
-        drawing,
-        pos=nx.spring_layout(drawing, seed=SEED),
-        node_color=colors,
-        cmap="tab20",
-        node_size=100,
-        font_size=7,
-        width=0.4,
-        edge_color="#bbbbbb",
-    )
-    plt.title("Frequent skills, colored by full-graph Louvain community")
-    plt.axis("off")
-    save_figure(folder, "skill_louvain_communities.pdf")
+    draw_skill_graph(graph, membership, folder)
+    draw_skill_ego_graph(graph, membership, folder)
 
 
 def summarize_graph(graph, membership, modularity, configuration):

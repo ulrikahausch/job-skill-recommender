@@ -322,14 +322,14 @@ The repository already supports job recommendations through similarity, matched 
 
 ### 8.1 Static report figures
 
-- [ ] Replace the current “70 most frequent skills” network with a more readable selection.
-- [ ] Produce one overview graph using the largest connected component or the most important communities.
-- [ ] Scale node size using log job frequency or weighted degree.
-- [ ] Color nodes by Louvain community.
-- [ ] Scale edge width using NPMI or the selected edge strength.
-- [ ] Use transparency and an edge threshold to reduce clutter.
+- [x] Replace the current “70 most frequent skills” network with a more readable selection.
+- [x] Produce one overview graph using structurally important connected skills.
+- [x] Scale node size using log job frequency or weighted degree.
+- [x] Color nodes by Louvain community.
+- [x] Scale edge width using NPMI or the selected edge strength.
+- [x] Use transparency and an edge threshold to reduce clutter.
 - [ ] Add a community legend or label community centers.
-- [ ] Produce one ego-network example around a recognizable skill such as Python, SQL, AWS, or JavaScript.
+- [x] Produce one ego-network example around a recognizable skill such as Python, SQL, AWS, or JavaScript.
 - [ ] Produce a community-size distribution figure.
 - [ ] Produce a graph-threshold sensitivity figure.
 - [ ] Produce a recommendation-method comparison figure with uncertainty where possible.

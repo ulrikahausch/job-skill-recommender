@@ -1,5 +1,6 @@
 import unittest
 
+import networkx as nx
 import pandas as pd
 import numpy as np
 from scipy import sparse
@@ -9,6 +10,7 @@ from skill_graph_analysis import (
     analyze_skill_nodes,
     build_skill_graph,
     find_skill_communities,
+    select_visualization_subgraph,
     summarize_communities,
     summarize_graph,
 )
@@ -83,6 +85,10 @@ class SkillMatrixTests(unittest.TestCase):
         communities = summarize_communities(graph, metrics)
         self.assertEqual(communities["skills"].sum(), 3)
         self.assertIn("python", "; ".join(communities["representative_skills"]))
+
+        drawing = select_visualization_subgraph(graph, limit=2)
+        self.assertLessEqual(drawing.number_of_nodes(), 2)
+        self.assertEqual(list(nx.isolates(drawing)), [])
 
     def test_graph_neighbor_scores_reward_multiple_input_connections(self):
         adjacency = sparse.csr_matrix(np.array([
