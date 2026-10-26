@@ -16,6 +16,7 @@ OUTPUT_PATH = PROJECT_ROOT / "results" / "graph_analysis"
 MIN_SKILL_COUNT = 20
 MIN_PAIR_COUNT = 5
 SEED = 1
+BETWEENNESS_SAMPLES = 200
 
 
 def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
@@ -171,6 +172,81 @@ def summarize_graph(graph, membership, modularity, configuration):
     }
 
 
+def analyze_skill_nodes(graph, membership, betweenness_samples=BETWEENNESS_SAMPLES):
+    """Calculate interpretable node metrics for core and bridge skills."""
+    community = dict(zip(membership["skill"], membership["community"]))
+    node_count = graph.number_of_nodes()
+    sample_count = min(betweenness_samples, node_count)
+    betweenness = nx.betweenness_centrality(
+        graph,
+        k=sample_count if sample_count < node_count else None,
+        normalized=True,
+        weight="distance",
+        seed=SEED,
+    ) if node_count else {}
+    clustering = nx.clustering(graph, weight="weight")
+
+    rows = []
+    for skill, data in graph.nodes(data=True):
+        weights_by_community = {}
+        for neighbor, edge in graph[skill].items():
+            neighbor_community = community[neighbor]
+            weights_by_community[neighbor_community] = (
+                weights_by_community.get(neighbor_community, 0.0) + edge["weight"]
+            )
+        weighted_degree = sum(weights_by_community.values())
+        own_community = community[skill]
+        within_weight = weights_by_community.get(own_community, 0.0)
+        participation = 0.0
+        if weighted_degree:
+            participation = 1.0 - sum(
+                (weight / weighted_degree) ** 2
+                for weight in weights_by_community.values()
+            )
+        rows.append({
+            "skill": skill,
+            "jobs_count": data["jobs_count"],
+            "community": own_community,
+            "degree": graph.degree(skill),
+            "weighted_degree": weighted_degree,
+            "within_community_weight": within_weight,
+            "external_weight": weighted_degree - within_weight,
+            "clustering_coefficient": clustering[skill],
+            "participation_coefficient": participation,
+            "betweenness_centrality": betweenness[skill],
+        })
+    return pd.DataFrame(rows)
+
+
+def summarize_communities(graph, skill_metrics):
+    """Summarize cohesion and representative skills for each community."""
+    total_weight = graph.size(weight="weight")
+    rows = []
+    for community_id, members in skill_metrics.groupby("community", sort=True):
+        nodes = set(members["skill"])
+        subgraph = graph.subgraph(nodes)
+        internal_weight = subgraph.size(weight="weight")
+        external_weight = float(members["external_weight"].sum())
+        volume = 2 * internal_weight + external_weight
+        other_volume = 2 * total_weight - volume
+        denominator = min(volume, other_volume)
+        conductance = external_weight / denominator if denominator > 0 else 0.0
+        representatives = members.nlargest(5, "within_community_weight")["skill"]
+        bridges = members.nlargest(5, "external_weight")["skill"]
+        rows.append({
+            "community": int(community_id),
+            "skills": len(nodes),
+            "total_jobs_count": int(members["jobs_count"].sum()),
+            "internal_weight": float(internal_weight),
+            "external_weight": external_weight,
+            "density": nx.density(subgraph) if len(nodes) > 1 else 0.0,
+            "conductance": conductance,
+            "representative_skills": "; ".join(representatives),
+            "bridge_skills": "; ".join(bridges),
+        })
+    return pd.DataFrame(rows)
+
+
 def run_graph_analysis(data_path: Path, output_dir: Path):
     """Analyzes the graph and saves tables and plot."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -181,6 +257,10 @@ def run_graph_analysis(data_path: Path, output_dir: Path):
     graph = build_skill_graph(matrix, skills, counts)
     communities, modularity = find_skill_communities(graph)
     analyze_communities(graph, communities, output_dir)
+    skill_metrics = analyze_skill_nodes(graph, communities)
+    skill_metrics.to_csv(output_dir / "skill_graph_metrics.csv", index=False)
+    community_summary = summarize_communities(graph, skill_metrics)
+    community_summary.to_csv(output_dir / "community_summary.csv", index=False)
 
     configuration = {
         "min_skill_count": MIN_SKILL_COUNT,
@@ -188,6 +268,7 @@ def run_graph_analysis(data_path: Path, output_dir: Path):
         "edge_weight": "normalized_positive_pmi",
         "louvain_resolution": 1.0,
         "seed": SEED,
+        "betweenness_samples": min(BETWEENNESS_SAMPLES, graph.number_of_nodes()),
     }
     summary = summarize_graph(graph, communities, modularity, configuration)
     (output_dir / "graph_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

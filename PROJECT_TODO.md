@@ -127,7 +127,7 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
 - [ ] Measure stability between repeated runs using adjusted Rand index or normalized mutual information.
 - [ ] Select the final resolution using validation results and community interpretability.
 - [ ] Document that Louvain is heuristic and that modularity has a resolution limitation.
-- [ ] Save a `community_summary.csv` containing:
+- [x] Save a `community_summary.csv` containing:
   - community ID;
   - number of skills;
   - total skill frequency;
@@ -141,7 +141,7 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
 
 ## 4. Skill-level graph analysis
 
-- [ ] Save `skill_graph_metrics.csv` with:
+- [x] Save `skill_graph_metrics.csv` with:
   - skill;
   - number of jobs;
   - support;
@@ -153,8 +153,8 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
   - local clustering coefficient;
   - participation coefficient;
   - approximate betweenness centrality.
-- [ ] Use sampled betweenness for the full graph if exact computation is too expensive.
-- [ ] Use edge strength converted to distance when computing weighted betweenness.
+- [x] Use sampled betweenness for the full graph if exact computation is too expensive.
+- [x] Use edge strength converted to distance when computing weighted betweenness.
 - [ ] Interpret the measures consistently:
   - high weighted degree: core ecosystem skill;
   - high within-community degree: representative specialist skill;

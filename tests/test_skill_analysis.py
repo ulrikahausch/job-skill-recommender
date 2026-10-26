@@ -3,7 +3,13 @@ import unittest
 import pandas as pd
 
 from skill_analysis import skill_matrix
-from skill_graph_analysis import build_skill_graph, find_skill_communities, summarize_graph
+from skill_graph_analysis import (
+    analyze_skill_nodes,
+    build_skill_graph,
+    find_skill_communities,
+    summarize_communities,
+    summarize_graph,
+)
 
 
 class SkillMatrixTests(unittest.TestCase):
@@ -60,6 +66,16 @@ class SkillMatrixTests(unittest.TestCase):
         self.assertEqual(summary["connected_components"], 2)
         self.assertEqual(summary["largest_component_nodes"], 2)
         self.assertAlmostEqual(summary["isolate_fraction"], 1 / 3)
+
+        metrics = analyze_skill_nodes(graph, membership, betweenness_samples=3)
+        python = metrics.set_index("skill").loc["python"]
+        self.assertEqual(python["degree"], 1)
+        self.assertGreater(python["weighted_degree"], 0)
+        self.assertEqual(python["external_weight"], 0)
+
+        communities = summarize_communities(graph, metrics)
+        self.assertEqual(communities["skills"].sum(), 3)
+        self.assertIn("python", "; ".join(communities["representative_skills"]))
 
 
 if __name__ == "__main__":
