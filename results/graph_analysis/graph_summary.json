@@ -1,0 +1,39 @@
+{
+  "configuration": {
+    "min_skill_count": 20,
+    "min_pair_count": 5,
+    "edge_weight": "normalized_positive_pmi",
+    "louvain_implementation": "manual",
+    "louvain_resolution": 1.0,
+    "seed": 1,
+    "betweenness_samples": 25,
+    "pair_count_thresholds": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "louvain_resolutions": [
+      0.75,
+      1.0,
+      1.25
+    ],
+    "louvain_seeds": [
+      1,
+      2
+    ]
+  },
+  "nodes": 5198,
+  "edges": 227061,
+  "density": 0.016810612983501966,
+  "isolates": 7,
+  "isolate_fraction": 0.0013466717968449403,
+  "connected_components": 8,
+  "largest_component_nodes": 5191,
+  "average_degree": 87.36475567525972,
+  "average_weighted_degree": 17.20491456347794,
+  "transitivity": 0.1723490783453408,
+  "average_weighted_clustering": 0.14907410898480658,
+  "communities": 21,
+  "modularity": 0.5165514399527192
+}

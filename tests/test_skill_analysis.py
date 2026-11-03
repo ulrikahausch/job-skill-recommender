@@ -1,4 +1,5 @@
 import unittest
+from tempfile import TemporaryDirectory
 
 import networkx as nx
 import pandas as pd
@@ -10,6 +11,7 @@ from skill_graph_analysis import (
     analyze_skill_nodes,
     build_skill_graph,
     find_skill_communities,
+    run_graph_sensitivity_experiment,
     select_visualization_subgraph,
     summarize_communities,
     summarize_graph,
@@ -90,6 +92,33 @@ class SkillMatrixTests(unittest.TestCase):
         drawing = select_visualization_subgraph(graph, limit=2)
         self.assertLessEqual(drawing.number_of_nodes(), 2)
         self.assertEqual(list(nx.isolates(drawing)), [])
+
+    def test_graph_sensitivity_records_thresholds_and_louvain_stability(self):
+        jobs = pd.DataFrame({
+            "skills_list": [
+                ["python", "sql"],
+                ["python", "sql"],
+                ["python", "excel"],
+                ["python", "excel"],
+                ["sql", "excel"],
+            ],
+        })
+        matrix, skills, counts = skill_matrix(jobs)
+
+        with TemporaryDirectory() as output:
+            threshold_results, louvain_results = run_graph_sensitivity_experiment(
+                matrix,
+                skills,
+                counts,
+                output_dir=output,
+                pair_count_thresholds=(1, 2),
+                resolutions=(0.5, 1.0),
+                seeds=(1, 2),
+            )
+
+        self.assertEqual(threshold_results["min_pair_count"].tolist(), [1, 2])
+        self.assertEqual(len(louvain_results), 4)
+        self.assertTrue((louvain_results["mean_pairwise_ari"] >= 0).all())
 
     def test_graph_neighbor_scores_reward_multiple_input_connections(self):
         adjacency = sparse.csr_matrix(np.array([

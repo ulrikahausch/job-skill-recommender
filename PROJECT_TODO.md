@@ -76,7 +76,7 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
   - The current values are both 20.
   - A skill appearing exactly 20 times can only connect to another skill if the pair appears in all 20 jobs.
   - This contributes to the current 2,216 isolated nodes.
-- [ ] Evaluate candidate pair thresholds such as 3, 5, 10, and 20.
+- [x] Evaluate candidate pair thresholds such as 3, 5, 10, and 20.
 - [x] Calculate and store the following attributes for every retained edge:
   - pair count;
   - pair support;
@@ -110,7 +110,7 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
   - modularity;
   - validation Recall@10 from the graph recommender.
 - [ ] Choose graph parameters using validation recommendation performance, coverage, stability, and interpretability—not modularity alone.
-- [ ] Save results to `results/graph_analysis/graph_parameter_sensitivity.csv`.
+- [x] Save results to `results/graph_analysis/graph_parameter_sensitivity.csv`.
 - [ ] Plot graph coverage, modularity, and Recall@10 against the graph parameters.
 
 ### 2.3 Optional stronger edge validation
@@ -121,10 +121,10 @@ Current implementation: `skill_graph_analysis.py` builds an undirected skill co-
 
 ## 3. Louvain community analysis
 
-- [ ] Run Louvain with several resolution values, for example 0.5, 0.75, 1.0, 1.25, and 1.5.
+- [x] Run Louvain with several resolution values, for example 0.5, 0.75, 1.0, 1.25, and 1.5.
 - [ ] Run each useful resolution with several seeds.
 - [ ] Save modularity, community count, and community-size distribution for every run.
-- [ ] Measure stability between repeated runs using adjusted Rand index or normalized mutual information.
+- [x] Measure stability between repeated runs using adjusted Rand index or normalized mutual information.
 - [ ] Select the final resolution using validation results and community interpretability.
 - [ ] Document that Louvain is heuristic and that modularity has a resolution limitation.
 - [x] Save a `community_summary.csv` containing:
@@ -331,7 +331,7 @@ The repository already supports job recommendations through similarity, matched 
 - [ ] Add a community legend or label community centers.
 - [x] Produce one ego-network example around a recognizable skill such as Python, SQL, AWS, or JavaScript.
 - [ ] Produce a community-size distribution figure.
-- [ ] Produce a graph-threshold sensitivity figure.
+- [x] Produce a graph-threshold sensitivity figure.
 - [ ] Produce a recommendation-method comparison figure with uncertainty where possible.
 
 ### 8.2 Interactive visualization — recommended if time permits

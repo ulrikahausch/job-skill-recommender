@@ -1,0 +1,22 @@
+community,skills,total_jobs_count,internal_weight,external_weight,density,conductance,representative_skills,bridge_skills
+0,1174,216235,8143.461516425356,6526.30939036832,0.05944802926725835,0.28607561038679996,jenkins; git; javascript; docker; kubernetes,linux; azure; software engineering; software development; aws
+1,1040,144794,4115.485808537759,5153.081235010127,0.03755830310209521,0.385016503742147,project management; leadership; communication; analytical skills; change management,communication skills; project management; risk management; collaboration; mentoring
+2,764,80795,4773.058511380394,3999.888150745981,0.05200949681952612,0.2952817527760102,dns; active directory; vmware; firewalls; troubleshooting,documentation; troubleshooting; network security; security; automation
+3,759,119801,4727.997739980126,4266.847443752461,0.06104407618690055,0.3109302837227307,data visualization; tableau; machine learning; r; data modeling,python; sql; machine learning; data analysis; hadoop
+4,722,68056,3426.841932165677,3390.6289088026642,0.0374057268874793,0.3309767071632837,systems engineering; electrical engineering; life insurance; c; embedded systems,testing; c++; operating systems; databases; design
+5,367,33219,2738.5078765956773,2750.432653835541,0.08857819270112119,0.3342995929924583,cissp; cybersecurity; incident response; cism; siem,engineering; cybersecurity; mathematics; remote work; u.s. citizenship
+6,124,30015,692.0826206922302,1539.6321207104118,0.23577235772357724,0.5265864661726353,open source rdbms; agile practices; nosql databases; distributed microservices; people management,bachelor's degree; cloud computing; gcp; go; scala
+7,72,4314,391.1063790360737,292.6910504115175,0.21791862284820032,0.27229510966605297,online tutoring; teaching; tutoring; punctuality; patience,ai; education; recruiting; iot; teaching
+8,53,10055,431.9287092479557,543.1506592142568,0.5515239477503628,0.3860323674176811,military enlistment; physical exam; citizenship requirements; computer installation; computer systems concepts,computer science; programming; network administration; software maintenance; it
+9,37,1604,178.2486536909819,140.44072625875785,0.4264264264264264,0.2826121503114698,generators; plumbing; kneeling; stooping; hvac,data center operations; controls; hvac; lifting; electrical
+10,33,2462,299.1385177006175,314.8433754471707,0.8011363636363636,0.3447994061973063,data.world; poolparty; stardog; topquadrant; sparql,amazon web services; phd; processes; business strategy; data standardization
+11,31,1867,176.4277307209103,204.28578553552816,0.5763440860215053,0.36666785423595405,mvvm; software engineering best practices; missiondriven; fast learning; modular architecture,ios; mvvm; metrics; xcode; coroutines
+12,13,773,31.00618968118006,56.07732730470059,0.6025641025641025,0.4748705783714381,jcl; cobol; cics; vsam; tso,connectivity; cobol; jcl; tso; vsam
+13,2,53,0.9847047479224589,0.2832923551790134,1.0,0.1257567019134144,linkedin for good; volunteermatch,volunteermatch; linkedin for good
+14,1,20,0.0,0.0,0.0,0.0,active directory (ad),active directory (ad)
+15,1,21,0.0,0.0,0.0,0.0,communication and presentation skills,communication and presentation skills
+16,1,20,0.0,0.0,0.0,0.0,hybrid role,hybrid role
+17,1,23,0.0,0.0,0.0,0.0,professional growth,professional growth
+18,1,22,0.0,0.0,0.0,0.0,remote,remote
+19,1,20,0.0,0.0,0.0,0.0,software releases,software releases
+20,1,21,0.0,0.0,0.0,0.0,telecommuting,telecommuting
