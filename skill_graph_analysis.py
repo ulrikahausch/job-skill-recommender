@@ -1,3 +1,4 @@
+import random
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -15,6 +16,7 @@ OUTPUT_PATH = PROJECT_ROOT / "results" / "graph_analysis"
 MIN_SKILL_COUNT = 20
 MIN_PAIR_COUNT = 20
 SEED = 1
+LOUVAIN_GAIN_EPSILON = 1e-12
 
 
 def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
@@ -61,35 +63,149 @@ def build_skill_graph(matrix, skills, counts, min_skill_count=MIN_SKILL_COUNT,
             graph.add_edge(skills[first], skills[second], weight=weight) # Add the edge with the log(lift) as weight (strength of the connection)
     return graph
 
-# TODO:
-# Use normalized PMI
-# 
+
+def _louvain_local_move(graph: nx.Graph, rng: random.Random):
+    """Optimize a partition on one Louvain level using local node moves."""
+    nodes = list(graph.nodes)
+    degree = dict(graph.degree(weight="weight"))
+    total_weight = graph.size(weight="weight")
+
+    # Each node starts in its own community.
+    community_of = {node: node for node in nodes}
+    community_degree = {node: degree[node] for node in nodes}
+
+    if total_weight <= 0:
+        return [{node} for node in nodes]
+
+    while True:
+        moved_in_pass = False
+        rng.shuffle(nodes)
+
+        for node in nodes:
+            old_community = community_of[node]
+            node_degree = degree[node]
+
+            # Remove node from its current community while considering moves.
+            community_degree[old_community] -= node_degree
+
+            # Sum weights from this node to each neighboring community.
+            # Ignore self-loops here: after aggregation they stay with their
+            # super-node regardless of its community, so they do not distinguish
+            # between candidate destinations.
+            weight_to_community = {}
+            for neighbor, edge_data in graph[node].items():
+                if neighbor == node:
+                    continue
+                candidate = community_of[neighbor]
+                edge_weight = edge_data.get("weight", 1.0)
+                weight_to_community[candidate] = (
+                    weight_to_community.get(candidate, 0.0) + edge_weight
+                )
+
+            # Insertion gain, up to a common positive factor, for this node.
+            # Include its old community so a move is made only if it improves
+            # on leaving the node where it was.
+            candidates = set(weight_to_community)
+            candidates.add(old_community)
+            best_community = old_community
+            best_gain = (
+                weight_to_community.get(old_community, 0.0) / total_weight
+                - node_degree * community_degree.get(old_community, 0.0)
+                / (2 * total_weight * total_weight)
+            )
+
+            for candidate in candidates:
+                gain = (
+                    weight_to_community.get(candidate, 0.0) / total_weight
+                    - node_degree * community_degree.get(candidate, 0.0)
+                    / (2 * total_weight * total_weight)
+                )
+                if gain > best_gain + LOUVAIN_GAIN_EPSILON:
+                    best_community, best_gain = candidate, gain
+
+            community_of[node] = best_community
+            community_degree[best_community] = (
+                community_degree.get(best_community, 0.0) + node_degree
+            )
+
+            if best_community != old_community:
+                moved_in_pass = True
+
+        if not moved_in_pass:
+            break
+
+    grouped = {}
+    for node, community in community_of.items():
+        grouped.setdefault(community, set()).add(node)
+    return list(grouped.values())
 
 
-def find_skill_communities(graph):
-    """Finds Louvain communities, isolated skills form singleton communities."""
-    # A community is a group of nodes that are more strongly connected to one another than would be expected under a suitable graph model
-    if graph.number_of_edges():
-        '''
-        Louvain (heuristic optimization algorithm):
-            Starts from an initial partition of the graph.
-            Considers moving nodes between communities.
-            Prefers moves that increase modularity.
-            Aggregates communities into larger graph units.
-            Repeats the process on the aggregated graph.
-        '''
-        communities = nx.community.louvain_communities(graph, weight="weight", seed=SEED)
-        # Modularity measures how strongly a partition separates a graph into communities relative to a null model
-        modularity = nx.community.modularity(graph, communities, weight="weight")
-        # A higher modularity generally indicates that the partition captures stronger community structure relative to that null model
-    else:
-        # The graph has no edges, manually assign each node to its own singleton community
-        communities = []
-        for skill in graph.nodes:
-            communities.append({skill})
+def _aggregate_communities(graph: nx.Graph, communities):
+    """Collapse each community to a super-node, summing parallel edge weights."""
+    community_index = {
+        node: community_id
+        for community_id, community in enumerate(communities)
+        for node in community
+    }
+    aggregated = nx.Graph()
+    aggregated.add_nodes_from(range(len(communities)))
+
+    for u, v, data in graph.edges(data=True):
+        community_u = community_index[u]
+        community_v = community_index[v]
+        weight = data.get("weight", 1.0)
+        if aggregated.has_edge(community_u, community_v):
+            aggregated[community_u][community_v]["weight"] += weight
+        else:
+            aggregated.add_edge(community_u, community_v, weight=weight)
+
+    return aggregated
+
+
+def find_skill_communities(graph: nx.Graph):
+    """Run the full multilevel Louvain algorithm and return partition and modularity."""
+    nodes = list(graph.nodes)
+    if not nodes:
+        return pd.DataFrame(columns=["skill", "community", "jobs_count"]), 0.0
+
+    total_weight = graph.size(weight="weight")
+    if total_weight <= 0:
+        communities = [{node} for node in nodes]
         modularity = 0.0
+    else:
+        rng = random.Random(SEED)
+        current_graph = graph.copy()
+        # Each current node tracks the original graph nodes it represents.
+        members = {node: {node} for node in current_graph.nodes}
 
-    # We detected the communities, now we sort them by descending community size
+        while True:
+            level_communities = _louvain_local_move(current_graph, rng)
+            if len(level_communities) == current_graph.number_of_nodes():
+                break
+
+            next_graph = _aggregate_communities(current_graph, level_communities)
+            next_members = {
+                community_id: set().union(
+                    *(members[node] for node in level_communities[community_id])
+                )
+                for community_id in range(len(level_communities))
+            }
+
+            # Aggregation preserves the partition's modularity. Continue only
+            # when the graph was reduced to fewer super-nodes.
+            if next_graph.number_of_nodes() >= current_graph.number_of_nodes():
+                break
+
+            current_graph = next_graph
+            members = next_members
+
+        # Local moves at the last level define the final partition of original nodes.
+        communities = [
+            set().union(*(members[node] for node in community))
+            for community in level_communities
+        ]
+        modularity = nx.community.modularity(graph, communities, weight="weight")
+
     communities = sorted(communities, key=lambda group: (-len(group), sorted(group)))
     rows = []
     for community_id, community in enumerate(communities):
@@ -97,12 +213,11 @@ def find_skill_communities(graph):
             rows.append({
                 "skill": skill,
                 "community": community_id,
-                "jobs_count": graph.nodes[skill]["jobs_count"],
+                "jobs_count": graph.nodes[skill].get("jobs_count", 0),
             })
-    # For every skill, record the skill name, its community (id) and the number of job postings it appears in
+
     membership = pd.DataFrame(rows, columns=["skill", "community", "jobs_count"])
     return membership, float(modularity)
-
 
 def analyze_communities(graph, membership, folder):
     '''
