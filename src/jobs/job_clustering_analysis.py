@@ -64,3 +64,46 @@ def load_jobs(path):
     jobs = pd.read_csv(path).dropna(subset=["job_skills", "job_title"]).reset_index(drop=True)
     jobs["family"] = jobs["job_title"].map(title_family)
     return jobs
+
+# Job -> TF-IDF vector over skills -> SVD (100 dims) -> unit length
+def build_features(jobs):
+    tfidf, vectorizer = build_skill_matrix(jobs)
+
+    # jobs with no skill in the vocabulary have an all-zero vector
+    keep = np.asarray(tfidf.getnnz(axis=1)) > 0
+    jobs, tfidf = jobs[keep].reset_index(drop=True), tfidf[keep]
+    svd = TruncatedSVD(SVD_COMPONENTS, random_state=SEED)
+
+    # unit length -> Euclidean distance behaves like cosine
+    Z = Normalizer().fit_transform(svd.fit_transform(tfidf))
+    print(f"Jobs: {len(jobs):,} (dropped {(~keep).sum()} without known skills); "
+          f"vocabulary: {tfidf.shape[1]:,}; SVD keeps {svd.explained_variance_ratio_.sum():.1%} of the variance")
+    return jobs, tfidf, vectorizer, svd, Z
+
+# wWat share of jobs sit in the "majority family" of their cluster?
+def purity(labels, truth):
+    table = pd.crosstab(labels, truth)
+    return table.max(axis=1).sum() / table.values.sum()
+
+# Get all the scores for one clustering
+def evaluate_partition(Z, labels, families, rng):
+    """Internal scores (no labels needed) + agreement with the title families (only jobs with a real family)."""
+    sample = rng.choice(len(Z), min(SCORE_SAMPLE, len(Z)), replace=False)
+    known = (families != "other").to_numpy()
+    homogeneity, completeness, _ = homogeneity_completeness_v_measure(families[known], labels[known])
+    return {
+        "k": len(set(labels)),
+        "davies_bouldin": davies_bouldin_score(Z, labels),
+        "silhouette": silhouette_score(Z[sample], labels[sample], metric="cosine"),
+        "ARI": adjusted_rand_score(families[known], labels[known]),
+        "NMI": normalized_mutual_info_score(families[known], labels[known]),
+        "homogeneity": homogeneity, "completeness": completeness,
+        "purity": purity(labels[known], families[known]),
+    }
+
+# Pick k (the point farthest from the flat line)
+def elbow_k(sweep):
+    """Take the point farthest from the straight line first to last."""
+    x = (sweep["k"] - sweep["k"].min()) / (sweep["k"].max() - sweep["k"].min())
+    y = (sweep["davies_bouldin"] - sweep["davies_bouldin"].min()) / np.ptp(sweep["davies_bouldin"])
+    return int(sweep["k"].iloc[np.argmax(np.abs(y - (y.iloc[0] + (y.iloc[-1] - y.iloc[0]) * x)))])
