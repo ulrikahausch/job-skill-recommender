@@ -24,7 +24,7 @@ OUTPUT_PATH = PROJECT_ROOT / "results" / "job_clustering"
 SEED = 1
 SVD_COMPONENTS = 100          # TF-IDF is ~1,800 dimensions; SVD squeezes it to 100 so distances are meaningful
 K_VALUES = range(8, 49, 4)    # candidate numbers of clusters for k-means
-SCORE_SAMPLE = 5000           # silhouette is O(n^2), so it is computed on a sample
+SCORE_SAMPLE = 5000           # silhouette is O(n^2), so we compute it on a sample
 HIER_SAMPLE = 6000            # hierarchical clustering is O(n^2) memory, so it runs on a sample
 DBSCAN_SAMPLE = 8000
 DBSCAN_MIN_SAMPLES = 10
@@ -164,3 +164,58 @@ def cluster_summary(jobs, tfidf, vectorizer, labels):
                      "dominant_family": fams.index[0], "family_purity": fams.iloc[0] / members.sum(),   # most common family and its share
                      "top_titles": "; ".join(jobs.loc[members, "job_title"].value_counts().index[:3])}) # the 3 most common job titles
     return pd.DataFrame(rows).sort_values("size", ascending=False)
+
+
+# Precompute everything the recommender needs
+class ClusterSkillRecommender:
+    """Given a skill list: find the closest cluster, recommend that cluster's most common missing skills."""
+
+    def __init__(self, jobs, vectorizer, svd, tfidf, labels):
+        self.skills = list(vectorizer.get_feature_names_out())
+        self.index = {s: i for i, s in enumerate(self.skills)}
+        self.vectorizer, self.svd = vectorizer, svd
+        k = labels.max() + 1
+
+        # job x skill, 1 if the job lists the skill
+        binary = (tfidf > 0).astype(float).tocsr()
+
+        # share[c, s] = fraction of jobs in cluster c that ask for skill s
+        self.share = np.vstack([np.asarray(binary[labels == c].mean(axis=0)).ravel() for c in range(k)])
+
+        # global popularity of skill s
+        self.overall = np.asarray(binary.mean(axis=0)).ravel()
+
+        # average TF-IDF
+        centers = np.vstack([np.asarray(tfidf[labels == c].mean(axis=0)) for c in range(k)])
+        self.centers = Normalizer().fit_transform(svd.transform(centers))
+
+    # Turn a user's skill list into a vector in that same space
+    def project(self, known):
+        return Normalizer().fit_transform(self.svd.transform(self.vectorizer.transform([", ".join(known)]))).ravel()
+
+    # Return the top-k skills to learn next
+    def recommend(self, visible, mode="share", k=RECOMMEND_K):
+        known = [s for s in visible if s in self.index]
+        if mode == "popularity" or not known:
+            scores = self.overall.copy()
+        else:
+            # cosine similarity to each cluster centre
+            closeness = self.centers @ self.project(known)
+            scores = self.share[np.argmax(closeness)].copy()
+        for s in known:
+            # never recommend what the user already has
+            scores[self.index[s]] = -1
+        return [self.skills[i] for i in np.argsort(scores)[::-1][:k]]
+
+# Measure whether it works on jobs the model has never seen
+def evaluate_recommender(model, test_jobs, k=RECOMMEND_K):
+    rng = np.random.default_rng(SEED)
+    test_jobs = test_jobs.dropna(subset=["job_skills"]).drop_duplicates("job_skills")
+    results = {"cluster_share": [], "popularity": []}
+    for listed in test_jobs["job_skills"].str.split(", "):
+        if len(listed) < 2:
+            continue
+        visible, hidden = mask_skills(listed, rng)
+        for name, mode in (("cluster_share", "share"), ("popularity", "popularity")):
+            results[name].append(ranking_metrics(model.recommend(visible, mode, k), hidden, k))
+    return pd.DataFrame({name: pd.DataFrame(rows).mean() for name, rows in results.items()}).T
