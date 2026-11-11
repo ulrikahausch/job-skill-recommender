@@ -107,3 +107,60 @@ def elbow_k(sweep):
     x = (sweep["k"] - sweep["k"].min()) / (sweep["k"].max() - sweep["k"].min())
     y = (sweep["davies_bouldin"] - sweep["davies_bouldin"].min()) / np.ptp(sweep["davies_bouldin"])
     return int(sweep["k"].iloc[np.argmax(np.abs(y - (y.iloc[0] + (y.iloc[-1] - y.iloc[0]) * x)))])
+
+# 1st culstering methods: try k = 8,12,...,48 and score each
+def sweep_kmeans(Z, families, rng):
+    rows = []
+    for k in K_VALUES:
+        labels = KMeans(k, n_init=5, random_state=SEED).fit_predict(Z)
+        rows.append(evaluate_partition(Z, labels, families, rng))
+    return pd.DataFrame(rows)
+
+# A second method to compare against k-means
+def hierarchical_comparison(Z, families, kmeans_labels, k, rng):
+    sample = rng.choice(len(Z), min(HIER_SAMPLE, len(Z)), replace=False)
+    hier = AgglomerativeClustering(n_clusters=k, metric="cosine", linkage="average").fit_predict(Z[sample])
+    scores = evaluate_partition(Z[sample], hier, families.iloc[sample].reset_index(drop=True), rng)
+
+    # how much the two methods agree with each other
+    scores["ARI_vs_kmeans"] = adjusted_rand_score(kmeans_labels[sample], hier)
+    scores["NMI_vs_kmeans"] = normalized_mutual_info_score(kmeans_labels[sample], hier)
+    return scores
+
+# A third method (DBSCAN)
+def run_dbscan(Z, families, rng):
+    """DBSCAN needs eps - a threshold distance to consider a 'core' point."""
+    sample = rng.choice(len(Z), min(DBSCAN_SAMPLE, len(Z)), replace=False)
+    X, fam = Z[sample], families.iloc[sample].reset_index(drop=True)
+
+    # measure each job’s distance to its 10th nearest neighbour
+    distances = NearestNeighbors(n_neighbors=DBSCAN_MIN_SAMPLES).fit(X).kneighbors(X)[0][:, -1]
+    rows = []
+
+    # try eps at several quantiles of those distances (50%,70%,...,95%)
+    for q in DBSCAN_QUANTILES:
+        eps = float(np.quantile(distances, q))
+        labels = DBSCAN(eps=eps, min_samples=DBSCAN_MIN_SAMPLES).fit_predict(X)
+        sizes = pd.Series(labels[labels >= 0]).value_counts()
+        rows.append({"eps_quantile": q, "eps": eps, "clusters": len(sizes),
+                     "noise_share": float((labels < 0).mean()),
+                     "largest_cluster_share": float(sizes.iloc[0] / len(labels)) if len(sizes) else 0.0,
+                     "NMI": normalized_mutual_info_score(fam, labels)})
+    return pd.DataFrame(rows), np.sort(distances)
+
+# Make clusters readable 
+def cluster_summary(jobs, tfidf, vectorizer, labels):
+    skills = np.array(vectorizer.get_feature_names_out())
+    rows = []
+    for c in sorted(set(labels)):
+        members = labels == c
+
+        # average skill profile of the cluster (TF-IDF)
+        centroid = np.asarray(tfidf[members].mean(axis=0)).ravel()
+        fams = jobs.loc[members, "family"].value_counts()
+
+        rows.append({"cluster": c, "size": int(members.sum()),
+                     "top_skills": ", ".join(skills[np.argsort(centroid)[::-1][:TOP_SKILLS]]),          # skill names at the 8 highest centroid values
+                     "dominant_family": fams.index[0], "family_purity": fams.iloc[0] / members.sum(),   # most common family and its share
+                     "top_titles": "; ".join(jobs.loc[members, "job_title"].value_counts().index[:3])}) # the 3 most common job titles
+    return pd.DataFrame(rows).sort_values("size", ascending=False)
