@@ -219,3 +219,99 @@ def evaluate_recommender(model, test_jobs, k=RECOMMEND_K):
         for name, mode in (("cluster_share", "share"), ("popularity", "popularity")):
             results[name].append(ranking_metrics(model.recommend(visible, mode, k), hidden, k))
     return pd.DataFrame({name: pd.DataFrame(rows).mean() for name, rows in results.items()}).T
+
+
+# --------------------------------------- Plots ------------------------------------
+# L: Davies-Bouldin and 1-silhouette against k
+# R: NMI and purity against k
+def plot_sweep(sweep, best_k, folder):
+    fig, ax = plt.subplots(1, 2, figsize=(10, 4))
+    ax[0].plot(sweep["k"], sweep["davies_bouldin"], marker="o", label="Davies-Bouldin (lower = better)")
+    ax[0].plot(sweep["k"], 1 - sweep["silhouette"], marker="s", label="1 - silhouette")
+    ax[0].axvline(best_k, color="gray", linestyle="--", label=f"elbow k={best_k}")
+    ax[0].set_xlabel("k"); ax[0].legend()
+    ax[1].plot(sweep["k"], sweep["NMI"], marker="o", label="NMI")
+    ax[1].plot(sweep["k"], sweep["purity"], marker="s", label="purity")
+    ax[1].axvline(best_k, color="gray", linestyle="--")
+    ax[1].set_xlabel("k"); ax[1].set_title("Agreement with title families"); ax[1].legend()
+    save_figure(folder, "kmeans_sweep.pdf")
+
+# Cluster heatmap
+def plot_cluster_family_heatmap(jobs, labels, folder):
+    table = pd.crosstab(labels, jobs["family"], normalize="index")
+    plt.figure(figsize=(9, 7))
+    plt.imshow(table.values, aspect="auto", cmap="viridis")
+    plt.xticks(range(table.shape[1]), table.columns, rotation=60, ha="right")
+    plt.yticks(range(table.shape[0]), table.index)
+    plt.xlabel("title family"); plt.ylabel("cluster"); plt.colorbar(label="share of cluster")
+    save_figure(folder, "cluster_family_heatmap.pdf")
+
+# Squeeze 100 dimensions into 2D, note: t-SNE distorts distances
+def plot_job_map(Z, labels, folder):
+    from sklearn.manifold import TSNE
+    rng = np.random.default_rng(SEED)
+    idx = rng.choice(len(Z), min(MAP_SAMPLE, len(Z)), replace=False)
+    xy = TSNE(2, random_state=SEED, init="pca").fit_transform(Z[idx])
+    plt.figure(figsize=(7, 6))
+    plt.scatter(xy[:, 0], xy[:, 1], c=labels[idx], cmap="tab20", s=6)
+    plt.title("t-SNE map of jobs (colour = k-means cluster)")
+    save_figure(folder, "job_map.pdf")
+
+# Sorted 10th-neighbour distances
+def plot_k_distance(distances, folder):
+    plt.figure(figsize=(6, 4))
+    plt.plot(distances)
+    plt.xlabel("jobs, sorted"); plt.ylabel(f"distance to {DBSCAN_MIN_SAMPLES}th neighbour")
+    save_figure(folder, "dbscan_k_distance.pdf")
+
+# ----------------------------------------------------------------------------------
+
+# Run every step in order
+def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, output_dir=OUTPUT_PATH):
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(SEED)
+
+    jobs, tfidf, vectorizer, svd, Z = build_features(load_jobs(train_path))
+    families = jobs["family"]
+
+    sweep = sweep_kmeans(Z, families, rng)
+    best_k = elbow_k(sweep)
+    sweep.to_csv(output_dir / "kmeans_sweep.csv", index=False)
+    plot_sweep(sweep, best_k, output_dir)
+
+    labels = KMeans(best_k, n_init=10, random_state=SEED).fit_predict(Z)
+    kmeans_scores = evaluate_partition(Z, labels, families, rng)
+    hier_scores = hierarchical_comparison(Z, families, labels, best_k, rng)
+    pd.DataFrame([{"method": "kmeans", **kmeans_scores}, {"method": "hierarchical (sample)", **hier_scores}]) \
+        .to_csv(output_dir / "method_comparison.csv", index=False)
+
+    summary = cluster_summary(jobs, tfidf, vectorizer, labels)
+    summary.to_csv(output_dir / "cluster_summary.csv", index=False)
+    jobs.assign(cluster=labels)[["job_link", "job_title", "family", "cluster"]].to_csv(
+        output_dir / "job_clusters.csv", index=False)
+    plot_cluster_family_heatmap(jobs, labels, output_dir)
+    plot_job_map(Z, labels, output_dir)
+
+    dbscan, distances = run_dbscan(Z, families, rng)
+    dbscan.to_csv(output_dir / "dbscan.csv", index=False)
+    plot_k_distance(distances, output_dir)
+
+    recommender = ClusterSkillRecommender(jobs, vectorizer, svd, tfidf, labels)
+    rec = evaluate_recommender(recommender, pd.read_csv(test_path))
+    rec.to_csv(output_dir / "recommender_evaluation.csv")
+
+    pd.set_option("display.width", 200, "display.max_colwidth", 70)
+    print(f"\nChosen k (elbow of Davies-Bouldin): {best_k}")
+    print("\nk-means:", {k: round(float(v), 3) for k, v in kmeans_scores.items()})
+    print("hierarchical:", {k: round(float(v), 3) for k, v in hier_scores.items()})
+    known = families[families != "other"]
+    print(f"Purity if everything were one cluster: {known.value_counts(normalize=True).iloc[0]:.3f}")
+    print("\nDBSCAN\n", dbscan.round(3).to_string(index=False))
+    print("\nCluster summary\n", summary[["cluster", "size", "dominant_family", "family_purity", "top_skills"]].head(12).to_string(index=False))
+    print("\nSkill recommender (top 10)\n", rec.round(3))
+    print(f"\nSaved in {output_dir}")
+
+
+if __name__ == "__main__":
+    run_job_clustering()
