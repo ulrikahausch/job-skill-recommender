@@ -8,6 +8,7 @@
     "svd_components": 50,
     "kmeans_clusters": 34
   },
+  "best_method": "tfidf",
   "duplicate_train_profiles_excluded": 53,
   "target_recoverability": 0.6612251992085139,
   "metrics": [
@@ -66,6 +67,5 @@
       "catalog_coverage": 0.06752597152751058,
       "query_coverage": 0.9887936074839213
     }
-  ],
-  "best_method": "tfidf"
+  ]
 }
