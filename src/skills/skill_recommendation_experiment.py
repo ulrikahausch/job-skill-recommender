@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from paths import PROJECT_ROOT
-from skill_recommender import METHODS, SkillRecommender
+from src.skills.skill_recommender import METHODS, SkillRecommender
 
 TEST_DATA_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "skill_recommender"

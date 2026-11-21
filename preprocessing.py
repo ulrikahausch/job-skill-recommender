@@ -33,6 +33,16 @@ TECH_JOB_TITLES = [
     "frontend", "backend", "android", "ios", "python", "java",
     "full stack", "solutions architect", "it security", "encryption",
 ]
+# Non-tech roles that pass the title filter because of words like "data", "it" or "programmer"
+MANUAL_FILTERS = [
+    "data entry", "data collector", "clerk", "volunteer", "tutor",
+    "recruiter", "staffing", "business developer", "business development", "sales",
+    "account executive", "account manager", "underwriter",
+    "cnc", "computer numerical control", "machinist", "cmm", "fire and security", "fire & security",
+    "fire alarm", "mechanical engineer", "mechanical systems", "electrical", "construction",
+    "attorney", "counsel", "nurse", "bookkeeper", "accountant",
+    "copywriter", "content writer", "content editor", "web editor", "job fair",
+]
 
 
 def load_and_merge_jobs():
@@ -66,7 +76,10 @@ def clean_jobs_dataset(df: pd.DataFrame) -> pd.DataFrame:
 def filter_for_tech_jobs(df: pd.DataFrame) -> pd.DataFrame:
     pattern = r"\b(?:{})\b".format("|".join(map(re.escape, TECH_JOB_TITLES)))
     df = df[df["job_title"].fillna("").str.contains(pattern, case=False, regex=True)].copy()
-    print("Df size after job title filtering: ", df.shape)
+    if MANUAL_FILTERS:
+        pattern = r"\b(?:{})\b".format("|".join(map(re.escape, MANUAL_FILTERS)))
+        df = df[~df["job_title"].fillna("").str.contains(pattern, case=False, regex=True)].copy()
+    print("Df size after job title filtering:", df.shape)
     return df
 
 
@@ -189,15 +202,15 @@ def filter_outlier_clusters(df: pd.DataFrame) -> pd.DataFrame:
     threshold = q3 + 1.5 * (q3 - q1)
     kept_clusters = set(np.where(distances <= threshold)[0])
 
-    print("\nTop skills per cluster:")
-    for cluster, top in enumerate(model.cluster_centers_.argsort()[:, -10:][:, ::-1]):
-        top_skills = [skills[i] for i in top]
-        label = "kept" if cluster in kept_clusters else "outlier"
-        print(
-            f"{cluster} ({label}, n={cluster_sizes[cluster]:,}, "
-            f"distance={distances[cluster]:.3f}): "
-            f"{', '.join(top_skills)}"
-        )
+    # print("\nTop skills per cluster:")
+    # for cluster, top in enumerate(model.cluster_centers_.argsort()[:, -10:][:, ::-1]):
+    #     top_skills = [skills[i] for i in top]
+    #     label = "kept" if cluster in kept_clusters else "outlier"
+    #     print(
+    #         f"{cluster} ({label}, n={cluster_sizes[cluster]:,}, "
+    #         f"distance={distances[cluster]:.3f}): "
+    #         f"{', '.join(top_skills)}"
+    #     )
 
     before = len(df)
     df = df[df["skill_cluster"].isin(kept_clusters)].copy()

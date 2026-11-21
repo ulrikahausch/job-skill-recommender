@@ -10,7 +10,7 @@ from scipy import sparse
 from sklearn.metrics import adjusted_rand_score
 
 from paths import PROJECT_ROOT
-from skill_analysis import save_figure, skill_matrix
+from src.skills.skill_analysis import save_figure, skill_matrix
 
 
 DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
