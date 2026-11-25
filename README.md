@@ -34,7 +34,7 @@ data/cleaned_jobs.csv
 The analysis and recommendation scripts have separate responsibilities:
 
 - `skill_analysis.py` analyzes **training jobs** and saves tables and plots: skill demand, Apriori itemsets, association rules and support sensitivity. Apriori uses `mlxtend`; single-skill rule generation, confidence and lift are calculated directly in the script. It does not train a recommendation model or process user input. Analysis settings are constants at the top of the file. KMeans and Davies–Bouldin remain in `preprocessing.py`.
-- `skill_graph_analysis.py` separately builds the skill co-occurrence graph, weights edges with positive PMI, finds Louvain communities, and saves graph tables and a plot. It reuses the matrix and figure-saving helpers from skill analysis without running its analysis workflow.
+- `skill_graph_analysis.py` separately builds the skill co-occurrence graph, weights edges with positive PMI, finds communities with the manual Louvain implementation, and saves graph tables and plots.
 - `skill_recommender.py` runs sequentially: load the saved model (or train and save it on the first run), ask for skills, and show recommendations. Training reads the association rules from skill analysis. It can also return matching job postings and skill gaps. Its `SkillRecommender` methods can later be called by a dashboard.
 - `skill_recommendation_experiment.py` compares association rules, Jaccard, TF-IDF and SVD on held-out postings by importing the same recommender. It saves the metrics and comparison plot for the report. Graph analysis is independent of recommendation training.
 

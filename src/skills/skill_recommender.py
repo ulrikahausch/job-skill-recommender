@@ -16,13 +16,15 @@ from src.skills.skill_graph_analysis import build_skill_graph, find_skill_commun
 TRAIN_DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 ANALYSIS_PATH = PROJECT_ROOT / "results" / "skill_analysis"
 MODEL_PATH = PROJECT_ROOT / "data" / "skill_model"
-EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender" / "evaluation_summary.json"
-METHODS = ("rules", "tfidf", "svd", "kmeans", "louvain")
+METHODS = (
+    "rules", "tfidf", "svd", "kmeans", "louvain", "graph_neighbors", "pagerank",
+)
 METHOD = "tfidf"  # Fallback before the first experiment
 TOP_N = 10
 MIN_SKILL_COUNT = 20
 SVD_COMPONENTS = 50
 KMEANS_CLUSTERS = 34
+PAGERANK_DAMPING = 0.85
 SKILL_COLUMNS = ["skill", "score", "method", "jobs_count", "support", "explanation"]
 
 
@@ -76,7 +78,74 @@ def fit_skill_communities(binary, skills, counts, min_skill_count):
         communities[indices] = community
         if weights.max() > 0:
             strengths[indices] = weights / weights.max()
-    return {"communities": communities, "community_strengths": strengths}
+    lookup = {skill: index for index, skill in enumerate(skills)}
+    rows, columns, values = [], [], []
+    for first, second, data in graph.edges(data=True):
+        first_index, second_index = lookup[first], lookup[second]
+        rows.extend((first_index, second_index))
+        columns.extend((second_index, first_index))
+        values.extend((data["weight"], data["weight"]))
+    adjacency = sparse.csr_matrix(
+        (values, (rows, columns)), shape=(len(skills), len(skills)),
+    )
+    groups = {"communities": communities, "community_strengths": strengths}
+    return groups, adjacency
+
+
+def graph_neighbor_scores(query, adjacency):
+    """Score candidates by edge strength and coverage of known skills."""
+    if not query.nnz or adjacency is None:
+        return np.zeros(query.shape[1])
+    strengths = (query @ adjacency).toarray().ravel()
+    binary_adjacency = adjacency.copy()
+    binary_adjacency.data = np.ones_like(binary_adjacency.data)
+    connected_inputs = (query @ binary_adjacency).toarray().ravel()
+    return strengths * connected_inputs / query.nnz
+
+
+def personalized_pagerank(query, adjacency, damping=PAGERANK_DAMPING,
+                          tolerance=1e-10, max_iterations=100):
+    """Calculate sparse Personalized PageRank seeded at the query skills."""
+    if not query.nnz or adjacency is None:
+        return np.zeros(query.shape[1])
+    seed = query.toarray().ravel().astype(float)
+    seed /= seed.sum()
+    row_sums = np.asarray(adjacency.sum(axis=1)).ravel()
+    inverse_sums = np.zeros_like(row_sums, dtype=float)
+    connected = row_sums > 0
+    inverse_sums[connected] = 1.0 / row_sums[connected]
+    transition = sparse.diags(inverse_sums) @ adjacency
+
+    rank = seed.copy()
+    for _ in range(max_iterations):
+        dangling_mass = rank[~connected].sum()
+        propagated = np.asarray(rank @ transition).ravel()
+        updated = (1 - damping) * seed + damping * (
+            propagated + dangling_mass * seed
+        )
+        if np.abs(updated - rank).sum() < tolerance:
+            return updated
+        rank = updated
+    return rank
+
+
+def job_match_scores(similarities, binary, idf, input_indices, similarity_weight=0.7):
+    """Blend job similarity with IDF-weighted coverage of required skills."""
+    weighted_coverage = np.zeros(binary.shape[0])
+    if input_indices:
+        matched_weight = np.asarray(
+            binary[:, input_indices] @ idf[input_indices],
+        ).ravel()
+        required_weight = np.asarray(binary @ idf).ravel()
+        np.divide(
+            matched_weight, required_weight, out=weighted_coverage,
+            where=required_weight > 0,
+        )
+    scores = (
+        similarity_weight * np.clip(similarities, 0, None)
+        + (1 - similarity_weight) * weighted_coverage
+    )
+    return scores, weighted_coverage
 
 
 def group_skill_scores(query, idf, candidates, groups, method):
@@ -107,7 +176,7 @@ class SkillRecommender:
     """Stores training representations and scores additional skills."""
 
     def __init__(self, jobs, skills, counts, binary, tfidf, idf, rules,
-                 svd_components, svd_jobs, config=None, groups=None):
+                 svd_components, svd_jobs, config=None, groups=None, skill_graph=None):
         self.jobs = jobs.reset_index(drop=True)
         self.skills = np.asarray(skills)
         self.counts = np.asarray(counts)
@@ -118,10 +187,8 @@ class SkillRecommender:
         self.config = config or {"min_skill_count": MIN_SKILL_COUNT}
         self.candidates = self.counts >= self.config["min_skill_count"]
         self.groups = groups or {}
+        self.skill_graph = skill_graph
         self.default_method = METHOD
-        if EVALUATION_PATH.exists():
-            summary = json.loads(EVALUATION_PATH.read_text())
-            self.default_method = summary.get("best_method", METHOD)
 
     # 1. Training and storage: representations, job clusters and skill communities
 
@@ -143,8 +210,9 @@ class SkillRecommender:
 
     def fit_groups(self, n_clusters=KMEANS_CLUSTERS):
         self.groups = fit_job_clusters(self.binary, self.tfidf, self.candidates, n_clusters)
-        self.groups.update(fit_skill_communities(
-            self.binary, self.skills, self.counts, self.config["min_skill_count"]))
+        skill_groups, self.skill_graph = fit_skill_communities(
+            self.binary, self.skills, self.counts, self.config["min_skill_count"])
+        self.groups.update(skill_groups)
         self.config["kmeans_clusters"] = len(self.groups["cluster_centers"])
 
     def save(self, model_dir=MODEL_PATH):
@@ -164,7 +232,8 @@ class SkillRecommender:
         np.save(folder / "svd_components.npy", self.svd_components, allow_pickle=False)
         np.save(folder / "svd_jobs.npy", self.svd_jobs, allow_pickle=False)
         np.savez_compressed(folder / "groups.npz", **self.groups)
-        metadata = {"schema_version": 3, "config": self.config}
+        sparse.save_npz(folder / "skill_graph.npz", self.skill_graph)
+        metadata = {"schema_version": 4, "config": self.config}
         (folder / "model.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
     @classmethod
@@ -182,6 +251,15 @@ class SkillRecommender:
         if (folder / "groups.npz").exists():
             with np.load(folder / "groups.npz", allow_pickle=False) as groups:
                 model.groups = dict(groups)
+            if (folder / "skill_graph.npz").exists():
+                model.skill_graph = sparse.load_npz(folder / "skill_graph.npz")
+            else:
+                skill_groups, model.skill_graph = fit_skill_communities(
+                    model.binary, model.skills, model.counts,
+                    model.config["min_skill_count"],
+                )
+                model.groups.update(skill_groups)
+                model.save(folder)
         else:
             # Add missing group models once, using the saved training jobs
             model.fit_groups()
@@ -228,6 +306,47 @@ class SkillRecommender:
             rows.append(self._row(rule.skill, rule.confidence, "rules", explanation))
         return pd.DataFrame(rows, columns=SKILL_COLUMNS)
 
+    def _graph_neighbor_results(self, skills, query, n, candidates):
+        scores = graph_neighbor_scores(query, self.skill_graph)
+        scores[~candidates] = 0
+        input_indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
+        scores[input_indices] = 0
+        rows = []
+        for candidate in rank_scores(scores, n):
+            related = sorted(
+                ((self.skill_graph[index, candidate], self.skills[index])
+                 for index in input_indices if self.skill_graph[index, candidate] > 0),
+                reverse=True,
+            )
+            names = ", ".join(skill for _, skill in related[:3])
+            explanation = f"Direct skill-graph connections to: {names}."
+            rows.append(self._row(
+                self.skills[candidate], scores[candidate], "graph_neighbors", explanation,
+            ))
+        return pd.DataFrame(rows, columns=SKILL_COLUMNS)
+
+    def _pagerank_results(self, skills, query, n, candidates):
+        scores = personalized_pagerank(query, self.skill_graph)
+        scores[~candidates] = 0
+        input_indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
+        scores[input_indices] = 0
+        rows = []
+        for candidate in rank_scores(scores, n):
+            direct = sorted(
+                ((self.skill_graph[index, candidate], self.skills[index])
+                 for index in input_indices if self.skill_graph[index, candidate] > 0),
+                reverse=True,
+            )
+            if direct:
+                names = ", ".join(skill for _, skill in direct[:3])
+                explanation = f"Personalized PageRank; direct connections to: {names}."
+            else:
+                explanation = "Personalized PageRank through multi-step skill connections."
+            rows.append(self._row(
+                self.skills[candidate], scores[candidate], "pagerank", explanation,
+            ))
+        return pd.DataFrame(rows, columns=SKILL_COLUMNS)
+
     # 4. Skill recommendations: score missing skills and return the top results
 
     def recommend_skills(self, user_skills, n=TOP_N, method=None, neighbors=50, *, job_indices=None):
@@ -241,11 +360,17 @@ class SkillRecommender:
             candidates &= np.asarray(self.binary[job_indices].sum(axis=0)).ravel() > 0
         if method == "rules":
             return self._rule_results(skills, n, candidates)
-        if method in ("kmeans", "louvain"):
+        if method in ("kmeans", "louvain", "graph_neighbors", "pagerank"):
             indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
             query = sparse.csr_matrix((np.ones(len(indices)), ([0] * len(indices), indices)),
                                      shape=(1, len(self.skills)))
-            scores, explanation = group_skill_scores(query, self.idf, self.candidates, self.groups, method)
+            if method == "graph_neighbors":
+                return self._graph_neighbor_results(skills, query, n, candidates)
+            if method == "pagerank":
+                return self._pagerank_results(skills, query, n, candidates)
+            scores, explanation = group_skill_scores(
+                query, self.idf, candidates, self.groups, method,
+            )
         else:
             similarities = self.job_similarities(skills, method)
             if job_indices is None:
@@ -264,6 +389,58 @@ class SkillRecommender:
                 for index in rank_scores(scores, n)]
         return pd.DataFrame(rows, columns=SKILL_COLUMNS)
 
+    def recommend_jobs(self, user_skills, n=10, method="svd", ranking="hybrid",
+                       similarity_weight=0.7, filters=None):
+        """Return explained job matches with optional metadata filters."""
+        skills = set(parse_user_skills(user_skills))
+        similarities = self.job_similarities(skills, method)
+        input_indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
+        hybrid_scores, weighted_coverage = job_match_scores(
+            similarities, self.binary, self.idf, input_indices, similarity_weight,
+        )
+        if ranking not in ("hybrid", "similarity"):
+            raise ValueError("Choose hybrid or similarity for job ranking.")
+        scores = hybrid_scores if ranking == "hybrid" else similarities.copy()
+        for column, value in (filters or {}).items():
+            if value and column in self.jobs:
+                matches = self.jobs[column].fillna("").astype(str).str.contains(
+                    str(value), case=False, regex=False,
+                )
+                scores[~matches.to_numpy()] = 0
+        columns = [column for column in ("job_link", "job_title", "company", "job_location", "job_level", "job_type")
+                   if column in self.jobs]
+        rows, seen = [], set()
+        for index in rank_scores(scores, len(self.jobs)):
+            job = self.jobs.iloc[index]
+            key = tuple(str(job.get(column, "")) for column in ("job_title", "company", "job_location"))
+            if key in seen:
+                continue
+            seen.add(key)
+            required = set(job.job_skills.split(", "))
+            matched = sorted(skills & required)
+            missing = sorted(required - skills)
+            coverage = len(matched) / len(required)
+            explanation = (
+                f"Matched {len(matched)} of {len(required)} listed skills; "
+                f"weighted coverage {weighted_coverage[index]:.1%}."
+            )
+            rows.append({
+                **{column: job[column] for column in columns},
+                "score": float(scores[index]),
+                "similarity_score": float(similarities[index]),
+                "skill_coverage": coverage,
+                "weighted_skill_coverage": float(weighted_coverage[index]),
+                "matched_skills": matched,
+                "missing_skills": missing,
+                "explanation": explanation,
+            })
+            if len(rows) == n:
+                break
+        result_columns = columns + [
+            "score", "similarity_score", "skill_coverage", "weighted_skill_coverage",
+            "matched_skills", "missing_skills", "explanation",
+        ]
+        return pd.DataFrame(rows, columns=result_columns)
 
 def train_model(data_path=TRAIN_DATA_PATH, analysis_dir=ANALYSIS_PATH, model_dir=MODEL_PATH):
     jobs = pd.read_csv(data_path)
