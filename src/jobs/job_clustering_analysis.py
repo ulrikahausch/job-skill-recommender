@@ -219,10 +219,9 @@ class ClusterSkillRecommender:
             # cosine similarity to each cluster centre
             closeness = self.centers @ self.project(known)
             scores = self.share[np.argmax(closeness)].copy()
-        for s in known:
-            # never recommend what the user already has
-            scores[self.index[s]] = -1
-        return [self.skills[i] for i in np.argsort(scores)[::-1][:k]]
+        
+        ranked = [self.skills[i] for i in np.argsort(scores)[::-1]]
+        return [skill for skill in ranked if skill not in known][:k]   # never recommend what the user already has
 
 # Measure whether it works on jobs the model has never seen
 def query_metrics(model, jobs_df, modes=("share", "popularity"), k=RECOMMEND_K):
