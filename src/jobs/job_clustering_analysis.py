@@ -20,6 +20,7 @@ from src.skills.skill_recommendation_experiment import mask_skills, ranking_metr
 
 TRAIN_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 TEST_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
+VALIDATION_PATH = PROJECT_ROOT / "data" / "validation_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "job_clustering"
 SEED = 1
 SVD_COMPONENTS = 100          # TF-IDF is ~1,800 dimensions; SVD squeezes it to 100 so distances are meaningful
@@ -208,18 +209,46 @@ class ClusterSkillRecommender:
         return [self.skills[i] for i in np.argsort(scores)[::-1][:k]]
 
 # Measure whether it works on jobs the model has never seen
-def evaluate_recommender(model, test_jobs, k=RECOMMEND_K):
+def query_metrics(model, jobs_df, modes=("share", "popularity"), k=RECOMMEND_K):
+    """Hides 30% of each job's skills, asks the model for k skills, returns one row of scores PER JOB and mode."""
     rng = np.random.default_rng(SEED)
-    test_jobs = test_jobs.dropna(subset=["job_skills"]).drop_duplicates("job_skills")
-    results = {"cluster_share": [], "popularity": []}
-    for listed in test_jobs["job_skills"].str.split(", "):
+    jobs_df = jobs_df.dropna(subset=["job_skills"]).drop_duplicates("job_skills")
+    results = {mode: [] for mode in modes}
+    for listed in jobs_df["job_skills"].str.split(", "):
         if len(listed) < 2:
             continue
-        visible, hidden = mask_skills(listed, rng)
-        for name, mode in (("cluster_share", "share"), ("popularity", "popularity")):
-            results[name].append(ranking_metrics(model.recommend(visible, mode, k), hidden, k))
-    return pd.DataFrame({name: pd.DataFrame(rows).mean() for name, rows in results.items()}).T
+        visible, hidden = mask_skills(listed, rng)            # same hidden skills for every mode => fair comparison
+        for mode in modes:
+            results[mode].append(ranking_metrics(model.recommend(visible, mode, k), hidden, k))
+    return {mode: pd.DataFrame(rows) for mode, rows in results.items()}
 
+
+def evaluate_recommender(model, test_jobs, k=RECOMMEND_K):
+    """Average scores over all jobs"""
+    names = {"share": "cluster_share", "popularity": "popularity"}
+    per_query = query_metrics(model, test_jobs, k=k)
+    return pd.DataFrame({names[mode]: scores.mean() for mode, scores in per_query.items()}).T
+
+
+def select_k_on_validation(Z, tfidf, vectorizer, svd, jobs, validation_jobs):
+    """Chooses k by how well the cluster recommender works on VALIDATION jobs."""
+    rows = []
+    for k in K_VALUES:
+        labels = KMeans(k, n_init=5, random_state=SEED).fit_predict(Z)
+        model = ClusterSkillRecommender(jobs, vectorizer, svd, tfidf, labels)
+        per_query = query_metrics(model, validation_jobs)
+        recall = per_query["share"]["recall_at_k"]            # one recall value per validation job
+        rows.append({"k": k,
+                     "recall": recall.mean(), "recall_sem": recall.sem(),   # sem = standard error of the mean
+                     "hit_rate": per_query["share"]["hit_rate_at_k"].mean(),
+                     "precision": per_query["share"]["precision_at_k"].mean(),
+                     "popularity_recall": per_query["popularity"]["recall_at_k"].mean()})
+        print(f"  validation k={k}: recall@10 = {rows[-1]['recall']:.4f}")
+    table = pd.DataFrame(rows)
+    best = table["recall"].idxmax()
+    cutoff = table.at[best, "recall"] - table.at[best, "recall_sem"]           # one-standard-error rule
+    chosen = int(table.loc[table["recall"] >= cutoff, "k"].min())              # smallest k that is not clearly worse
+    return table, chosen
 
 # --------------------------------------- Plots ------------------------------------
 # L: Davies-Bouldin and 1-silhouette against k
@@ -235,6 +264,17 @@ def plot_sweep(sweep, best_k, folder):
     ax[1].axvline(best_k, color="gray", linestyle="--")
     ax[1].set_xlabel("k"); ax[1].set_title("Agreement with title families"); ax[1].legend()
     save_figure(folder, "kmeans_sweep.pdf")
+
+# Plot k selection on validation
+def plot_k_selection(selection, elbow, chosen, folder):
+    plt.figure(figsize=(7, 4))
+    plt.errorbar(selection["k"], selection["recall"], yerr=selection["recall_sem"], marker="o", capsize=3,
+                 label="cluster recommender (validation)")
+    plt.axhline(selection["popularity_recall"].iloc[0], color="gray", linestyle=":", label="popularity baseline")
+    plt.axvline(elbow, color="C1", linestyle="--", label=f"Davies-Bouldin elbow k={elbow}")
+    plt.axvline(chosen, color="C2", linestyle="--", label=f"chosen k={chosen}")
+    plt.xlabel("k"); plt.ylabel("Recall@10 on validation jobs"); plt.legend()
+    save_figure(folder, "k_selection_validation.pdf")
 
 # Cluster heatmap
 def plot_cluster_family_heatmap(jobs, labels, folder):
@@ -267,7 +307,8 @@ def plot_k_distance(distances, folder):
 # ----------------------------------------------------------------------------------
 
 # Run every step in order
-def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, output_dir=OUTPUT_PATH):
+def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_path=VALIDATION_PATH,
+                       output_dir=OUTPUT_PATH):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
@@ -276,9 +317,14 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, output_dir=OU
     families = jobs["family"]
 
     sweep = sweep_kmeans(Z, families, rng)
-    best_k = elbow_k(sweep)
+
+    elbow = elbow_k(sweep)                                  # kept for comparison only
     sweep.to_csv(output_dir / "kmeans_sweep.csv", index=False)
-    plot_sweep(sweep, best_k, output_dir)
+
+    selection, best_k = select_k_on_validation(Z, tfidf, vectorizer, svd, jobs, pd.read_csv(validation_path))
+    selection.to_csv(output_dir / "k_selection_validation.csv", index=False)
+    plot_sweep(sweep, elbow, output_dir)
+    plot_k_selection(selection, elbow, best_k, output_dir)
 
     labels = KMeans(best_k, n_init=10, random_state=SEED).fit_predict(Z)
     kmeans_scores = evaluate_partition(Z, labels, families, rng)
@@ -302,7 +348,8 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, output_dir=OU
     rec.to_csv(output_dir / "recommender_evaluation.csv")
 
     pd.set_option("display.width", 200, "display.max_colwidth", 70)
-    print(f"\nChosen k (elbow of Davies-Bouldin): {best_k}")
+    print(f"\nDavies-Bouldin elbow k = {elbow}; k chosen on validation recall = {best_k}")
+    print("\nValidation sweep\n", selection.round(4).to_string(index=False))
     print("\nk-means:", {k: round(float(v), 3) for k, v in kmeans_scores.items()})
     print("hierarchical:", {k: round(float(v), 3) for k, v in hier_scores.items()})
     known = families[families != "other"]
