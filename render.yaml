@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: skillpath-dashboard
+    runtime: python
+    plan: 1c-2g
+    autoDeployTrigger: "off"
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      mkdir -p data &&
+      curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https'
+      --output data/skill-model.tar.gz "${MODEL_ARCHIVE_URL:?Set MODEL_ARCHIVE_URL in Render}" &&
+      tar -xzf data/skill-model.tar.gz -C data &&
+      test -f data/skill_model/model.json
+    startCommand: uvicorn dashboard:app --host 0.0.0.0 --port "$PORT" --workers 1
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: MODEL_ARCHIVE_URL
+        sync: false

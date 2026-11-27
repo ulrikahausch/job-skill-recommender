@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +27,10 @@ SVD_COMPONENTS = 50
 KMEANS_CLUSTERS = 34
 PAGERANK_DAMPING = 0.85
 SKILL_COLUMNS = ["skill", "score", "method", "jobs_count", "support", "explanation"]
+TITLE_NOISE = (r"\b(senior|snr|sr|jr|junior|lead|principal|staff|chief|head|associate|entry level|mid level|"
+               r"level|remote|hybrid|contract|i{1,3}|iv|\w*\d\w*)\b")
+ACRONYMS = {"it", "ai", "ml", "ddi", "qa", "ui", "ux", "sap", "bi", "sql", "php", "aws"}
+SPELLING = {"devops": "DevOps", ".net": ".NET", "dotnet": ".NET", "c#/.net": "C#/.NET"}
 
 
 def parse_user_skills(value):
@@ -39,6 +44,19 @@ def parse_user_skills(value):
 def rank_scores(scores, limit):
     indices = np.flatnonzero(scores > 0)
     return indices[np.argsort(-scores[indices], kind="stable")][:max(0, limit)]
+
+
+def clean_title(title):
+    """Reduce a posting title to its role, e.g. 'Senior Data Analyst (Remote)' -> 'data analyst'."""
+    title = re.sub(r"\(.*?\)|\[.*?\]|[*#]", " ", str(title).casefold())
+    title = re.split(r"\s[-–|/,:]\s?|[-–]\s|,|\s@\s|\bat\b|\bwith\b|\bfor\b", title)[0]
+    title = re.sub(r"^[.\-–:]+\s+", "", " ".join(re.sub(TITLE_NOISE, " ", title).split())).strip(" /")
+    return title if len(title.split()) >= 2 else ""
+
+
+def display_title(title):
+    return " ".join(SPELLING.get(word, word.upper() if word in ACRONYMS else word[:1].upper() + word[1:])
+                    for word in title.split())
 
 
 def load_rules(path):
@@ -189,6 +207,7 @@ class SkillRecommender:
         self.groups = groups or {}
         self.skill_graph = skill_graph
         self.default_method = METHOD
+        self._cache = {}
 
     # 1. Training and storage: representations, job clusters and skill communities
 
@@ -347,6 +366,147 @@ class SkillRecommender:
             ))
         return pd.DataFrame(rows, columns=SKILL_COLUMNS)
 
+    # 3b. Dashboard views: K-Means clusters as named roles, graph roles of skills
+
+    def _roles(self):
+        """Name each K-Means cluster by its most distinctive job title and rank its skills."""
+        if "roles" not in self._cache:
+            labels = pairwise_distances_argmin(normalize(self.tfidf[:, self.candidates]),
+                                               self.groups["cluster_centers"])
+            titles = pd.DataFrame({"title": self.jobs.job_title.map(clean_title), "cluster": labels})
+            titles = titles[titles.title != ""]
+            counts = titles.groupby(["cluster", "title"]).size().rename("n").reset_index()
+            # Frequent in the cluster and rare elsewhere
+            counts["score"] = counts.n ** 2 / counts.title.map(titles.title.value_counts())
+            counts = counts.sort_values("score", ascending=False)
+            names = {cluster: [display_title(t) for t in rows.title[:2]] for cluster, rows in counts.groupby("cluster")}
+            frequency = self.groups["cluster_frequencies"]
+            overall = self.counts[self.candidates] / len(self.jobs)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                distinct = np.where(frequency > 0, frequency * np.log(frequency / overall), 0)
+            order = np.argsort(-distinct, axis=1)
+            # Several clusters can share a title, so add their most distinctive skill
+            repeated = pd.Series([title[0] for title in names.values()]).value_counts()
+            columns = np.flatnonzero(self.candidates)
+            for cluster, title in names.items():
+                if repeated[title[0]] > 1:
+                    title[0] = f"{title[0]} ({self.skills[columns[order[cluster, 0]]]})"
+            self._cache["roles"] = (names, order)
+        return self._cache["roles"]
+
+    def role_matches(self, user_skills, k=3, n_core=10, n_learn=5):
+        """Closest K-Means job clusters, named as roles, with their core and missing skills."""
+        indices = [self.lookup[skill] for skill in parse_user_skills(user_skills) if skill in self.lookup]
+        if not indices or "cluster_centers" not in self.groups:
+            return []
+        query = sparse.csr_matrix((np.ones(len(indices)), ([0] * len(indices), indices)),
+                                  shape=(1, len(self.skills)))
+        profile = normalize(query.multiply(self.idf).tocsr()[:, self.candidates])
+        if not profile.nnz:
+            return []
+        fit = np.asarray(profile @ normalize(self.groups["cluster_centers"]).T).ravel()
+        names, order = self._roles()
+        columns = np.flatnonzero(self.candidates)
+        position = {column: p for p, column in enumerate(columns)}
+        have = set(indices)
+        roles = []
+        for cluster in np.argsort(-fit)[:k]:
+            ranked, share = order[cluster], self.groups["cluster_frequencies"][cluster]
+            core = [{"skill": self.skills[columns[p]], "share": float(share[p]), "have": columns[p] in have}
+                    for p in ranked[:n_core]]
+            missing = [p for p in ranked if columns[p] not in have][:n_learn]
+            learn = [{"skill": self.skills[columns[p]], "share": float(share[p])}
+                     for p in sorted(missing, key=lambda p: -share[p])]
+            yours = sorted(({"skill": self.skills[i], "share": float(share[position[i]])}
+                            for i in indices if i in position), key=lambda row: -row["share"])
+            title = names.get(cluster, [f"Role {cluster}"])
+            roles.append({"id": int(cluster), "name": title[0], "also": title[1:], "fit": float(fit[cluster]),
+                          "size": int(self.groups["cluster_sizes"][cluster]),
+                          "focus": [row["skill"] for row in core[:3]],
+                          "core": core, "learn": learn, "yours": yours})
+        return roles
+
+    def _graph_properties(self):
+        """Community names and participation coefficient of every skill in the graph."""
+        if "graph" not in self._cache:
+            communities = self.groups["communities"]
+            included = np.flatnonzero(communities >= 0)
+            membership = sparse.csr_matrix((np.ones(len(included)), (included, communities[included])),
+                                           shape=(len(self.skills), communities.max() + 1))
+            to_community = (self.skill_graph @ membership).toarray()
+            degree = to_community.sum(axis=1)
+            participation = np.zeros(len(self.skills))
+            connected = degree > 0
+            participation[connected] = 1 - ((to_community[connected] / degree[connected, None]) ** 2).sum(axis=1)
+            names = {}
+            for community in np.unique(communities[included]):
+                members = np.flatnonzero(communities == community)
+                top = members[np.argsort(-self.counts[members] * self.groups["community_strengths"][members])[:3]]
+                names[int(community)] = {"name": " · ".join(self.skills[top]), "size": len(members)}
+            self._cache["graph"] = (names, participation)
+        return self._cache["graph"]
+
+    def graph_recommendations(self, user_skills, per_role=3, pool=400, bridge_participation=0.6):
+        """Personalized PageRank candidates sorted into core, bridge and branch-out skills."""
+        indices = [self.lookup[skill] for skill in parse_user_skills(user_skills) if skill in self.lookup]
+        if not indices or self.skill_graph is None:
+            return {"nodes": [], "edges": [], "communities": {}}
+        query = sparse.csr_matrix((np.ones(len(indices)), ([0] * len(indices), indices)),
+                                  shape=(1, len(self.skills)))
+        scores = personalized_pagerank(query, self.skill_graph)
+        scores[~self.candidates] = 0
+        scores[indices] = 0
+        names, participation = self._graph_properties()
+        communities = self.groups["communities"]
+        mine = {int(c) for c in communities[indices] if c >= 0}
+        top = rank_scores(scores, pool)
+        links = self.skill_graph[indices][:, top].toarray()
+        picks = {"core": [], "bridge": [], "branch": []}
+        for column, candidate in enumerate(top):
+            linked = np.flatnonzero(links[:, column] > 0)
+            linked = linked[np.argsort(-links[linked, column])]
+            linked_communities = {int(communities[indices[i]]) for i in linked} & mine
+            community = int(communities[candidate])
+            if community not in mine:
+                role = "branch"
+            elif len(linked_communities) >= 2 or participation[candidate] >= bridge_participation:
+                role = "bridge"
+            else:
+                role = "core"
+            if len(picks[role]) >= per_role:
+                continue
+            via = [self.skills[indices[i]] for i in linked[:3]]
+            area = names.get(community, {}).get("name", "an unclustered")
+            if role == "core":
+                why = f"In the same skill community as some of your skills ({area})."
+            elif role == "bridge" and len(linked_communities) >= 2:
+                ends = {}
+                for i in linked:
+                    ends.setdefault(int(communities[indices[i]]), self.skills[indices[i]])
+                why = f"Connects skills from different groups: {' and '.join(list(ends.values())[:2])}."
+            elif role == "bridge":
+                why = f"Its links are spread across several skill groups (participation coefficient {participation[candidate]:.2f})."
+            else:
+                why = f"From another skill group ({area})."
+            if role != "bridge" and via:
+                why += f" It often appears with {', '.join(via)}."
+            picks[role].append({"index": int(candidate), "role": role, "score": float(scores[candidate]), "why": why})
+            if all(len(rows) >= per_role for rows in picks.values()):
+                break
+        chosen = [row for rows in picks.values() for row in rows]
+        nodes = [{"skill": self.skills[i], "kind": "have", "community": int(communities[i]),
+                  "jobs": int(self.counts[i])} for i in indices]
+        nodes += [{"skill": self.skills[row["index"]], "kind": "learn",
+                   "community": int(communities[row["index"]]), "jobs": int(self.counts[row["index"]]),
+                   "role": row["role"], "score": row["score"], "why": row["why"]} for row in chosen]
+        node_indices = indices + [row["index"] for row in chosen]
+        weights = sparse.triu(self.skill_graph[node_indices][:, node_indices], k=1).tocoo()
+        edges = [{"source": int(a), "target": int(b), "weight": float(w)}
+                 for a, b, w in zip(weights.row, weights.col, weights.data) if w > 0]
+        used = {node["community"] for node in nodes}
+        return {"nodes": nodes, "edges": edges,
+                "communities": {c: names[c] for c in sorted(used) if c in names}}
+
     # 4. Skill recommendations: score missing skills and return the top results
 
     def recommend_skills(self, user_skills, n=TOP_N, method=None, neighbors=50, *, job_indices=None):
@@ -369,7 +529,7 @@ class SkillRecommender:
             if method == "pagerank":
                 return self._pagerank_results(skills, query, n, candidates)
             scores, explanation = group_skill_scores(
-                query, self.idf, candidates, self.groups, method,
+                query, self.idf, self.candidates, self.groups, method,
             )
         else:
             similarities = self.job_similarities(skills, method)
