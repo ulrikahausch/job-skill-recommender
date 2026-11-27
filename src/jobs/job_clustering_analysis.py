@@ -1,5 +1,6 @@
 """Job clustering: group job postings into skill-based "job families" and judge how good the groups are."""
 
+import itertools
 import re
 from pathlib import Path
 
@@ -33,6 +34,8 @@ DBSCAN_QUANTILES = (0.5, 0.7, 0.8, 0.9, 0.95)
 MAP_SAMPLE = 1500
 TOP_SKILLS = 8
 RECOMMEND_K = 10
+STABILITY_SEEDS = range(10)   # k-means is run once per seed to see how much the result depends on luck
+BOOTSTRAP_RESAMPLES = 2000    # number of resampled test sets used for the confidence intervals
 
 # Reference labels: "title family". First matching rule wins, so order matters.
 # This is NOT used for clustering, only to check afterwards whether the clusters make sense.
@@ -254,6 +257,49 @@ def select_k_on_validation(Z, tfidf, vectorizer, svd, jobs, validation_jobs):
     chosen = int(table.loc[table["recall"] >= cutoff, "k"].min())              # smallest k that is not clearly worse
     return table, chosen
 
+
+def kmeans_stability(Z, families, k, jobs, tfidf, vectorizer, svd, test_jobs):
+    """Runs k-means with several random seeds."""
+    known = (families != "other").to_numpy()
+    truth = families.to_numpy()[known]
+    runs, rows = [], []
+    for seed in STABILITY_SEEDS:
+        labels = KMeans(k, n_init=10, random_state=seed).fit_predict(Z)
+        runs.append(labels)
+        model = ClusterSkillRecommender(jobs, vectorizer, svd, tfidf, labels)
+        scores = query_metrics(model, test_jobs, modes=("share",))["share"]
+        rows.append({"seed": seed,
+                     "NMI_vs_families": normalized_mutual_info_score(truth, labels[known]),
+                     "purity": purity(labels[known], truth),
+                     "test_hit_rate": scores["hit_rate_at_k"].mean(),
+                     "test_recall": scores["recall_at_k"].mean()})
+    # How similar are two runs? ARI = 1 means the same grouping (cluster numbers may differ), ~0 means unrelated.
+    pairs = [{"seed_a": a, "seed_b": b,
+              "ARI": adjusted_rand_score(runs[i], runs[j]), "NMI": normalized_mutual_info_score(runs[i], runs[j])}
+             for (i, a), (j, b) in itertools.combinations(enumerate(STABILITY_SEEDS), 2)]
+    return pd.DataFrame(rows), pd.DataFrame(pairs)
+
+
+def bootstrap_ci(values, rng, resamples=BOOTSTRAP_RESAMPLES):
+    """95% interval for the mean."""
+    values = np.asarray(values, dtype=float)
+    means = np.array([values[rng.integers(0, len(values), len(values))].mean() for _ in range(resamples)])
+    return values.mean(), np.percentile(means, 2.5), np.percentile(means, 97.5)
+
+# Calculate confidence intervals based on running k-means with several random seeds
+def recommender_confidence_intervals(model, test_jobs):
+    rng = np.random.default_rng(SEED)
+    per_query = query_metrics(model, test_jobs)
+    rows = []
+    for metric in ("hit_rate_at_k", "recall_at_k", "precision_at_k"):
+        cluster = per_query["share"][metric].to_numpy()
+        popularity = per_query["popularity"][metric].to_numpy()
+        # "difference" is computed per job BEFORE resampling, so the comparison with popularity is paired
+        for name, values in (("cluster_share", cluster), ("popularity", popularity), ("difference", cluster - popularity)):
+            mean, low, high = bootstrap_ci(values, rng)
+            rows.append({"metric": metric, "method": name, "mean": mean, "ci_low": low, "ci_high": high})
+    return pd.DataFrame(rows)
+
 # --------------------------------------- Plots ------------------------------------
 # L: Davies-Bouldin and 1-silhouette against k
 # R: NMI and purity against k
@@ -347,9 +393,16 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_pa
     dbscan.to_csv(output_dir / "dbscan.csv", index=False)
     plot_k_distance(distances, output_dir)
 
+    test_jobs = pd.read_csv(test_path)
     recommender = ClusterSkillRecommender(jobs, vectorizer, svd, tfidf, labels)
-    rec = evaluate_recommender(recommender, pd.read_csv(test_path))
+    rec = evaluate_recommender(recommender, test_jobs)
     rec.to_csv(output_dir / "recommender_evaluation.csv")
+
+    intervals = recommender_confidence_intervals(recommender, test_jobs)
+    intervals.to_csv(output_dir / "recommender_confidence_intervals.csv", index=False)
+    stability, pair_scores = kmeans_stability(Z, families, best_k, jobs, tfidf, vectorizer, svd, test_jobs)
+    stability.to_csv(output_dir / "kmeans_stability_runs.csv", index=False)
+    pair_scores.to_csv(output_dir / "kmeans_stability_pairs.csv", index=False)
 
     pd.set_option("display.width", 200, "display.max_colwidth", 70)
     print(f"\nDavies-Bouldin elbow k = {elbow}; k chosen on validation recall = {best_k}")
@@ -361,6 +414,11 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_pa
     print("\nDBSCAN\n", dbscan.round(3).to_string(index=False))
     print("\nCluster summary\n", summary[["cluster", "size", "dominant_family", "family_purity", "top_skills"]].head(12).to_string(index=False))
     print("\nSkill recommender (top 10)\n", rec.round(3))
+    print("\nRecommender, 95% bootstrap intervals over test jobs\n", intervals.round(3).to_string(index=False))
+    print(f"\nk-means stability over {len(stability)} seeds at k={best_k}: "
+          f"pairwise ARI mean {pair_scores['ARI'].mean():.3f} (min {pair_scores['ARI'].min():.3f}, "
+          f"max {pair_scores['ARI'].max():.3f}); pairwise NMI mean {pair_scores['NMI'].mean():.3f}")
+    print(stability.drop(columns="seed").agg(["mean", "std", "min", "max"]).round(4).to_string())
     print(f"\nSaved in {output_dir}")
 
 
