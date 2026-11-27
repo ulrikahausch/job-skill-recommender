@@ -454,11 +454,16 @@ def plot_k_selection(selection, elbow, chosen, folder):
 # Cluster heatmap
 def plot_cluster_family_heatmap(jobs, labels, folder):
     table = pd.crosstab(labels, jobs["family"], normalize="index")
-    plt.figure(figsize=(9, 7))
+    sizes = pd.Series(labels).value_counts().reindex(table.index)
+    # Order rows by dominant family, then by how dominant it is, so pure clusters form a visible diagonal
+    order = pd.DataFrame({"family": table.values.argmax(axis=1), "share": table.values.max(axis=1)}, index=table.index)
+    order = order.sort_values(["family", "share"], ascending=[True, False]).index
+    table, sizes = table.loc[order], sizes.loc[order]
+    plt.figure(figsize=(9, 8))
     plt.imshow(table.values, aspect="auto", cmap="viridis")
     plt.xticks(range(table.shape[1]), table.columns, rotation=60, ha="right")
-    plt.yticks(range(table.shape[0]), table.index)
-    plt.xlabel("title family"); plt.ylabel("cluster"); plt.colorbar(label="share of cluster")
+    plt.yticks(range(table.shape[0]), [f"{c} (n={n})" for c, n in zip(table.index, sizes)], fontsize=6)
+    plt.xlabel("title family"); plt.ylabel("cluster (size)"); plt.colorbar(label="share of cluster")
     save_figure(folder, "cluster_family_heatmap.pdf")
 
 # Squeeze 100 dimensions into 2D, note: t-SNE distorts distances
