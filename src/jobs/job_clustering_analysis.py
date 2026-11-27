@@ -2,6 +2,7 @@
 
 import itertools
 import re
+from collections import Counter   
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -18,6 +19,7 @@ from paths import PROJECT_ROOT
 from preprocessing import build_skill_matrix
 from src.skills.skill_analysis import save_figure
 from src.skills.skill_recommendation_experiment import mask_skills, ranking_metrics
+from src.skills.skill_recommender import parse_user_skills
 
 TRAIN_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 TEST_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
@@ -36,6 +38,13 @@ TOP_SKILLS = 8
 RECOMMEND_K = 10
 STABILITY_SEEDS = range(10)   # k-means is run once per seed to see how much the result depends on luck
 BOOTSTRAP_RESAMPLES = 2000    # number of resampled test sets used for the confidence intervals
+TITLE_NEIGHBOURS = 25         # the kNN baseline for title recommendation votes among this many nearest jobs
+TITLE_TOP_N = 5               # how many job titles are suggested per cluster
+EXAMPLE_SKILL_SETS = (["python", "sql", "tableau"],
+                      ["docker", "kubernetes", "terraform", "aws"],
+                      ["html", "css", "javascript", "react"],
+                      ["active directory", "vmware", "networking"])
+SENIORITY = r"\b(?:senior|sr|junior|jr|lead|principal|staff|associate|entry level)\b\.?(?=\s+\w)"
 
 # Reference labels: "title family". First matching rule wins, so order matters.
 # This is NOT used for clustering, only to check afterwards whether the clusters make sense.
@@ -300,6 +309,123 @@ def recommender_confidence_intervals(model, test_jobs):
             rows.append({"metric": metric, "method": name, "mean": mean, "ci_low": low, "ci_high": high})
     return pd.DataFrame(rows)
 
+
+def normalize_title(title):
+    """Count together variants of a title."""
+    text = str(title).lower()
+    text = re.split(r"\s[-–—|]\s|[,(]", text)[0]                  # drop everything after " - ", "," or "("
+    text = re.sub(SENIORITY, " ", text)                            # drop seniority words that come before another word
+    text = re.sub(r"[^a-z0-9+#/. ]", " ", text)
+    text = re.sub(r"\s+(?:i|ii|iii|iv|v)$", "", " ".join(text.split()))   # drop level suffixes such as "engineer iii"
+    return text.strip() or str(title).lower().strip()
+
+
+# Provide the closest 'role type' for the user's set of skills
+class JobTitleRecommender:
+    """Skills -> closest job clusters -> the families and the most common job titles in those clusters."""
+
+    def __init__(self, skill_model, jobs, labels):
+        self.skill_model = skill_model                  # ClusterSkillRecommender: knows the cluster centres and skill shares
+        k = labels.max() + 1
+        self.frame = pd.DataFrame({"cluster": labels, "title": jobs["job_title"].map(normalize_title).to_numpy(),
+                                   "family": jobs["family"].to_numpy()})
+        self.sizes = np.bincount(labels, minlength=k)
+        # share[c, f] = fraction of jobs in cluster c whose title belongs to family f ("other" is not a real family)
+        shares = pd.crosstab(self.frame["cluster"], self.frame["family"], normalize="index").drop(columns="other", errors="ignore")
+        self.family_share = shares
+        self.cluster_families = [shares.loc[c].sort_values(ascending=False).index.tolist() for c in range(k)]
+        counts = [self.frame.loc[self.frame["cluster"] == c, "title"].value_counts() for c in range(k)]
+        self.title_counts = counts
+        self.cluster_titles = [c.index[:10].tolist() for c in counts]
+        self.global_titles = self.frame["title"].value_counts()
+        self.global_families = self.frame.loc[self.frame["family"] != "other", "family"].value_counts().index.tolist()
+
+    def recommend(self, user_skills, n_clusters=3, n_titles=TITLE_TOP_N, n_skills=5):
+        model = self.skill_model
+        known = [skill for skill in parse_user_skills(user_skills) if skill in model.index]
+        columns = ["rank", "cluster", "fit", "jobs_in_cluster", "family", "family_share", "top_titles", "skills_to_learn"]
+        if not known:
+            return pd.DataFrame(columns=columns)         # none of the skills is in the vocabulary
+        fit = model.centers @ model.project(known)       # cosine similarity between the user and every cluster centre
+        rows = []
+        for rank, c in enumerate(np.argsort(fit)[::-1][:n_clusters], start=1):
+            family = self.cluster_families[c][0]
+            titles = self.title_counts[c].head(n_titles)
+            wanted = model.share[c].copy()
+            wanted[[model.index[skill] for skill in known]] = -1            # never suggest a skill the user already has
+            rows.append({"rank": rank, "cluster": int(c), "fit": float(fit[c]), "jobs_in_cluster": int(self.sizes[c]),
+                         "family": family, "family_share": float(self.family_share.at[c, family]),
+                         "top_titles": "; ".join(f"{t} ({100 * n / self.sizes[c]:.0f}%)" for t, n in titles.items()),
+                         "skills_to_learn": ", ".join(model.skills[i] for i in np.argsort(wanted)[::-1][:n_skills])})
+        return pd.DataFrame(rows, columns=columns)
+
+
+# Test examples for the report
+def title_examples(rec, skill_sets=EXAMPLE_SKILL_SETS, n_clusters=3):
+    """Runs the title recommender on a few hand-written skill sets."""
+    frames = []
+    for skills in skill_sets:
+        out = rec.recommend(skills, n_clusters=n_clusters)
+        out.insert(0, "input_skills", ", ".join(parse_user_skills(skills)))
+        frames.append(out)
+    return pd.concat(frames, ignore_index=True)
+
+
+def evaluate_title_recommender(rec, Z, test_jobs, neighbours=TITLE_NEIGHBOURS, top_n=TITLE_TOP_N, chunk=1000):
+    """Hide 30% of a test job's skills, recommend titles from the rest, check if the real title/family is suggested."""
+    model = rec.skill_model
+    rng = np.random.default_rng(SEED)
+    test = test_jobs.dropna(subset=["job_skills", "job_title"]).drop_duplicates("job_skills")
+    texts, truth_family, truth_title = [], [], []
+    for listed, title in zip(test["job_skills"].str.split(", "), test["job_title"]):
+        if len(listed) < 2:
+            continue
+        visible, _ = mask_skills(listed, rng)
+        known = [skill for skill in visible if skill in model.index]
+        if known:
+            texts.append(", ".join(known))
+            truth_family.append(title_family(title))
+            truth_title.append(normalize_title(title))
+    truth_family, truth_title = np.array(truth_family), np.array(truth_title)
+    queries = Normalizer().fit_transform(model.svd.transform(model.vectorizer.transform(texts)))
+
+    # Method 1: nearest cluster -> that cluster's families and most common titles
+    nearest_cluster = np.argmax(queries @ model.centers.T, axis=1)
+    cluster_families = [rec.cluster_families[c] for c in nearest_cluster]
+    cluster_titles = [rec.cluster_titles[c] for c in nearest_cluster]
+
+    # Method 2 (baseline): vote among the nearest individual jobs, no clusters involved
+    train_family, train_title = rec.frame["family"].to_numpy(), rec.frame["title"].to_numpy()
+    knn_families, knn_titles = [], []
+    for start in range(0, len(queries), chunk):
+        similarity = queries[start:start + chunk] @ Z.T
+        nearest = np.argpartition(-similarity, neighbours, axis=1)[:, :neighbours]
+        for row in nearest:
+            knn_families.append([f for f, _ in Counter(f for f in train_family[row] if f != "other").most_common(3)])
+            knn_titles.append([t for t, _ in Counter(train_title[row]).most_common(top_n)])
+
+    # Method 3 (baseline): always suggest the globally most common families and titles
+    majority_families = [rec.global_families] * len(queries)
+    majority_titles = [rec.global_titles.index[:top_n].tolist()] * len(queries)
+
+    scored = truth_family != "other"
+    bootstrap_rng = np.random.default_rng(SEED)
+    rows = []
+    for name, families, titles in (("cluster", cluster_families, cluster_titles),
+                                   ("knn_25_jobs", knn_families, knn_titles),
+                                   ("majority", majority_families, majority_titles)):
+        family_at_1 = np.array([truth in guess[:1] for guess, truth in zip(families, truth_family)])
+        family_at_3 = np.array([truth in guess[:3] for guess, truth in zip(families, truth_family)])
+        title_at_n = np.array([truth in guess[:top_n] for guess, truth in zip(titles, truth_title)])
+        for metric, values in (("family_acc@1", family_at_1[scored]), ("family_acc@3", family_at_3[scored]),
+                               (f"title_hit@{top_n}", title_at_n)):
+            mean, low, high = bootstrap_ci(values, bootstrap_rng)
+            rows.append({"method": name, "metric": metric, "mean": mean, "ci_low": low, "ci_high": high,
+                         "queries": len(values)})
+    recoverable = float(np.isin(truth_title, rec.global_titles.index).mean())   # share of test titles seen in training
+    return pd.DataFrame(rows), recoverable
+
+
 # --------------------------------------- Plots ------------------------------------
 # L: Davies-Bouldin and 1-silhouette against k
 # R: NMI and purity against k
@@ -398,6 +524,12 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_pa
     rec = evaluate_recommender(recommender, test_jobs)
     rec.to_csv(output_dir / "recommender_evaluation.csv")
 
+    titles = JobTitleRecommender(recommender, jobs, labels)
+    examples = title_examples(titles)
+    examples.to_csv(output_dir / "title_recommendation_examples.csv", index=False)
+    title_eval, recoverable = evaluate_title_recommender(titles, Z, test_jobs)
+    title_eval.to_csv(output_dir / "title_recommender_evaluation.csv", index=False)
+
     intervals = recommender_confidence_intervals(recommender, test_jobs)
     intervals.to_csv(output_dir / "recommender_confidence_intervals.csv", index=False)
     stability, pair_scores = kmeans_stability(Z, families, best_k, jobs, tfidf, vectorizer, svd, test_jobs)
@@ -414,6 +546,14 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_pa
     print("\nDBSCAN\n", dbscan.round(3).to_string(index=False))
     print("\nCluster summary\n", summary[["cluster", "size", "dominant_family", "family_purity", "top_skills"]].head(12).to_string(index=False))
     print("\nSkill recommender (top 10)\n", rec.round(3))
+
+    # Recommend job role with skills list input examples
+    print("\nJob title recommendations (examples)\n",
+          examples[["input_skills", "rank", "fit", "family", "family_share", "top_titles"]].round(2)
+          .to_string(index=False, max_colwidth=75))
+    print(f"\nJob title recommender on test jobs (30% of skills hidden); {recoverable:.0%} of test titles also occur in training\n",
+          title_eval.round(3).to_string(index=False))
+
     print("\nRecommender, 95% bootstrap intervals over test jobs\n", intervals.round(3).to_string(index=False))
     print(f"\nk-means stability over {len(stability)} seeds at k={best_k}: "
           f"pairwise ARI mean {pair_scores['ARI'].mean():.3f} (min {pair_scores['ARI'].min():.3f}, "
