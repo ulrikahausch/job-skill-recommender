@@ -52,3 +52,20 @@ The analysis and recommendation scripts have separate responsibilities:
 .venv/bin/python skill_recommendation_experiment.py
 
 ```
+
+## Job clustering analysis
+
+Groups job postings by the skills they ask for and uses the groups to recommend skills and job titles.
+
+- **Features:** TF-IDF skill vectors, reduced with TruncatedSVD (100 components) and L2-normalised.
+- **Clustering:** k-means, with k chosen on the validation split (Recall@10 of the cluster recommender, one-standard-error rule).
+  Compared against hierarchical (average linkage, cosine) and DBSCAN; both are worse (DBSCAN collapses into one or two clusters).
+- **Evaluation:** silhouette, ARI/NMI/homogeneity/completeness/purity against rule-based title families (purity is reported with its baseline),
+  stability over 10 seeds, and 95% bootstrap intervals on the test set.
+- **Recommenders:** `ClusterSkillRecommender` (skills to learn) and `JobTitleRecommender` (skills -> closest clusters -> job family, common titles and skills to learn).
+
+Run from the repo root (needs `data/train_jobs.csv`, `data/validation_jobs.csv`, `data/test_jobs.csv` from `preprocessing.py`):
+
+    .venv/bin/python -m src.jobs.job_clustering_analysis
+
+Outputs are written to `results/job_clustering/`. Tests: `.venv/bin/python -m unittest tests.test_job_clustering`.
