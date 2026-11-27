@@ -116,36 +116,6 @@
   .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bar b { text-align: right; font-size: 13px; color: var(--muted); font-weight: 500; }
 
-  /* Skill map (graph) */
-  .map { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; height: 520px;
-         margin-bottom: 16px; background: var(--card); }
-  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-  .edge { fill: none; stroke: #9ca3af; stroke-linecap: round; }
-  .node { cursor: grab; }
-  .node:active { cursor: grabbing; }
-  .node text { fill: var(--ink); font-size: 12px; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
-  .node.have text { font-weight: 600; }
-  .map.focus .node:not(.hot), .map.focus .edge:not(.hot) { opacity: .15; }
-  .map.focus .edge.hot { stroke: var(--ink); stroke-opacity: .6; }
-  .keys { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px;
-          font-size: 12px; color: var(--muted); pointer-events: none; }
-  .keys i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-  .keys i.ring-key { background: #fff; border: 1.5px solid var(--muted); }
-  .maphint { position: absolute; z-index: 1; top: 12px; right: 16px; font-size: 12px; color: var(--muted); pointer-events: none; }
-  .tip { position: absolute; z-index: 2; pointer-events: none; background: #fff; color: var(--ink); padding: 10px 12px; border-radius: 10px;
-         border: 1px solid var(--line); font-size: 13px; line-height: 1.45; max-width: 260px;
-         box-shadow: 0 8px 24px rgba(17,24,39,.1); display: none; }
-  .tip.on { display: block; }
-  .tip b { display: block; font-size: 14px; }
-  .recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .recs > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-  .recs h4 { margin: 0 0 8px; font-size: 15px; }
-  .recs h4 small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
-  .rec { display: grid; grid-template-columns: 10px 1fr 24px; gap: 10px; padding: 8px; border-radius: 8px; align-items: start; }
-  .rec:hover, .rec.hot { background: var(--soft); }
-  .rec i { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
-  .rec small { color: var(--muted); font-size: 13px; line-height: 1.4; display: block; }
-
   /* Compare */
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; overflow-x: auto; }
   table { border-collapse: separate; border-spacing: 4px; width: 100%; font-size: 14px; }
@@ -225,17 +195,6 @@
         <p class="sub" id="roles-sub"></p>
         <div class="roles" id="roles"></div>
       </section>
-      <section class="section">
-        <h2>Your skill map</h2>
-        <p class="sub">Links show skills that often appear together in job postings. Colours mark groups found by the Louvain Algorithm. Personalized PageRank ranks suggestions starting from your skills.</p>
-        <div class="map" id="map">
-          <svg id="graph" role="img" aria-label="Skill network"></svg>
-          <div class="tip" id="tip"></div>
-          <div class="maphint">Drag nodes &middot; hover for details</div>
-          <div class="keys" id="keys"></div>
-        </div>
-        <div class="recs" id="recs"></div>
-      </section>
     </div>
 
     <div id="tab-compare" hidden>
@@ -257,7 +216,7 @@
       <div class="card">
         <h2>How each method works</h2>
         <div class="legend" id="legend"></div>
-        <p class="sub" style="margin-top:16px">Lecture and Outside follow the report’s method list. Additional marks graph methods beyond that list.
+        <p class="sub" style="margin-top:16px">Lecture and Outside identify where we learned the methods used in this project.
           The Davies-Bouldin Index informed cluster selection during preprocessing. MinHash and LSH were used to study near-duplicate postings.</p>
       </div>
     </div>
@@ -357,13 +316,6 @@ input.addEventListener('paste', (e) => {
 });
 
 /* ---------- Rendering results ---------- */
-const PALETTE = ['#4f46e5', '#0891b2', '#db2777', '#ca8a04', '#16a34a', '#ea580c', '#2563eb', '#9333ea'];
-const ROLES = {
-  core: ['Related skills', 'From groups that include your skills'],
-  bridge: ['Skills that link groups', 'Connect skills from different groups'],
-  branch: ['Skills from other groups', 'From groups outside your current skill profile'],
-};
-
 function roleCard(role, i) {
   const fit = Math.round(role.fit * 100);
   const owned = role.core.filter((s) => s.have).length;
@@ -386,136 +338,6 @@ function roleCard(role, i) {
       el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${s.share * 100}%` })), el('b', {}, pct(s.share)), addBtn(s.skill))));
 }
 
-let frame = 0;
-function renderMap(graph) {
-  cancelAnimationFrame(frame);
-  const svg = $('#graph'), map = $('#map'), tip = $('#tip'), W = map.clientWidth || 900, H = map.clientHeight || 540;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  if (!graph.nodes.length) {
-    svg.replaceChildren();
-    $('#keys').replaceChildren(el('span', {}, 'None of these skills appear in the skill graph yet.'));
-    return;
-  }
-  const NS = 'http://www.w3.org/2000/svg';
-  const svgEl = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
-  const ids = Object.keys(graph.communities);
-  const color = (c) => PALETTE[ids.indexOf(String(c))] || '#9aa3b5';
-  const anchors = Object.fromEntries(ids.map((c, i) => {
-    const angle = Math.PI + 2 * Math.PI * i / ids.length, spread = ids.length > 1 ? 0.27 : 0;
-    return [c, [W / 2 + spread * W * Math.cos(angle), H / 2 - 10 + spread * H * Math.sin(angle)]];
-  }));
-  const maxJobs = Math.max(...graph.nodes.map((n) => n.jobs), 1);
-  const nodes = graph.nodes.map((n, i) => {
-    const [ax, ay] = anchors[n.community] || [W / 2, H / 2];
-    return { ...n, x: ax + 50 * Math.cos(i * 2.4), y: ay + 50 * Math.sin(i * 2.4), vx: 0, vy: 0,
-             r: (n.kind === 'have' ? 10 : 7) + 10 * Math.sqrt(n.jobs / maxJobs) };
-  });
-  const maxW = Math.max(...graph.edges.map((e) => e.weight), 0.01);
-  const neighbours = nodes.map(() => new Set());
-  graph.edges.forEach((e) => { neighbours[e.source].add(e.target); neighbours[e.target].add(e.source); });
-
-  const strength = (e) => e.weight / maxW;
-  const edges = graph.edges.map((e) => svgEl('path', { class: 'edge',
-    'stroke-width': (0.5 + 2 * strength(e)).toFixed(2), 'stroke-opacity': (0.15 + 0.45 * strength(e)).toFixed(2) }));
-  const groups = nodes.map((n, i) => {
-    const have = n.kind === 'have', c = color(n.community);
-    const g = svgEl('g', { class: 'node ' + n.kind, 'data-i': i });
-    g.append(svgEl('circle', have ? { r: n.r, fill: c, stroke: '#fff', 'stroke-width': 2 }
-                                  : { r: n.r, fill: '#fff', stroke: c, 'stroke-width': 2 }));
-    const label = svgEl('text', { x: n.r + 6, y: 4 });
-    label.textContent = n.skill;
-    g.append(label);
-    return g;
-  });
-  svg.replaceChildren(...edges, ...groups);
-  groups.forEach((g, i) => { nodes[i].labelW = g.querySelector('text').getComputedTextLength() + 10; });
-
-  const focus = (i) => {
-    const touches = (k) => i != null && (graph.edges[k].source === i || graph.edges[k].target === i);
-    map.classList.toggle('focus', i != null);
-    groups.forEach((g, j) => g.classList.toggle('hot', i === j || (i != null && neighbours[i].has(j))));
-    edges.forEach((path, k) => path.classList.toggle('hot', touches(k)));
-    document.querySelectorAll('.rec').forEach((row) => row.classList.toggle('hot', Number(row.dataset.i) === i));
-  };
-  const showTip = (i, event) => {
-    const n = nodes[i], box = map.getBoundingClientRect(), area = graph.communities[n.community];
-    tip.replaceChildren(...[el('b', {}, n.skill),
-      el('div', { class: 'meta' }, (n.kind === 'have' ? 'You have this' : ROLES[n.role][0]) + (area ? ` \u00b7 ${area.name} community` : '')),
-      n.why ? el('div', { style: 'margin-top:6px' }, n.why) : null,
-      el('div', { class: 'meta', style: 'margin-top:6px' }, `In ${n.jobs.toLocaleString()} postings \u00b7 ${neighbours[i].size} links on this map`)].filter(Boolean));
-    tip.style.left = Math.min(event.clientX - box.left + 14, box.width - 270) + 'px';
-    tip.style.top = Math.min(event.clientY - box.top + 14, box.height - tip.offsetHeight - 8) + 'px';
-    tip.classList.add('on');
-  };
-  let alpha = 1, dragging = null;
-  const toSvg = (event) => { const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; };
-  groups.forEach((g, i) => {
-    g.addEventListener('pointerenter', (e) => { if (!dragging) { focus(i); showTip(i, e); } });
-    g.addEventListener('pointermove', (e) => { if (!dragging) showTip(i, e); });
-    g.addEventListener('pointerleave', () => { if (!dragging) { focus(null); tip.classList.remove('on'); } });
-    g.addEventListener('pointerdown', (e) => { dragging = nodes[i]; g.setPointerCapture(e.pointerId); tip.classList.remove('on'); });
-    g.addEventListener('pointerup', () => { dragging = null; focus(null); });
-  });
-  svg.onpointermove = (e) => {
-    if (!dragging) return;
-    [dragging.x, dragging.y] = toSvg(e);
-    dragging.vx = dragging.vy = 0;
-    if (alpha < 0.3) { alpha = 0.3; tick(); }
-  };
-  map.focusNode = focus;
-
-  function tick() {
-    for (let a = 0; a < nodes.length; a++) for (let b = a + 1; b < nodes.length; b++) {
-      const p = nodes[a], q = nodes[b], dx = q.x - p.x, dy = q.y - p.y, d2 = Math.max(dx * dx + dy * dy, 25), d = Math.sqrt(d2);
-      const push = 9000 / d2 + (d < p.r + q.r + 40 ? 0.8 : 0);
-      p.vx -= dx / d * push; p.vy -= dy / d * push; q.vx += dx / d * push; q.vy += dy / d * push;
-    }
-    graph.edges.forEach((e) => {
-      const p = nodes[e.source], q = nodes[e.target], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
-      const pull = (d - (190 - 80 * e.weight / maxW)) * 0.004 * (0.3 + e.weight / maxW);
-      p.vx += dx / d * pull; p.vy += dy / d * pull; q.vx -= dx / d * pull; q.vy -= dy / d * pull;
-    });
-    nodes.forEach((n) => {
-      const [ax, ay] = anchors[n.community] || [W / 2, H / 2];
-      n.vx += (ax - n.x) * 0.004; n.vy += (ay - n.y) * 0.004;
-      if (n === dragging) return;
-      n.vx *= 0.78; n.vy *= 0.78;
-      n.x = Math.max(n.r + 12, Math.min(W - n.r - n.labelW - 16, n.x + n.vx * alpha));
-      n.y = Math.max(n.r + 44, Math.min(H - n.r - bottom, n.y + n.vy * alpha));
-    });
-    graph.edges.forEach((e, k) => {
-      const p = nodes[e.source], q = nodes[e.target];
-      edges[k].setAttribute('d', `M${p.x.toFixed(1)},${p.y.toFixed(1)} L${q.x.toFixed(1)},${q.y.toFixed(1)}`);
-    });
-    groups.forEach((g, i) => g.setAttribute('transform', `translate(${nodes[i].x.toFixed(1)},${nodes[i].y.toFixed(1)})`));
-    alpha *= 0.985;
-    // Settle the layout instantly; only dragging is animated
-    if (alpha > 0.02 || dragging) {
-      if (dragging) frame = requestAnimationFrame(tick); else tick();
-    }
-  }
-
-  $('#keys').replaceChildren(
-    ...ids.map((c) => el('span', {}, el('i', { style: `background:${color(c)}` }), graph.communities[c].name)),
-    el('span', {}, el('i', { class: 'ring-key' }), 'suggested skill'));
-  const bottom = $('#keys').offsetHeight + 24;
-  tick();
-}
-
-function renderRecs(graph) {
-  const ids = Object.keys(graph.communities);
-  const color = (c) => PALETTE[ids.indexOf(String(c))] || '#9aa3b5';
-  const focus = (i) => $('#map').focusNode && $('#map').focusNode(i);
-  const sections = Object.entries(ROLES).map(([role, [title, hint]]) => {
-    const rows = graph.nodes.map((n, i) => [n, i]).filter(([n]) => n.role === role);
-    return rows.length ? el('div', {}, el('h4', {}, title, el('small', {}, hint)),
-      rows.map(([n, i]) => el('div', { class: 'rec', 'data-i': i, onmouseenter: () => focus(i), onmouseleave: () => focus(null) },
-        el('i', { style: `background:${color(n.community)}` }), el('div', {}, el('b', {}, n.skill), el('small', {}, n.why)), addBtn(n.skill)))) : null;
-  }).filter(Boolean);
-  $('#recs').replaceChildren(...(sections.length ? sections
-    : [el('div', { class: 'notice' }, 'No graph suggestions for these skills yet.')]));
-}
-
 function renderSkills(data) {
   const info = state.methods.find((m) => m.id === data.method) || {};
   $('#skills-sub').textContent = `${info.source} method: ${info.methods}. ` + (info.hit_rate != null
@@ -532,22 +354,18 @@ function renderSkills(data) {
 
 function renderYou(data) {
   const best = data.roles[0];
-  const spanned = new Set(data.graph.nodes.filter((n) => n.kind === 'have' && n.community >= 0).map((n) => n.community)).size;
   const next = data.skills[0] && data.skills[0].skill;
   const label = (state.methods.find((m) => m.id === data.method) || {}).label;
   const stat = (value, text, extra) => el('div', { class: 'stat' },
     el('div', {}, el('span', {}, text), el('b', { title: value }, value)), extra);
   $('#summary').replaceChildren(
     stat(next || '-', `Top skill to learn next \u00b7 ${label}`, next ? addBtn(next) : null),
-    stat(best ? best.name : '-', best ? `Closest job cluster \u00b7 ${Math.round(best.fit * 100)}% match` : 'No job cluster found yet'),
-    stat(String(spanned), spanned === 1 ? 'Skill community you belong to' : 'Skill communities you span'));
+    stat(best ? best.name : '-', best ? `Closest job cluster \u00b7 ${Math.round(best.fit * 100)}% match` : 'No job cluster found yet'));
   renderSkills(data);
   $('#roles-sub').textContent =
     'K-Means groups postings by the skills they list. The percentages show how similar your profile is to each cluster centre.';
   $('#roles').replaceChildren(...(data.roles.length ? data.roles.map(roleCard)
     : [el('div', { class: 'notice' }, 'Try adding a skill from the search suggestions to see related roles.')]));
-  renderMap(data.graph);
-  renderRecs(data.graph);
 }
 function renderCompare(data) {
   const labels = Object.fromEntries(state.methods.map((m) => [m.id, m.label]));

@@ -1,0 +1,16 @@
+/data/
+/.agents/
+/.aws/
+/.codex/
+/.github/
+/.venv*/
+/.vscode/
+/.env*
+/figures/
+/tests/
+/*.ipynb
+/results/graph_analysis/
+/results/skill_analysis/
+/results/skill_recommender/evaluation_details.csv
+/results/skill_recommender/evaluation_queries.csv
+/results/skill_recommender/*.pdf

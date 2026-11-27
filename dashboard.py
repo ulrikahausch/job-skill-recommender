@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from paths import PROJECT_ROOT
 from src.skills.skill_recommender import (
-    METHODS, MODEL_PATH, TRAIN_DATA_PATH, SkillRecommender, parse_user_skills, train_model,
+    MODEL_PATH, TRAIN_DATA_PATH, SkillRecommender, parse_user_skills, train_model,
 )
 
 WEB_PATH = PROJECT_ROOT / "web"
@@ -31,10 +31,6 @@ METHOD_INFO = {
                "Ranks skills by how often they appear in the closest job cluster."),
     "louvain": ("Louvain communities", "Louvain Algorithm", "Lecture",
                 "Groups skills by optimizing Modularity and ranks skills in the communities that match your profile."),
-    "graph_neighbors": ("Graph neighbours", "Skill co-occurrence graph (NPMI)", "Additional",
-                        "Ranks skills directly connected to yours in the co-occurrence graph."),
-    "pagerank": ("Personalized PageRank", "Personalized PageRank", "Additional",
-                 "Ranks skills reached by following links from the skills you entered."),
 }
 EXAMPLES = {
     "Data analyst": ["python", "sql", "pandas", "tableau"],
@@ -44,7 +40,7 @@ EXAMPLES = {
 }
 
 SkillName = Annotated[str, Field(max_length=80)]
-Method = Literal["rules", "tfidf", "svd", "kmeans", "louvain", "graph_neighbors", "pagerank"]
+Method = Literal["rules", "tfidf", "svd", "kmeans", "louvain"]
 
 
 class Query(BaseModel):
@@ -69,7 +65,7 @@ def load_benchmark():
         return {}, None
     summary = json.loads(summary_file.read_text())
     benchmark = {row.method: {"precision": row.precision_at_k, "recall": row.recall_at_k, "hit_rate": row.hit_rate_at_k}
-                 for row in pd.read_csv(metrics_file).itertuples()}
+                 for row in pd.read_csv(metrics_file).itertuples() if row.method in METHOD_INFO}
     note = (f"We set aside {summary['queries']:,} job postings for testing. For each posting, "
             f"we hid about {summary['mask_fraction']:.0%} of its skills and checked the first "
             f"{summary['k']} suggestions for matches.")
@@ -97,14 +93,7 @@ def describe(method, row):
         return f"Weighted share of similar postings that list this skill: {row.score:.1%}. Closer matches count more."
     if method == "kmeans":
         return f"Asked for in {row.score:.0%} of the postings in your K-Means job cluster."
-    if method == "louvain":
-        return "Central skill in a Louvain community that your skills belong to."
-    linked = row.explanation.split(": ", 1)[1].rstrip(".") if ": " in row.explanation else ""
-    if method == "graph_neighbors":
-        return f"Often listed together with {linked} (skill co-occurrence graph)."
-    if linked:
-        return f"Directly connected to {linked} in the skill graph."
-    return "Connected to your skills through other skills in the graph."
+    return "A skill in a Louvain community that matches your profile."
 
 
 @app.get("/")
@@ -151,7 +140,7 @@ def recommend(query: Query):
     return {"method": method,
             "skills": [{"skill": row.skill, "score": row.score, "jobs": int(row.jobs_count), "why": describe(method, row)}
                        for row in ranked.itertuples()],
-            "roles": model.role_matches(query.skills), "graph": model.graph_recommendations(query.skills),
+            "roles": model.role_matches(query.skills),
             "unknown": unknown_skills(query.skills),
             "stats": {"jobs": len(model.jobs), "roles": len(model.groups["cluster_sizes"])}}
 
@@ -159,7 +148,7 @@ def recommend(query: Query):
 @app.post("/api/compare")
 def compare(query: Query):
     ranks = {method: model.recommend_skills(query.skills, n=query.n, method=method).skill.tolist()
-             for method in METHODS}
+             for method in METHOD_INFO}
     return {"ranks": ranks, "benchmark": BENCHMARK, "note": BENCHMARK_NOTE, "unknown": unknown_skills(query.skills)}
 
 
