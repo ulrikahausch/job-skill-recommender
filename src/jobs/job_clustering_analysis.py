@@ -37,19 +37,23 @@ RECOMMEND_K = 10
 # Reference labels: "title family". First matching rule wins, so order matters.
 # This is NOT used for clustering, only to check afterwards whether the clusters make sense.
 FAMILY_RULES = [
-    ("other", r"\b(sales|recruit\w*|staffing|volunteer|marketing|nurse|medical|teacher|data entry)\b"),
+    ("other", r"\b(sales|recruit\w*|staffing|volunteer|nurse|medical|teacher|data entry)\b"),
     ("data scientist / ml", r"data scien|machine learning|\bml\b|\bai\b|nlp|deep learning|research scientist"),
-    ("data engineer", r"data engineer|etl|big data|data architect|data warehouse|analytics engineer|dba|database"),
-    ("data / bi analyst", r"data analy|business analy|\bbi\b|business intelligence|reporting|analytics|insight"),
+    ("data engineer", r"data engineer|\betl\b|big data|data architect|data warehouse|analytics engineer|\bdba\b|database"
+                      r"|data model|data steward|data govern|master data|data manag"),
+    ("data / bi analyst", r"data analy|business analy|\bbi\b|business intelligence|reporting|analytics|insight"
+                          r"|data/\w+ analy|web analyst"),
     ("devops / cloud / sre", r"devops|\bsre\b|reliability|cloud|infrastructure|platform engineer|site engineer"),
     ("security", r"secur|cyber|infosec|penetration|\bsoc\b"),
     ("qa / test", r"\bqa\b|quality assurance|test|sdet"),
     ("mobile", r"android|\bios\b|mobile|swift"),
     ("front end", r"front[ -]?end|\bui\b|\bux\b|web develop|react|angular"),
     ("back end / full stack", r"back[ -]?end|full[ -]?stack|java\b|python|\.net|golang|node"),
-    ("software engineer", r"software|developer|programmer|engineer|program (?:manager|director|lead)"),
-    ("it support / sysadmin", r"support|help ?desk|desktop|technician|system admin|sysadmin|network|\bit\b"),
-    ("management / product", r"manager|director|product|scrum|project|lead"),
+    ("management / product", r"manager|director|product owner|product|scrum|project|head of"),
+    ("software engineer", r"software|developer|programmer|program (?:manager|director|lead)"),
+    ("it support / sysadmin", r"support|help ?desk|desktop|technician|system admin|sysadmin|systems? administrator"
+                              r"|network|systems? engineer|\bit\b|information technology"),
+    ("software engineer", r"engineer"),
 ]
 
 # Parse family title and check if is matching
