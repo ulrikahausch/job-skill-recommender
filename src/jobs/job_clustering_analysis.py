@@ -16,7 +16,7 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import Normalizer
 
 from paths import PROJECT_ROOT
-from preprocessing import build_skill_matrix
+from src.preprocessing import build_skill_matrix
 from src.skills.skill_analysis import save_figure
 from src.skills.skill_recommendation_experiment import mask_skills, ranking_metrics
 from src.skills.skill_recommender import parse_user_skills
