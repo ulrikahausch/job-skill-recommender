@@ -27,6 +27,7 @@ share/python-wheels/
 MANIFEST
 
 /data
+results/job_clustering/job_clusters.csv
 
 # PyInstaller
 #   Usually these files are written by a python script from a template
