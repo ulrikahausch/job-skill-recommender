@@ -2,7 +2,7 @@
 
 In our DTU 02807 project, we wanted to find out which skills a person could learn next, given the skills they already know. We use job postings to see which skills employers ask for together and which skills are common in groups of similar jobs.
 
-In **For you**, the user enters a list of skills and gets a ranked list of additional skills. The page also shows the closest K-Means job clusters with common job titles and skills to learn in each cluster. The role names summarize groups of training postings, and the match score measures similarity to a cluster centre.
+In **For you**, the user enters the skills they already know. We find similar training postings and rank missing skills from those postings. The page also shows the closest K-Means job clusters with common job titles and skills to learn in each cluster. The role names summarize groups of training postings, and the match score measures similarity to a cluster centre.
 
 In **Compare methods**, we use the same input to see which skills each method ranks highest. The test results come from a separate set of postings. For each test posting, we hide some of its listed skills and give the remaining skills to the recommender. We then check which hidden skills appear in the top suggestions. Hit rate is the share of test postings for which the method finds at least one hidden skill. The saved benchmark covers all five recommendation methods shown in the dashboard.
 
@@ -48,7 +48,7 @@ The [live dashboard](https://skillpath-dashboard.vercel.app) runs on Vercel Hobb
 
 Edit `web/index.html` for the page or `dashboard.py` for the backend. From the repository root, run `.venv/bin/python dashboard.py` to test your changes at `http://localhost:8000`.
 
-To deploy directly from the repository, upload the local `data/skill-model-dashboard.tar.gz` archive to private storage and create a signed HTTPS download link. Keep the archive and link out of Git. Then link the repository to the existing [SkillPath project](https://vercel.com/tetiana13/skillpath-dashboard) and set the download link:
+Run `.venv/bin/python -m scripts.package_dashboard_model` to prepare the model archive. It keeps the four posting fields needed for matching and de-duplication. To deploy directly from the repository, upload the local `data/skill-model-dashboard.tar.gz` archive to private storage and create a signed HTTPS download link. Keep the archive and link out of Git. Then link the repository to the existing [SkillPath project](https://vercel.com/tetiana13/skillpath-dashboard) and set the download link:
 
 ```bash
 vercel link --yes --scope tetiana13 --project skillpath-dashboard
@@ -92,7 +92,7 @@ flowchart LR
 | `GET /api/examples` | - | Example skill profiles (data analyst, web developer, ...). |
 | `GET /api/methods` | - | Label, method names, method category, description, held-out hit rate and default flag of each method. |
 | `GET /api/stats` | - | Number of postings, K-Means roles, Louvain communities and candidate skills (hero facts), the minimum skill count and the 10 most frequent skills (training-data card). |
-| `POST /api/recommend` | `{"skills": [...], "method": "tfidf"}` | `skills` (top 8 from the chosen method, each with a plain-language reason), `roles` (K-Means), `unknown` (input skills absent from the training vocabulary) and `roles_available`. |
+| `POST /api/recommend` | `{"skills": [...]}` | Up to 10 TF-IDF skill suggestions, counts of matching postings, `roles` (K-Means), `unknown` (input skills absent from the training vocabulary) and `roles_available`. |
 | `POST /api/compare` | `{"skills": [...], "n": 8}` | Top-`n` skills from each of the 5 methods, offline benchmark scores and `unknown`. |
 
 Input is validated with Pydantic: at most 30 skills of up to 80 characters each, and `n` between 1 and 20. Skill names are lower-cased and whitespace-normalized by `parse_user_skills`. The API returns skills absent from the training vocabulary in `unknown`. The minimum posting count determines which skills are eligible as recommendations. `index.html` is served with `Cache-Control: no-cache`, so a reload always shows the latest version.
@@ -112,14 +112,9 @@ The model is built from about 31.5k training postings, each with a list of skill
 
 ### 0. Skills to learn next (the recommender)
 
-`/api/recommend` calls `SkillRecommender.recommend_skills` with the method chosen in the dropdown. These are the same functions the held-out experiment evaluates.
+`/api/recommend` calls `recommend_with_jobs` from `src/recommender.py`. It uses TF-IDF and cosine similarity to find up to 10 matching training postings. From those postings, it takes the skills the user has not entered and keeps those that occur in at least 20 training postings. It ranks them by similarity-weighted frequency, so closer postings contribute more, and returns up to 10 skills.
 
-- Every row has a reason in plain language, built by `describe` in `dashboard.py`. For example:
-  - association rule confidence: "60% of postings that list python, sql, tableau also list r";
-  - similarity-weighted share of the closest postings;
-  - share of the user's K-Means cluster.
-- The bar shows the score relative to the top suggestion, because scores are not comparable across methods.
-- Below the heading, the dashboard shows the method name, its method category and its held-out hit rate.
+Each result shows how many of the matched postings list that skill. The bar shows its similarity-weighted share. The dashboard shows these aggregate figures for the shortlist alongside the related job roles. The five-method comparison uses the separate held-out experiment.
 
 ### 1. Related job roles
 
@@ -139,7 +134,7 @@ The build archive must include the resulting `skill_model/job_titles.joblib` alo
 
 ### Summary cards
 
-- **Top skill to learn next:** the first skill from the chosen method.
+- **Top skill to learn next:** the highest-ranked missing skill in the matched postings.
 - **Closest job cluster:** the name and match % of the top K-Means role.
 
 ### Trying out a suggestion
@@ -171,7 +166,7 @@ All rendering is in [web/index.html](web/index.html):
   - Example profiles fill the chips in one click.
   - Pasting a comma-, semicolon- or newline-separated list adds every skill at once.
   - The submitted skill list is stored in the URL (`?skills=...`). Opening that link pre-fills the skills.
-- **Requests:** selecting **Find matching job roles** includes any skills still typed in the input and runs the active tab. Editing the skills clears the previous results. Switching tabs or methods uses the submitted profile.
+- **Requests:** selecting **Find matching job roles** includes any skills still typed in the input and runs the personalized search. Editing the skills clears the previous results. Switching tabs uses the submitted profile.
 - **Style:** a flat, minimal look:
   - a light-grey page with white cards and thin borders;
   - one accent colour (indigo) and no gradients or shadows;

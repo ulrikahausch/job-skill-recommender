@@ -73,8 +73,6 @@
          cursor: pointer; padding: 0; line-height: 1; display: grid; place-items: center; font-size: 15px; }
   .add:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
 
-  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
-  .picker { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
   select { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; font-size: 14px; color: var(--ink); }
   .list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 20px; }
   .skillrow { display: grid; grid-template-columns: 20px minmax(0, 1fr) 120px 24px; gap: 14px; align-items: center;
@@ -189,10 +187,8 @@
     <div id="tab-you">
       <div class="summary" id="summary"></div>
       <section class="section">
-        <div class="head">
-          <div><h2>Skills to learn next</h2><p class="sub" id="skills-sub"></p></div>
-          <label class="picker">Method <select id="method"></select></label>
-        </div>
+        <h2>Skills to learn next</h2>
+        <p class="sub" id="skills-sub"></p>
         <div class="list" id="skills"></div>
       </section>
       <section class="section">
@@ -254,7 +250,7 @@ const post = async (url, body) => {
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const pct = (x) => Math.round(x * 100) + '%';
 
-const state = { skills: [], unknown: [], tab: 'you', methods: [], method: 'tfidf' };
+const state = { skills: [], unknown: [], tab: 'you', methods: [] };
 let suggestions = [], active = 0;
 let submitted = false;
 
@@ -353,27 +349,26 @@ function roleCard(role, i) {
 }
 
 function renderSkills(data) {
-  const info = state.methods.find((m) => m.id === data.method) || {};
-  $('#skills-sub').textContent = `${info.source} method: ${info.methods}. ` + (info.hit_rate != null
-    ? `Test hit rate: ${pct(info.hit_rate)}.`
-    : 'Not part of the saved held-out evaluation yet.');
-  const top = data.skills.length ? data.skills[0].score : 1;
+  const count = data.matched_postings;
+  const postings = count === 1 ? 'posting' : 'postings';
+  $('#skills-sub').textContent = count
+    ? `TF-IDF and cosine similarity found ${count} matching training ${postings}. Closer matches count more when ranking skills.`
+    : 'TF-IDF and cosine similarity found no matching training postings.';
   $('#skills').replaceChildren(...(data.skills.length ? data.skills.map((s, i) => el('div', { class: 'skillrow' },
     el('span', { class: 'n' }, String(i + 1)),
-    el('div', {}, el('b', {}, s.skill), el('small', {}, s.why)),
-    el('div', { class: 'track', title: 'Score relative to the top suggestion' }, el('div', { class: 'fill', style: `width:${s.score / top * 100}%` })),
+    el('div', {}, el('b', {}, s.skill), el('small', {}, `Listed in ${s.matched_postings} of ${count} matching ${postings}`)),
+    el('div', { class: 'track', title: 'Similarity-weighted share of matching postings' }, el('div', { class: 'fill', style: `width:${s.score * 100}%` })),
     addBtn(s.skill)))
-    : [el('div', { class: 'notice' }, 'This method has no suggestions for these skills. Try another method or add more skills.')]));
+    : [el('div', { class: 'notice' }, 'No additional skills met the recommendation criteria. Try adding another skill to your profile.')]));
 }
 
 function renderYou(data) {
   const best = data.roles[0];
   const next = data.skills[0] && data.skills[0].skill;
-  const label = (state.methods.find((m) => m.id === data.method) || {}).label;
   const stat = (value, text, extra) => el('div', { class: 'stat' },
     el('div', {}, el('span', {}, text), el('b', { title: value }, value)), extra);
   $('#summary').replaceChildren(
-    stat(next || '-', `Top skill to learn next \u00b7 ${label}`, next ? addBtn(next) : null),
+    stat(next || '-', 'Top skill to learn next', next ? addBtn(next) : null),
     stat(best ? best.name : '-', best ? `Closest job cluster \u00b7 ${Math.round(best.fit * 100)}% match` : 'No job cluster found yet'));
   renderSkills(data);
   $('#roles-sub').textContent =
@@ -486,7 +481,7 @@ async function refresh() {
   $('#empty').hidden = true;
   $('#results').hidden = false;
   const id = ++request;
-  const body = { skills: state.skills, n: 8, method: state.method };
+  const body = { skills: state.skills };
   const target = state.tab === 'you' ? $('#tab-you') : $('#tab-compare');
   target.classList.add('loading');
   $('#run-search').disabled = true;
@@ -550,26 +545,25 @@ function submitSkills() {
   $('#run-search').focus();
   submitted = true;
   updateProfileUrl();
+  selectTab('you');
   refresh();
 }
 $('#run-search').addEventListener('click', submitSkills);
 
+function selectTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('.tabs button').forEach((button) => button.classList.toggle('on', button.dataset.tab === tab));
+  $('#tab-you').hidden = tab !== 'you';
+  $('#tab-compare').hidden = tab !== 'compare';
+}
 document.querySelectorAll('.tabs button').forEach((button) => button.addEventListener('click', () => {
-  state.tab = button.dataset.tab;
-  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b === button));
-  $('#tab-you').hidden = state.tab !== 'you';
-  $('#tab-compare').hidden = state.tab !== 'compare';
+  selectTab(button.dataset.tab);
   refresh();
 }));
-$('#method').addEventListener('change', (e) => { state.method = e.target.value; refresh(); });
 
 (async function init() {
   const [examples, methods, stats] = await Promise.all(['/api/examples', '/api/methods', '/api/stats'].map((url) => fetch(url).then((r) => r.json())));
   state.methods = methods;
-  state.method = (methods.find((m) => m.default) || methods[0]).id;
-  $('#method').replaceChildren(...methods.map((m) => el('option', { value: m.id },
-    `${m.label}${m.hit_rate != null ? ` \u00b7 ${pct(m.hit_rate)} hit rate` : ''}${m.default ? ' (default)' : ''}`)));
-  $('#method').value = state.method;
   $('#facts').replaceChildren(
     el('span', {}, el('b', {}, stats.jobs.toLocaleString()), ' job postings'),
     stats.roles == null ? null : el('span', {}, el('b', {}, String(stats.roles)), ' K-Means job clusters'),

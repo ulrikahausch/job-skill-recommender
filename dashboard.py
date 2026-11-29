@@ -3,19 +3,20 @@
 import json
 import os
 from functools import lru_cache
-from typing import Annotated, Literal
+from typing import Annotated
 
 import joblib
 import numpy as np
 import pandas as pd
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from paths import PROJECT_ROOT
 from src.jobs.job_analysis import SIMILARITY_THRESHOLD
 from src.jobs.job_clustering_analysis import select_cluster_count
+from src.recommender import recommend_with_jobs
 from src.skills.skill_recommender import (
     MODEL_PATH, TRAIN_DATA_PATH, SkillRecommender, parse_user_skills, train_model,
 )
@@ -46,13 +47,14 @@ EXAMPLES = {
 }
 
 SkillName = Annotated[str, Field(max_length=80)]
-Method = Literal["rules", "tfidf", "svd", "kmeans", "louvain"]
 
 
-class Query(BaseModel):
+class SkillProfile(BaseModel):
     skills: list[SkillName] = Field(max_length=30)
+
+
+class ComparisonQuery(SkillProfile):
     n: int = Field(8, ge=1, le=20)
-    method: Method | None = None
 
 
 def load_model():
@@ -117,19 +119,6 @@ def related_roles(skills):
         for row in recommender.recommend(skills).itertuples()
         if row.fit > 0
     ]
-
-
-def describe(method, row):
-    """Plain-language reason for one recommended skill."""
-    if method == "rules":
-        antecedent = row.explanation.split(" -> ")[0]
-        return (f"{row.score:.0%} of postings that list {antecedent} also list {row.skill} "
-                f"(association rule confidence).")
-    if method in ("tfidf", "svd"):
-        return f"Weighted share of similar postings that list this skill: {row.score:.1%}. Closer matches count more."
-    if method == "kmeans":
-        return f"Asked for in {row.score:.0%} of the postings in your K-Means job cluster."
-    return "A skill in a Louvain community that matches your profile."
 
 
 @app.get("/")
@@ -211,11 +200,12 @@ def research():
 
 
 @app.post("/api/recommend")
-def recommend(query: Query):
-    method = query.method or model.default_method
-    ranked = model.recommend_skills(query.skills, n=query.n, method=method)
-    return {"method": method,
-            "skills": [{"skill": row.skill, "score": row.score, "jobs": int(row.jobs_count), "why": describe(method, row)}
+def recommend(query: SkillProfile):
+    if "job_skills" not in model.jobs:
+        raise HTTPException(status_code=503, detail="The saved model needs the training postings' skill lists.")
+    jobs, ranked = recommend_with_jobs(model, query.skills, method="tfidf", job_method="tfidf")
+    return {"matched_postings": len(jobs),
+            "skills": [{"skill": row.skill, "score": row.score, "matched_postings": int(row.shortlist_jobs)}
                        for row in ranked.itertuples()],
             "roles": related_roles(query.skills),
             "unknown": unknown_skills(query.skills),
@@ -223,7 +213,7 @@ def recommend(query: Query):
 
 
 @app.post("/api/compare")
-def compare(query: Query):
+def compare(query: ComparisonQuery):
     ranks = {method: model.recommend_skills(query.skills, n=query.n, method=method).skill.tolist()
              for method in METHOD_INFO}
     return {"ranks": ranks, "benchmark": BENCHMARK, "note": BENCHMARK_NOTE, "unknown": unknown_skills(query.skills)}

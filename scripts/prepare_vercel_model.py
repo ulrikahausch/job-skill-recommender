@@ -1,5 +1,7 @@
 """Fetch the saved dashboard model during a Vercel build."""
 
+import csv
+import io
 import os
 import shutil
 import tarfile
@@ -13,6 +15,7 @@ MODEL_FILES = (
     "skill_frequency.csv", "skill_graph.npz", "svd_components.npy",
     "svd_jobs.npy", "tfidf.npz",
 )
+JOB_COLUMNS = ("job_title", "company", "job_location", "job_skills")
 
 
 def prepare_model(url: str, data_dir: Path) -> None:
@@ -34,6 +37,10 @@ def prepare_model(url: str, data_dir: Path) -> None:
                 members = [archive.getmember(f"skill_model/{name}") for name in MODEL_FILES]
                 if any(not member.isfile() for member in members):
                     raise ValueError("The model archive must contain regular files.")
+                with io.TextIOWrapper(archive.extractfile("skill_model/jobs.csv"), encoding="utf-8", newline="") as jobs:
+                    columns = next(csv.reader(jobs), [])
+                if not set(JOB_COLUMNS).issubset(columns):
+                    raise ValueError("Rebuild the model archive with python -m scripts.package_dashboard_model.")
                 archive.extractall(data_dir, members=members, filter="data")
         except (tarfile.TarError, KeyError, EOFError):
             raise ValueError("The download must be a gzip archive containing the saved skill_model/ files.") from None
