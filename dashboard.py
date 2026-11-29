@@ -54,7 +54,7 @@ def load_model():
         return SkillRecommender.load()
     if TRAIN_DATA_PATH.exists():
         return train_model()
-    raise SystemExit("No model found. Run `python preprocessing.py` and "
+    raise SystemExit("No model found. Run `python -m src.preprocessing` and "
                      "`python -m src.skills.skill_analysis` first.")
 
 

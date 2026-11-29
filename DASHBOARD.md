@@ -16,7 +16,7 @@ In **Compare methods**, *Lecture* marks methods covered in the course and *Outsi
 | --- | --- | --- | --- |
 | Association Rules, Apriori Algorithm | Lecture | Compare tab (`rules`) | `src/skills/skill_analysis.py`, `skill_recommender.py` |
 | K-Means Clustering | Lecture | Role cards on "For you", Compare tab (`kmeans`) | `skill_recommender.py` (`fit_job_clusters`, `role_matches`) |
-| Davies-Bouldin Index | Lecture | Not shown; used to choose *k* when removing outliers | `preprocessing.py` |
+| Davies-Bouldin Index | Lecture | Not shown; used to choose *k* when removing outliers | `src/preprocessing.py` |
 | Louvain Algorithm | Lecture | Compare tab (`louvain`) | `src/skills/skill_graph_analysis.py` |
 | LSH, MinHash | Lecture | Not shown; near-duplicate postings | `src/jobs/job_analysis.py` |
 | TF-IDF, Cosine Similarity | Outside | Compare tab (`tfidf`); IDF weighting of the user profile for role matching | `skill_recommender.py` |
@@ -32,7 +32,7 @@ python dashboard.py               # http://localhost:8000
 PORT=8001 python dashboard.py     # optional: other port (HOST is also configurable)
 ```
 
-At startup the server loads the saved model from `data/skill_model/`. If no saved model exists, it trains one from `data/train_jobs.csv` and `results/skill_analysis/association_rules.csv`. If those files are missing as well, run `python preprocessing.py` and `python -m src.skills.skill_analysis` first.
+At startup the server loads the saved model from `data/skill_model/`. If no saved model exists, it trains one from `data/train_jobs.csv` and `results/skill_analysis/association_rules.csv`. If those files are missing as well, run `python -m src.preprocessing` and `python -m src.skills.skill_analysis` first.
 
 ## Hosting on Vercel Hobby
 
