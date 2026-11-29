@@ -46,6 +46,8 @@
   .menu div { padding: 8px 12px; border-radius: 6px; cursor: pointer; }
   .menu div.active, .menu div:hover { background: var(--soft); }
   .examples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .run-search { margin-top: 12px; padding: 8px 14px; border: 1px solid var(--brand); border-radius: 8px; background: var(--brand); color: white; font-weight: 600; cursor: pointer; }
+  .run-search:disabled { opacity: .55; cursor: default; }
   .pill { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 14px; }
   .pill:hover { border-color: var(--ink); }
   .clear { margin-left: auto; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; }
@@ -99,19 +101,11 @@
   .ring span { width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; flex-direction: column;
                align-items: center; justify-content: center; font-weight: 600; font-size: 14px; line-height: 1.1; }
   .ring small { font-size: 9px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-  .cover { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; color: var(--muted); }
-  .dots { display: flex; gap: 3px; }
-  .dots i { width: 10px; height: 6px; border-radius: 2px; background: var(--line); }
-  .dots i.on { background: var(--green); }
   .badge { font-size: 12px; font-weight: 500; color: var(--muted); }
   .role.best .badge { color: var(--brand); font-weight: 600; }
   .role h3 { margin: 2px 0; font-size: 17px; line-height: 1.25; }
   .meta { color: var(--muted); font-size: 13px; }
   .label { font-size: 12px; font-weight: 600; color: var(--muted); margin: 18px 0 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { padding: 2px 8px; border-radius: 6px; font-size: 13px; background: var(--soft); color: #374151; }
-  .tag.have { background: var(--green-bg); color: var(--green); }
-  .tag.have::before { content: "\2713\00a0"; }
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) 90px 38px 24px; gap: 10px; align-items: center; font-size: 14px; padding: 3px 0; }
   .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bar b { text-align: right; font-size: 13px; color: var(--muted); font-weight: 500; }
@@ -134,6 +128,11 @@
   .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; margin-top: 4px; }
   .legend p { margin: 0; font-size: 14px; color: var(--muted); }
   .legend b { color: var(--ink); font-weight: 600; }
+  .research { margin-bottom: 20px; }
+  .research summary { cursor: pointer; font-weight: 600; padding: 5px 0; }
+  .research .card { margin: 12px 0; }
+  .research table { margin-top: 10px; }
+  .research th:first-child, .research td:first-child { white-space: normal; }
   .source { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
   .source::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); margin-right: 6px; vertical-align: 1px; }
   .source.lecture::before { background: var(--brand); }
@@ -167,12 +166,18 @@
     </div>
     <div class="menu" id="menu"></div>
     <div class="unknown-note" id="unknown" role="status" hidden></div>
+    <button class="run-search" id="run-search" type="button" disabled>Find matching job roles</button>
+    <p class="sub" id="search-note" role="status" hidden></p>
     <div class="examples" id="examples"><span>Try an example:</span></div>
   </div>
 </div>
 
 <main class="wrap">
-  <p id="empty" class="sub">Add a few skills or try an example to see recommendations.</p>
+  <p id="empty" class="sub">Add a few skills or try an example, then select Find matching job roles.</p>
+  <details class="research" id="research">
+    <summary>Explore the research results</summary>
+    <div id="research-results" aria-live="polite"></div>
+  </details>
 
   <section id="results" hidden>
     <div class="tabs" role="tablist">
@@ -251,6 +256,7 @@ const pct = (x) => Math.round(x * 100) + '%';
 
 const state = { skills: [], unknown: [], tab: 'you', methods: [], method: 'tfidf' };
 let suggestions = [], active = 0;
+let submitted = false;
 
 /* ---------- Skill input ---------- */
 function renderChips() {
@@ -275,6 +281,7 @@ function renderMenu() {
 async function loadSuggestions() {
   const q = $('#input').value.trim();
   const found = await (await fetch('/api/skills?limit=14&q=' + encodeURIComponent(q))).json();
+  if (document.activeElement !== $('#input') || q !== $('#input').value.trim()) return;
   suggestions = found.filter((s) => !state.skills.includes(s)).slice(0, 8);
   active = 0;
   renderMenu();
@@ -286,21 +293,33 @@ function addSkill(skill) {
   loadSuggestions();
 }
 function removeSkill(skill) { state.skills = state.skills.filter((s) => s !== skill); changed(); }
-function setSkills(skills) { state.skills = [...skills]; $('#input').value = ''; changed(); }
+function setSkills(skills) {
+  state.skills = [...skills];
+  $('#input').value = '';
+  changed();
+  if (!skills.length) updateProfileUrl();
+}
 function learnSkill(skill) { if (!state.skills.includes(skill)) { state.skills.push(skill); changed(); } }
 const addBtn = (skill) => el('button', { class: 'add', title: `Add ${skill} to your skills`, 'aria-label': `Add ${skill} to your skills`,
   onclick: (e) => { e.stopPropagation(); learnSkill(skill); } }, '+');
 
 const input = $('#input');
 input.addEventListener('input', debounce(loadSuggestions, 100));
+input.addEventListener('input', () => {
+  suggestions = [];
+  renderMenu();
+  invalidateResults();
+});
 input.addEventListener('focus', loadSuggestions);
 input.addEventListener('blur', () => { suggestions = []; renderMenu(); });
 input.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
     if (suggestions.length) { active = (active + (e.key === 'ArrowDown' ? 1 : -1) + suggestions.length) % suggestions.length; renderMenu(); }
   } else if (e.key === 'Enter' || e.key === ',') {
     if (suggestions[active]) { e.preventDefault(); addSkill(suggestions[active]); }
+    else if (e.key === 'Enter') { e.preventDefault(); submitSkills(); }
   } else if (e.key === 'Backspace' && !input.value && state.skills.length) {
     removeSkill(state.skills[state.skills.length - 1]);
   } else if (e.key === 'Escape') { suggestions = []; renderMenu(); }
@@ -318,7 +337,6 @@ input.addEventListener('paste', (e) => {
 /* ---------- Rendering results ---------- */
 function roleCard(role, i) {
   const fit = Math.round(role.fit * 100);
-  const owned = role.core.filter((s) => s.have).length;
   return el('article', { class: 'role' + (i === 0 ? ' best' : '') },
     el('div', { class: 'role-top' },
       el('div', { class: 'ring', style: `--p:${fit}`, title: 'Cosine similarity between your skills and the centre of this job cluster' },
@@ -326,13 +344,9 @@ function roleCard(role, i) {
       el('div', {},
         el('div', { class: 'badge' }, i === 0 ? 'Best fit' : 'Also fits'),
         el('h3', {}, role.name),
-        el('div', { class: 'meta' }, (role.also.length ? `or ${role.also.join(', ')} \u00b7 ` : '') + `${role.size.toLocaleString()} postings`))),
-    el('div', { class: 'cover' },
-      el('div', { class: 'dots', 'aria-hidden': 'true' }, role.core.map((s) => el('i', { class: s.have ? 'on' : '' }))),
-      `You have ${owned} of ${role.core.length} core skills`),
-    el('div', { class: 'label' }, 'Skills that distinguish this role'),
-    el('div', { class: 'chips' }, role.core.map((s) =>
-      el('span', { class: 'tag' + (s.have ? ' have' : ''), title: `Asked for in ${pct(s.share)} of these postings` }, s.skill))),
+        el('div', { class: 'meta' }, `${role.size.toLocaleString()} postings · ${pct(role.family_share)} in this job family`))),
+    el('div', { class: 'label' }, 'Common job titles in this cluster'),
+    el('ul', {}, role.titles.map((title) => el('li', {}, title))),
     el('div', { class: 'label' }, 'Skills to learn \u00b7 share of postings in this cluster'),
     role.learn.map((s) => el('div', { class: 'bar' }, el('span', {}, s.skill),
       el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${s.share * 100}%` })), el('b', {}, pct(s.share)), addBtn(s.skill))));
@@ -363,9 +377,9 @@ function renderYou(data) {
     stat(best ? best.name : '-', best ? `Closest job cluster \u00b7 ${Math.round(best.fit * 100)}% match` : 'No job cluster found yet'));
   renderSkills(data);
   $('#roles-sub').textContent =
-    'K-Means groups postings by the skills they list. The percentages show how similar your profile is to each cluster centre.';
+    'The job clustering analysis uses TF-IDF, Truncated SVD and K-Means. Match scores show similarity to each cluster centre. Title percentages show the share of postings in that cluster.';
   $('#roles').replaceChildren(...(data.roles.length ? data.roles.map(roleCard)
-    : [el('div', { class: 'notice' }, 'Try adding a skill from the search suggestions to see related roles.')]));
+    : [el('div', { class: 'notice' }, data.roles_available ? 'Try adding a skill from the search suggestions to see related roles.' : 'The job clustering results are unavailable in this build.')]));
 }
 function renderCompare(data) {
   const labels = Object.fromEntries(state.methods.map((m) => [m.id, m.label]));
@@ -400,17 +414,83 @@ function renderCompare(data) {
   }), bench.length ? el('p', { class: 'sub' }, 'Hit rate is the share of test postings where at least one hidden skill appeared in the top suggestions. Hover over a row for precision and recall.') : null);
 }
 
+function researchTable(caption, headers, rows) {
+  if (!rows.length) return null;
+  return el('table', {}, el('caption', {}, caption),
+    el('thead', {}, el('tr', {}, headers.map((label) => el('th', { scope: 'col' }, label)))),
+    el('tbody', {}, rows.map(([label, ...values]) =>
+      el('tr', {}, el('th', { scope: 'row' }, label), values.map((value) => el('td', {}, value))))));
+}
+
+function renderResearch(data) {
+  const count = (value) => value.toLocaleString();
+  const percent = (value) => (value * 100).toFixed(1) + '%';
+  const card = (heading, ...body) => el('section', { class: 'card' }, el('h2', {}, heading), ...body);
+  const { graph, duplicates, dbscan_clusters: dbscan } = data;
+  return [
+    card('Data preparation', el('p', { class: 'sub' },
+      'We cleaned the postings and kept technical roles. TF-IDF and K-Means grouped postings by skill, and the Davies–Bouldin Index helped choose the number of clusters for outlier detection.')),
+    card('Skills that appear together',
+      el('p', { class: 'sub' }, data.itemset_count
+        ? `Apriori found ${count(data.itemset_count)} frequent skill sets. Association rules show how often another skill appears when a given skill is listed.`
+        : 'Saved Apriori results are unavailable.'),
+      researchTable('Most frequent skill pairs', ['Skills', 'Share of postings'], data.pairs.map((row) => [row.skills.join(' + '), percent(row.support)])),
+      researchTable('Example association rules', ['Rule', 'Support', 'Confidence', 'Lift'], data.rules.map((row) => [
+        row['Known skill'] + ' → ' + row['Suggested skill'], row['Support (%)'] + '%', row['Confidence (%)'] + '%', row.Lift,
+      ]))),
+    card('Job clusters',
+      data.chosen_k == null ? null : el('p', { class: 'sub' }, `Validation Recall@10 selected ${data.chosen_k} clusters for the TF-IDF and Truncated SVD job model.`),
+      researchTable('Cluster quality', ['Method', 'Clusters', 'Davies–Bouldin', 'Silhouette', 'Family purity'], data.clustering.map((row) => [
+        row.method === 'kmeans' ? 'K-Means' : 'Hierarchical (sample)', row.k, row.davies_bouldin.toFixed(2), row.silhouette.toFixed(3), percent(row.purity),
+      ])),
+      dbscan.length ? el('p', { class: 'sub' }, `DBSCAN returned one cluster at ${dbscan.filter((k) => k === 1).length} of the ${dbscan.length} settings tested on a sample.`) : null,
+      researchTable('Job-title test results', ['Method', 'Title hit rate@5'], data.titles.map((row) => [
+        ({cluster: 'K-Means job clusters', knn_25_jobs: '25 nearest postings', majority: 'Most common titles'})[row.method] || row.method, percent(row.mean),
+      ]))),
+    card('Skill communities',
+      graph.communities == null ? el('p', { class: 'sub' }, 'Saved community results are unavailable.') :
+        el('p', { class: 'sub' }, `The Louvain Algorithm found ${count(graph.communities)} communities across ${count(graph.nodes)} skills and ${count(graph.edges)} links. The partition had a modularity of ${graph.modularity.toFixed(3)}.`),
+      researchTable('Largest communities', ['Representative skills', 'Skills'], data.communities.map((row) => [row.representative_skills, count(row.skills)]))),
+    card('Near-duplicate postings',
+      el('p', { class: 'sub' }, 'MinHash signatures and LSH identified candidate pairs. We checked those pairs using exact Jaccard similarity.'),
+      duplicates ? el('p', {}, `In a sample of ${count(duplicates.jobs)} training postings, LSH selected ${count(duplicates.candidate_pairs)} of ${count(duplicates.all_pairs)} possible pairs and found ${count(duplicates.similar_pairs_lsh)} of the ${count(duplicates.similar_pairs_exact)} pairs with Jaccard similarity of at least ${data.duplicate_threshold}.`) :
+        el('p', { class: 'sub' }, 'Saved sample results are unavailable.')),
+    card('Skill recommendation test',
+      el('p', { class: 'sub' }, data.benchmark_note || 'Saved test results are unavailable.'),
+      researchTable('Results on held-out postings', ['Method', 'Precision', 'Recall', 'Hit rate'], data.benchmark.map((row) => [
+        row.label, percent(row.precision), percent(row.recall), percent(row.hit_rate),
+      ]))),
+  ];
+}
+
+let researchLoaded = false;
+$('#research').addEventListener('toggle', async () => {
+  if (!$('#research').open || researchLoaded) return;
+  researchLoaded = true;
+  const target = $('#research-results');
+  target.textContent = 'Loading saved research results…';
+  try {
+    const response = await fetch('/api/research');
+    if (!response.ok) throw new Error(response.status);
+    target.replaceChildren(...renderResearch(await response.json()));
+  } catch {
+    researchLoaded = false;
+    target.textContent = 'The research results could not load. Close and reopen this section to try again.';
+  }
+});
+
 /* ---------- Data flow ---------- */
 let request = 0;
 async function refresh() {
-  const empty = !state.skills.length;
-  $('#empty').hidden = !empty;
-  $('#results').hidden = empty;
-  if (empty) return;
+  if (!submitted) return;
+  $('#empty').hidden = true;
+  $('#results').hidden = false;
   const id = ++request;
   const body = { skills: state.skills, n: 8, method: state.method };
   const target = state.tab === 'you' ? $('#tab-you') : $('#tab-compare');
   target.classList.add('loading');
+  $('#run-search').disabled = true;
+  $('#run-search').textContent = 'Finding matches…';
   try {
     const data = await post(state.tab === 'you' ? '/api/recommend' : '/api/compare', body);
     if (id !== request) return;
@@ -421,16 +501,58 @@ async function refresh() {
   } catch (error) {
     if (id === request) $('#error').hidden = false;
   } finally {
-    if (id === request) target.classList.remove('loading');
+    if (id === request) {
+      document.querySelectorAll('.loading').forEach((el) => el.classList.remove('loading'));
+      updateSearchButton();
+    }
   }
 }
-function changed() {
-  renderChips();
+function updateSearchButton() {
+  $('#run-search').disabled = !state.methods.length || (!state.skills.length && !input.value.trim());
+  $('#run-search').textContent = 'Find matching job roles';
+}
+function invalidateResults() {
+  submitted = false;
+  request++;
+  $('#results').hidden = true;
+  $('#empty').hidden = false;
+  $('#error').hidden = true;
+  $('#search-note').hidden = true;
+  document.querySelectorAll('.loading').forEach((el) => el.classList.remove('loading'));
+  updateSearchButton();
+}
+function updateProfileUrl() {
   const url = new URL(location);
   state.skills.length ? url.searchParams.set('skills', state.skills.join(',')) : url.searchParams.delete('skills');
   history.replaceState(null, '', url);
+}
+function changed() {
+  state.unknown = [];
+  renderChips();
+  invalidateResults();
+}
+function submitSkills() {
+  if (!state.methods.length) return;
+  const typed = input.value.split(/[,;\n]/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const skills = [...new Set([...state.skills, ...typed])];
+  if (!skills.length) return;
+  if (skills.length > 30 || skills.some((s) => s.length > 80)) {
+    const note = $('#search-note');
+    note.textContent = 'Use up to 30 skills, with at most 80 characters per skill.';
+    note.hidden = false;
+    return;
+  }
+  state.skills = skills;
+  input.value = '';
+  suggestions = [];
+  renderMenu();
+  changed();
+  $('#run-search').focus();
+  submitted = true;
+  updateProfileUrl();
   refresh();
 }
+$('#run-search').addEventListener('click', submitSkills);
 
 document.querySelectorAll('.tabs button').forEach((button) => button.addEventListener('click', () => {
   state.tab = button.dataset.tab;
@@ -450,7 +572,7 @@ $('#method').addEventListener('change', (e) => { state.method = e.target.value; 
   $('#method').value = state.method;
   $('#facts').replaceChildren(
     el('span', {}, el('b', {}, stats.jobs.toLocaleString()), ' job postings'),
-    el('span', {}, el('b', {}, String(stats.roles)), ' K-Means clusters'),
+    stats.roles == null ? null : el('span', {}, el('b', {}, String(stats.roles)), ' K-Means job clusters'),
     el('span', {}, el('b', {}, String(stats.communities)), ' Louvain communities'),
     el('span', {}, el('b', {}, stats.skills.toLocaleString()), ' skills'));
   $('#data-note').textContent = `${stats.jobs.toLocaleString()} training postings. Only skills listed in at least ${stats.min_skill_count} postings `

@@ -2,8 +2,10 @@
 
 import json
 import os
+from functools import lru_cache
 from typing import Annotated, Literal
 
+import joblib
 import numpy as np
 import pandas as pd
 import uvicorn
@@ -12,12 +14,16 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from paths import PROJECT_ROOT
+from src.jobs.job_analysis import SIMILARITY_THRESHOLD
+from src.jobs.job_clustering_analysis import select_cluster_count
 from src.skills.skill_recommender import (
     MODEL_PATH, TRAIN_DATA_PATH, SkillRecommender, parse_user_skills, train_model,
 )
 
 WEB_PATH = PROJECT_ROOT / "web"
 EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender"
+RESEARCH_PATH = EVALUATION_PATH.parent
+JOB_TITLE_MODEL = MODEL_PATH / "job_titles.joblib"
 
 # (label, report method names, Lecture or Outside as in the report, idea)
 METHOD_INFO = {
@@ -83,6 +89,36 @@ def unknown_skills(skills):
     return [skill for skill in parse_user_skills(skills) if skill not in model.lookup]
 
 
+@lru_cache(maxsize=1)
+def load_job_title_model():
+    if JOB_TITLE_MODEL.is_file():
+        return joblib.load(JOB_TITLE_MODEL)
+    return None
+
+
+def related_roles(skills):
+    recommender = load_job_title_model()
+    if recommender is None:
+        return []
+    skill_model = recommender.skill_model
+    return [
+        {
+            "name": row.family,
+            "fit": row.fit,
+            "size": row.jobs_in_cluster,
+            "family_share": row.family_share,
+            "titles": row.top_titles.split("; "),
+            "learn": [
+                {"skill": skill, "share": float(skill_model.share[row.cluster, skill_model.index[skill]])}
+                for skill in row.skills_to_learn.split(", ")
+                if skill and skill_model.share[row.cluster, skill_model.index[skill]] > 0
+            ],
+        }
+        for row in recommender.recommend(skills).itertuples()
+        if row.fit > 0
+    ]
+
+
 def describe(method, row):
     """Plain-language reason for one recommended skill."""
     if method == "rules":
@@ -120,7 +156,8 @@ def examples():
 def stats():
     communities = model.groups["communities"]
     frequent = np.argsort(-model.counts)[:10]
-    return {"jobs": len(model.jobs), "roles": len(model.groups["cluster_sizes"]),
+    job_titles = load_job_title_model()
+    return {"jobs": len(model.jobs), "roles": len(job_titles.sizes) if job_titles is not None else None,
             "communities": len(set(communities[communities >= 0].tolist())), "skills": int(model.candidates.sum()),
             "min_skill_count": int(model.config["min_skill_count"]),
             "frequent": [{"skill": model.skills[i], "jobs": int(model.counts[i])} for i in frequent]}
@@ -133,6 +170,46 @@ def methods():
             for key, (label, names, source, idea) in METHOD_INFO.items()]
 
 
+def research_table(file, columns):
+    path = RESEARCH_PATH / file
+    return pd.read_csv(path, usecols=columns, keep_default_na=False) if path.is_file() else pd.DataFrame(columns=columns)
+
+
+@app.get("/api/research")
+@lru_cache(maxsize=1)
+def research():
+    itemsets = research_table("skill_analysis/frequent_itemsets.csv", ["support", "itemsets", "length"])
+    pairs = itemsets.loc[itemsets["length"] == 2].nlargest(5, "support") if not itemsets.empty else itemsets
+    rules = research_table("skill_analysis/top_pair_rules.csv",
+                           ["Known skill", "Suggested skill", "Support (%)", "Confidence (%)", "Lift"])
+    graph_path = RESEARCH_PATH / "graph_analysis/graph_summary.json"
+    graph = json.loads(graph_path.read_text()) if graph_path.is_file() else {}
+    communities = research_table("graph_analysis/community_summary.csv", ["skills", "representative_skills"])
+    validation = research_table("job_clustering/k_selection_validation.csv", ["k", "recall", "recall_sem"])
+    clustering = research_table("job_clustering/method_comparison.csv",
+                                ["method", "k", "davies_bouldin", "silhouette", "purity"])
+    dbscan = research_table("job_clustering/dbscan.csv", ["clusters"])
+    titles = research_table("job_clustering/title_recommender_evaluation.csv",
+                            ["method", "metric", "mean"])
+    duplicates = research_table("job_analysis/sample/lsh_evaluation.csv",
+                                ["jobs", "all_pairs", "candidate_pairs", "similar_pairs_exact", "similar_pairs_lsh"])
+    return {
+        "itemset_count": int(len(itemsets)),
+        "pairs": [{"skills": json.loads(row.itemsets), "support": row.support} for row in pairs.itertuples()],
+        "rules": rules.head(5).to_dict("records"),
+        "graph": {key: graph[key] for key in ("nodes", "edges", "communities", "modularity") if key in graph},
+        "communities": communities.sort_values("skills", ascending=False).head(3).to_dict("records"),
+        "chosen_k": select_cluster_count(validation) if not validation.empty else None,
+        "clustering": clustering.to_dict("records"),
+        "dbscan_clusters": dbscan["clusters"].tolist(),
+        "titles": titles.loc[titles["metric"] == "title_hit@5"].to_dict("records"),
+        "duplicates": next(iter(duplicates.to_dict("records")), None),
+        "duplicate_threshold": SIMILARITY_THRESHOLD,
+        "benchmark": [{"label": METHOD_INFO[method][0], **scores} for method, scores in BENCHMARK.items()],
+        "benchmark_note": BENCHMARK_NOTE,
+    }
+
+
 @app.post("/api/recommend")
 def recommend(query: Query):
     method = query.method or model.default_method
@@ -140,9 +217,9 @@ def recommend(query: Query):
     return {"method": method,
             "skills": [{"skill": row.skill, "score": row.score, "jobs": int(row.jobs_count), "why": describe(method, row)}
                        for row in ranked.itertuples()],
-            "roles": model.role_matches(query.skills),
+            "roles": related_roles(query.skills),
             "unknown": unknown_skills(query.skills),
-            "stats": {"jobs": len(model.jobs), "roles": len(model.groups["cluster_sizes"])}}
+            "roles_available": load_job_title_model() is not None}
 
 
 @app.post("/api/compare")

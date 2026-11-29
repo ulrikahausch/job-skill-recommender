@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from urllib.request import urlopen
 
 MODEL_FILES = (
-    "binary.npz", "groups.npz", "idf.npy", "jobs.csv", "model.json", "rules.csv",
+    "binary.npz", "groups.npz", "idf.npy", "jobs.csv", "job_titles.joblib", "model.json", "rules.csv",
     "skill_frequency.csv", "skill_graph.npz", "svd_components.npy",
     "svd_jobs.npy", "tfidf.npz",
 )

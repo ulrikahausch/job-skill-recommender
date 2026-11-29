@@ -1,0 +1,2 @@
+jobs,all_pairs,candidate_pairs,similar_pairs_exact,similar_pairs_lsh,recall,candidate_precision,exact_seconds,lsh_seconds
+3000,4498500,546,13,13,1.0,0.023809523809523808,0.0883377919672057,0.0609984170878306

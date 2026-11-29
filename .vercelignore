@@ -9,8 +9,14 @@
 /figures/
 /tests/
 /*.ipynb
-/results/graph_analysis/
-/results/skill_analysis/
+/results/**/*.pdf
+/results/graph_analysis/graph_parameter_sensitivity.csv
+/results/graph_analysis/louvain_sensitivity.csv
+/results/graph_analysis/skill_communities.csv
+/results/graph_analysis/skill_graph_edges.csv
+/results/graph_analysis/skill_graph_metrics.csv
+/results/skill_analysis/association_rules.csv
+/results/skill_analysis/skill_frequency.csv
+/results/skill_analysis/support_sensitivity.csv
 /results/skill_recommender/evaluation_details.csv
 /results/skill_recommender/evaluation_queries.csv
-/results/skill_recommender/*.pdf

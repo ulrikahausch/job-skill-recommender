@@ -1,3 +1,4 @@
+import argparse
 import time
 from pathlib import Path
 
@@ -275,5 +276,23 @@ def run_analysis(data_path: Path, output_dir: Path):
     print(f"Analysis saved in {output_dir}")
 
 
+def sample_evaluation(data_path=DATA_PATH, output_dir=OUTPUT_PATH):
+    """Check MinHash/LSH against exact matches on the reproducible training sample."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    jobs = pd.read_csv(data_path, usecols=["job_skills"]).dropna()
+    jobs = jobs.sample(n=min(SAMPLE_SIZE, len(jobs)), random_state=SEED)
+    jobs["skills_list"] = jobs["job_skills"].str.split(", ")
+    matrix, _, _ = skill_matrix(jobs)
+    start = time.perf_counter()
+    pairs = lsh_candidate_pairs(minhash_signatures(matrix))
+    similarities = jaccard_similarities(matrix, pairs)
+    return evaluate_lsh(matrix, pairs, similarities, time.perf_counter() - start, output_dir)
+
+
 if __name__ == "__main__":
-    run_analysis(DATA_PATH, OUTPUT_PATH)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sample-evaluation", action="store_true", help="Evaluate on the training sample only.")
+    if parser.parse_args().sample_evaluation:
+        print(sample_evaluation(output_dir=OUTPUT_PATH / "sample").to_string(index=False))
+    else:
+        run_analysis(DATA_PATH, OUTPUT_PATH)
