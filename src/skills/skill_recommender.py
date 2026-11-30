@@ -17,7 +17,7 @@ TRAIN_DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 ANALYSIS_PATH = PROJECT_ROOT / "results" / "skill_analysis"
 MODEL_PATH = PROJECT_ROOT / "data" / "skill_model"
 METHODS = (
-    "rules", "tfidf", "svd", "kmeans", "louvain", "graph_neighbors", "pagerank",
+    "rules", "tfidf", "svd", "kmeans", "louvain",
 )
 METHOD = "tfidf"  # Fallback before the first experiment
 TOP_N = 10
