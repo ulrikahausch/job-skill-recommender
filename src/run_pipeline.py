@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 STEPS = [
     ("Preprocessing", ["-m", "src.preprocessing"]),
     ("Job similarity analysis", ["-m", "src.jobs.job_analysis"]),
