@@ -1,0 +1,37 @@
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+STEPS = [
+    ("Preprocessing", ["-m", "src.preprocessing"]),
+    ("Job similarity analysis", ["-m", "src.jobs.job_analysis"]),
+    ("Skill analysis", ["-m", "src.skills.skill_analysis"]),
+    ("Skill graph analysis", ["-m", "src.skills.skill_graph_analysis"]),
+    ("Train recommendation model",
+     ["-c", "from src.skills.skill_recommender import train_model; train_model()"]),
+    ("Skill recommendation evaluation", ["-m", "src.skills.skill_recommendation_experiment"]),
+    ("Job clustering analysis", ["-m", "src.jobs.job_clustering_analysis"]),
+]
+
+
+def main():
+    env = os.environ.copy()
+
+    for number, (title, arguments) in enumerate(STEPS, start=1):
+        print(f"\n[{number}/{len(STEPS)}] {title}", flush=True)
+        subprocess.run(
+            [sys.executable, "-u", *arguments],
+            cwd=PROJECT_ROOT,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            check=True,
+        )
+
+    print("\nPipeline completed.")
+
+
+if __name__ == "__main__":
+    main()
