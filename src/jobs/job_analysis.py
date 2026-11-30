@@ -9,10 +9,11 @@ from paths import PROJECT_ROOT
 from src.skills.skill_analysis import save_figure, skill_matrix
 
 
-DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
+DATA_PATH = PROJECT_ROOT / "data" / "cleaned_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "job_analysis"
 NUM_HASHES = 100
 BANDS = 20  # 20 bands of 5 rows, candidates from a Jaccard of about (1/20)^(1/5) = 0.55
+BAND_SETTINGS = (5, 10, 20, 25)  # Bands compared in the parameter study, rows = NUM_HASHES // bands
 SIMILARITY_THRESHOLD = 0.8
 SAMPLE_SIZE = 3000
 EXAMPLE_TITLES = ("data scientist", "software engineer", "devops engineer")
@@ -32,9 +33,9 @@ def minhash_signatures(matrix, num_hashes=NUM_HASHES, seed=SEED):
     signatures = np.empty((matrix.shape[0], num_hashes), dtype=np.int64)
 
     for i in range(num_hashes):
-        # h(x) = (a * x + b) mod p simulates a random permutation of the skills.
+        # h(x) = (a * x + b) mod p simulates a random permutation of the skills
         hashes = (a[i] * skill_ids + b[i]) % PRIME
-        # Each signature value is the smallest hash among the skills of a job.
+        # each signature value is the smallest hash among the skills of a job
         signatures[:, i] = np.minimum.reduceat(hashes[matrix.indices], starts)
     return signatures
 
@@ -60,7 +61,7 @@ def jaccard_similarities(matrix, pairs):
     sizes = matrix.getnnz(axis=1)
     shared = np.zeros(len(pairs))
 
-    # Chunks keep the row selections small when there are many pairs.
+    # chunks keep the row selections small when there are many pairs
     for start in range(0, len(pairs), CHUNK_SIZE):
         first = pairs[start:start + CHUNK_SIZE, 0]
         second = pairs[start:start + CHUNK_SIZE, 1]
@@ -76,7 +77,7 @@ def exact_similar_pairs(matrix, threshold=SIMILARITY_THRESHOLD, chunk_size=EXACT
     found = []
 
     for start in range(0, matrix.shape[0], chunk_size):
-        # Matrix multiplication counts the shared skills of each job pair.
+        # matrix multiplication counts the shared skills of each job pair
         shared = (matrix[start:start + chunk_size] @ matrix.T).tocoo()
         first = shared.row + start
         once = first < shared.col  # Keep each pair only once
@@ -100,13 +101,8 @@ def is_in(pairs, other, n):
     return np.isin(pairs[:, 0] * n + pairs[:, 1], other[:, 0] * n + other[:, 1])
 
 
-def evaluate_lsh(matrix, pairs, similarities, lsh_time, folder):
+def evaluate_lsh(n, pairs, similarities, exact, lsh_time, exact_time, folder):
     """Compares the LSH result with the brute force search on all jobs."""
-    n = matrix.shape[0]
-    start = time.perf_counter()
-    exact = exact_similar_pairs(matrix)
-    exact_time = time.perf_counter() - start
-
     found = pairs[similarities >= SIMILARITY_THRESHOLD]
     evaluation = pd.DataFrame([{
         "jobs": n,
@@ -114,13 +110,48 @@ def evaluate_lsh(matrix, pairs, similarities, lsh_time, folder):
         "candidate_pairs": len(pairs),
         "similar_pairs_exact": len(exact),
         "similar_pairs_lsh": len(found),
-        "recall": is_in(exact, found, n).mean() if len(exact) else np.nan,
-        "candidate_precision": len(found) / max(1, len(pairs)),
+        "recall": is_in(exact, found, n).mean(),
+        "candidate_precision": len(found) / len(pairs),
         "exact_seconds": exact_time,
         "lsh_seconds": lsh_time,
     }])
     evaluation.to_csv(folder / "lsh_evaluation.csv", index=False)
     return evaluation
+
+
+def analyze_band_settings(matrix, signatures, exact, folder):
+    """Compares candidates, recall and runtime for different splits of the same signatures."""
+    n = matrix.shape[0]
+    results = []
+
+    for bands in BAND_SETTINGS:
+        rows = NUM_HASHES // bands
+        start = time.perf_counter()
+        pairs = lsh_candidate_pairs(signatures, bands)
+        found = pairs[jaccard_similarities(matrix, pairs) >= SIMILARITY_THRESHOLD]
+        results.append({
+            "bands": bands,
+            "rows": rows,
+            "threshold": (1 / bands) ** (1 / rows),
+            "candidate_pairs": len(pairs),
+            "recall": is_in(exact, found, n).mean() if len(exact) else np.nan,
+            "seconds": time.perf_counter() - start,
+        })
+
+    results = pd.DataFrame(results)
+    results.to_csv(folder / "band_settings.csv", index=False)
+
+    labels = [f"{row.bands}*{row.rows}" for row in results.itertuples()]
+    _, (left, right) = plt.subplots(1, 2, figsize=(10, 4))
+    left.bar(labels, results["candidate_pairs"])
+    left.set_yscale("log")
+    left.set_xlabel("Bands * rows")
+    left.set_ylabel("Candidate pairs")
+    right.bar(labels, results["recall"])
+    right.set_xlabel("Bands * rows")
+    right.set_ylabel(f"Recall of pairs with Jaccard >= {SIMILARITY_THRESHOLD}")
+    save_figure(folder, "band_settings.pdf")
+    return results
 
 
 def analyze_lsh_sample(matrix, folder, sample_size=SAMPLE_SIZE):
@@ -173,6 +204,7 @@ def plot_minhash_estimates(pairs, similarities, signatures, folder, max_points=5
 
 
 def plot_candidate_similarity(similarities, folder):
+    """Plots the distribution of the exact Jaccard similarity of the candidate pairs."""
     plt.figure(figsize=(7, 4))
     plt.hist(similarities, bins=40)
     plt.axvline(SIMILARITY_THRESHOLD, color="gray", linestyle="--", linewidth=1)
@@ -208,36 +240,31 @@ def summarize_near_duplicates(jobs, table, folder):
     }])
     summary.to_csv(folder / "near_duplicate_summary.csv", index=False)
 
-    # Pairs from different companies are the interesting ones, reposts mostly share a company.
+    # pairs from different companies are the interesting ones, reposts mostly share a company
     examples = similar[similar["first_company"] != similar["second_company"]]
     examples = examples.sort_values("jaccard", ascending=False).head(50)
     examples.drop(columns=["first_index", "second_index"]).to_csv(folder / "near_duplicate_examples.csv", index=False)
     return summary
 
 
-def find_similar_jobs(jobs, table, folder, n=5):
-    """Lists the most similar postings for a few example job titles."""
-    both_directions = pd.concat([
-        table[["first_index", "second_index", "jaccard"]].set_axis(["query", "neighbour", "jaccard"], axis=1),
-        table[["second_index", "first_index", "jaccard"]].set_axis(["query", "neighbour", "jaccard"], axis=1),
-    ])
+def find_similar_jobs(jobs, matrix, folder, n=5):
+    """Lists the most similar postings for one example job per title with the exact Jaccard similarity."""
+    sizes = matrix.getnnz(axis=1)
     rows = []
 
     for title in EXAMPLE_TITLES:
-        matching = jobs.index[jobs["job_title"] == title]
-        neighbours = both_directions[both_directions["query"].isin(matching)]
-        counts = neighbours["query"].value_counts()
-        if counts.empty:
-            continue
-        # Pick a random posting with enough neighbours as the example for this title.
-        options = counts[counts >= n].index if (counts >= n).any() else counts.index
-        query = np.random.default_rng(SEED).choice(options)
-        for row in neighbours[neighbours["query"] == query].nlargest(n, "jaccard").itertuples():
+        matching = np.flatnonzero(jobs["job_title"] == title)
+        query = matching[0] # example is the same in every run
+        shared = (matrix[query] @ matrix.T).toarray().ravel()
+        similarity = shared / (sizes[query] + sizes - shared)
+        # skip the posting itself and its near-duplicates to show different jobs
+        similarity[similarity >= SIMILARITY_THRESHOLD] = 0
+        for neighbour in np.argsort(-similarity, kind="stable")[:n]:
             rows.append({
                 "query_title": title, "query_company": jobs.at[query, "company"],
-                "neighbour_title": jobs.at[row.neighbour, "job_title"],
-                "neighbour_company": jobs.at[row.neighbour, "company"],
-                "jaccard": row.jaccard,
+                "neighbour_title": jobs.at[neighbour, "job_title"],
+                "neighbour_company": jobs.at[neighbour, "company"],
+                "jaccard": similarity[neighbour],
             })
 
     similar_jobs = pd.DataFrame(rows)
@@ -252,24 +279,29 @@ def run_analysis(data_path: Path, output_dir: Path):
     jobs["skills_list"] = jobs["job_skills"].str.split(", ")
     matrix, skills, _ = skill_matrix(jobs)
 
-    # 1. run LSH on all jobs and verify the candidates with the exact Jaccard similarity
+    # run LSH on all jobs and verify the candidates with the exact Jaccard similarity
     start = time.perf_counter()
-    pairs = lsh_candidate_pairs(minhash_signatures(matrix))
+    signatures = minhash_signatures(matrix)
+    pairs = lsh_candidate_pairs(signatures)
     similarities = jaccard_similarities(matrix, pairs)
     lsh_time = time.perf_counter() - start
 
-    # 2. check LSH against the brute force search over all pairs
-    evaluation = evaluate_lsh(matrix, pairs, similarities, lsh_time, output_dir)
+    # check LSH against the brute force search over all pairs
+    start = time.perf_counter()
+    exact = exact_similar_pairs(matrix)
+    exact_time = time.perf_counter() - start
+    evaluation = evaluate_lsh(matrix.shape[0], pairs, similarities, exact, lsh_time, exact_time, output_dir)
+    band_settings = analyze_band_settings(matrix, signatures, exact, output_dir)
     analyze_lsh_sample(matrix, output_dir)
 
-    # 3. save results
     table = pair_table(jobs, pairs, similarities)
     plot_candidate_similarity(similarities, output_dir)
     summary = summarize_near_duplicates(jobs, table, output_dir)
-    find_similar_jobs(jobs, table, output_dir)
+    find_similar_jobs(jobs, matrix, output_dir)
 
-    print(f"Training jobs: {len(jobs):,}; distinct skills: {len(skills):,}")
-    print(f"Recall: {evaluation.at[0, 'recall']:.1%}; "f"exact {evaluation.at[0, 'exact_seconds']:.1f}s vs LSH {lsh_time:.1f}s")
+    print(f"Tech jobs: {len(jobs):,}; distinct skills: {len(skills):,}")
+    print(band_settings.to_string(index=False, float_format=lambda value: f"{value:.3f}"))
+    print(f"Recall: {evaluation.at[0, 'recall']:.1%}; exact {evaluation.at[0, 'exact_seconds']:.1f}s vs LSH {lsh_time:.1f}s")
     print(f"Candidate pairs: {len(pairs):,}; near-duplicate pairs: {summary.at[0, 'similar_pairs']:,}")
     print(f"Jobs with a near-duplicate: {summary.at[0, 'share_jobs_with_near_duplicate']:.1%}")
     print(f"Analysis saved in {output_dir}")
