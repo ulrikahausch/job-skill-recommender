@@ -3,7 +3,6 @@
     "min_skill_count": 20,
     "min_pair_count": 5,
     "edge_weight": "normalized_positive_pmi",
-    "louvain_implementation": "manual",
     "louvain_resolution": 1.0,
     "seed": 1,
     "betweenness_samples": 25,
@@ -23,17 +22,17 @@
       2
     ]
   },
-  "nodes": 5198,
-  "edges": 227061,
-  "density": 0.016810612983501966,
-  "isolates": 7,
-  "isolate_fraction": 0.0013466717968449403,
-  "connected_components": 8,
-  "largest_component_nodes": 5191,
-  "average_degree": 87.36475567525972,
-  "average_weighted_degree": 17.20491456347794,
-  "transitivity": 0.1723490783453408,
-  "average_weighted_clustering": 0.14907410898480658,
-  "communities": 21,
-  "modularity": 0.5165514399527192
+  "nodes": 4097,
+  "edges": 170889,
+  "density": 0.020366583971503538,
+  "isolates": 6,
+  "isolate_fraction": 0.001464486209421528,
+  "connected_components": 7,
+  "largest_component_nodes": 4091,
+  "average_degree": 83.42152794727849,
+  "average_weighted_degree": 16.237630607305384,
+  "transitivity": 0.1835707673357867,
+  "average_weighted_clustering": 0.14499618156641242,
+  "communities": 18,
+  "modularity": 0.5129974692739777
 }
