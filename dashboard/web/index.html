@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillPath - Skill Recommendation System Based on Job Postings</title>
+<style>
+  :root {
+    --bg: #fafafa; --card: #fff; --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --soft: #f3f4f6;
+    --brand: #4f46e5; --brand-soft: #eef2ff; --green: #15803d; --green-bg: #f0fdf4;
+    --amber: #b45309; --amber-bg: #fffbeb; --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  .hero { padding: 28px 0 36px; }
+  .project { margin: 0; color: var(--muted); font-size: 14px; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.1; margin: 12px 0; letter-spacing: -.03em; font-weight: 700; max-width: 720px; }
+  .lead { font-size: 17px; color: var(--muted); margin: 0; max-width: 600px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .facts b { color: var(--ink); font-weight: 600; }
+
+  .search { position: relative; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 16px; }
+  .box label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+  .chipbox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px;
+             border: 1px solid var(--line); border-radius: 10px; cursor: text; }
+  .chipbox:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .chipbox input { flex: 1; min-width: 180px; border: 0; outline: 0; background: transparent; padding: 6px 4px; font-size: 16px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); color: var(--ink);
+          padding: 4px 6px 4px 10px; border-radius: 8px; font-weight: 500; font-size: 14px; }
+  .chip button { border: 0; background: none; color: var(--muted); width: 18px; height: 18px; border-radius: 4px;
+                 cursor: pointer; line-height: 1; padding: 0; }
+  .chip button:hover { background: var(--line); color: var(--ink); }
+  .chip.warn { background: var(--amber-bg); color: var(--amber); text-decoration: line-through; }
+  .unknown-note { margin-top: 10px; font-size: 13px; color: var(--amber); }
+  .menu { position: absolute; left: 20px; right: 20px; top: calc(100% - 8px); z-index: 10; background: var(--card);
+          border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(17,24,39,.08); padding: 4px; display: none; }
+  .menu.open { display: block; max-height: min(320px, 42vh); overflow-y: auto; }
+  .menu div { padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+  .menu div.active, .menu div:hover { background: var(--soft); }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .run-search { margin-top: 12px; padding: 8px 14px; border: 1px solid var(--brand); border-radius: 8px; background: var(--brand); color: white; font-weight: 600; cursor: pointer; }
+  .run-search:disabled { opacity: .55; cursor: default; }
+  .pill { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 14px; }
+  .pill:hover { border-color: var(--ink); }
+  .clear { margin-left: auto; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; }
+
+  main { padding: 32px 0 64px; }
+
+
+  .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  .tabs button { border: 0; background: none; padding: 10px 0; margin-bottom: -1px; cursor: pointer; font-weight: 500; color: var(--muted);
+                 border-bottom: 2px solid transparent; }
+  .tabs button.on { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 36px; }
+  .stat { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 14px 16px; min-width: 0; }
+  .stat > div { min-width: 0; flex: 1; }
+  .stat span { display: block; color: var(--muted); font-size: 13px; }
+  .stat b { display: block; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; overflow-wrap: break-word; }
+
+  .add { border: 1px solid var(--line); width: 24px; height: 24px; flex: none; border-radius: 6px; background: #fff; color: var(--ink);
+         cursor: pointer; padding: 0; line-height: 1; display: grid; place-items: center; font-size: 15px; }
+  .add:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+  select { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; font-size: 14px; color: var(--ink); }
+  .list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 20px; }
+  .skillrow { display: grid; grid-template-columns: 20px minmax(0, 1fr) 120px 24px; gap: 14px; align-items: center;
+              padding: 12px 0; border-top: 1px solid var(--line); }
+  .skillrow:first-child { border-top: 0; }
+  .skillrow .n { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .skillrow b { font-weight: 600; }
+  .skillrow small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  @media (max-width: 560px) { .skillrow { grid-template-columns: 20px minmax(0, 1fr) 24px; } .skillrow .track { display: none; } }
+
+  h2 { font-size: 18px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; max-width: 720px; }
+  .section { margin-bottom: 44px; }
+  .track { flex: 1; height: 6px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; background: var(--brand); }
+
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .role { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .role.best { border-color: var(--ink); }
+  .role-top { display: flex; gap: 14px; align-items: center; }
+  .ring { width: 60px; height: 60px; flex: none; border-radius: 50%; display: grid; place-items: center;
+          background: conic-gradient(var(--brand) calc(var(--p) * 1%), var(--soft) 0); }
+  .ring span { width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; flex-direction: column;
+               align-items: center; justify-content: center; font-weight: 600; font-size: 14px; line-height: 1.1; }
+  .ring small { font-size: 9px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .badge { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .role.best .badge { color: var(--brand); font-weight: 600; }
+  .role h3 { margin: 2px 0; font-size: 17px; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--muted); margin: 18px 0 8px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) 90px 38px 24px; gap: 10px; align-items: center; font-size: 14px; padding: 3px 0; }
+  .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar b { text-align: right; font-size: 13px; color: var(--muted); font-weight: 500; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; overflow-x: auto; }
+  table { border-collapse: separate; border-spacing: 4px; width: 100%; font-size: 14px; }
+  th { font-weight: 500; text-align: center; color: var(--muted); font-size: 12px; vertical-align: bottom; padding: 0 2px 6px; }
+  th:first-child, td:first-child { text-align: left; }
+  td { text-align: center; }
+  td:first-child { font-weight: 500; white-space: nowrap; padding-right: 12px; }
+  .rank { display: block; border-radius: 6px; padding: 5px 0; font-weight: 600; min-width: 44px; }
+  .none { background: var(--soft); color: #d1d5db; }
+  .bench { display: grid; grid-template-columns: 210px 1fr 56px; gap: 12px; align-items: center; padding: 7px 0; font-size: 14px; }
+  .bench .track { height: 8px; }
+  .bench b { text-align: right; font-weight: 500; }
+  @media (max-width: 560px) { .bench { grid-template-columns: 1fr 52px; } .bench .track { grid-column: 1 / -1; grid-row: 2; } }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; margin-top: 4px; }
+  .legend p { margin: 0; font-size: 14px; color: var(--muted); }
+  .legend b { color: var(--ink); font-weight: 600; }
+  .research { margin-bottom: 20px; }
+  .research summary { cursor: pointer; font-weight: 600; padding: 5px 0; }
+  .research .card { margin: 12px 0; }
+  .research table { margin-top: 10px; }
+  .research th:first-child, .research td:first-child { white-space: normal; }
+  .source { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .source::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); margin-right: 6px; vertical-align: 1px; }
+  .source.lecture::before { background: var(--brand); }
+  .project { font-weight: 400; color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) { .project { display: none; } }
+
+  .notice { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
+  .notice.error { border: 1px solid #fecaca; color: #b91c1c; background: #fef2f2; margin-bottom: 18px; }
+  .loading { opacity: .5; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 0 24px 36px; line-height: 1.7; }
+  footer b { color: var(--ink); font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="project">DTU 02807 &middot; Computational Tools for Data Science</p>
+    <h1>Skill Recommendation System Based on Job Postings</h1>
+    <p class="lead">Find job roles that use your skills and see what else those postings ask for.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<div class="wrap search">
+  <div class="box">
+    <label for="input">Your skills</label>
+    <div class="chipbox" id="chipbox">
+      <input id="input" autocomplete="off" placeholder="Search for a skill or paste a list">
+    </div>
+    <div class="menu" id="menu"></div>
+    <div class="unknown-note" id="unknown" role="status" hidden></div>
+    <button class="run-search" id="run-search" type="button" disabled>Find matching job roles</button>
+    <p class="sub" id="search-note" role="status" hidden></p>
+    <div class="examples" id="examples"><span>Try an example:</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p id="empty" class="sub">Start with your own skills or choose an example above.</p>
+  <details class="research" id="research">
+    <summary>Explore the research results</summary>
+    <div id="research-results" aria-live="polite"></div>
+  </details>
+
+  <section id="results" hidden>
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="you">For you</button>
+      <button data-tab="compare">Compare methods</button>
+    </div>
+    <div class="notice error" id="error" role="alert" hidden>We couldn’t load your results. Try the search again.</div>
+
+    <div id="tab-you">
+      <div class="summary" id="summary"></div>
+      <section class="section">
+        <h2>Skills to learn next</h2>
+        <p class="sub" id="skills-sub"></p>
+        <div class="list" id="skills"></div>
+      </section>
+      <section class="section">
+        <h2>Related job roles</h2>
+        <p class="sub" id="roles-sub"></p>
+        <div class="roles" id="roles"></div>
+      </section>
+    </div>
+
+    <div id="tab-compare" hidden>
+      <div class="card">
+        <h2>Skill rankings by method</h2>
+        <p class="sub">Each column shows one method. A 1 is its first choice. A dash means the skill didn’t make its list.</p>
+        <div id="heatmap"></div>
+      </div>
+      <div class="card">
+        <h2>Results on test postings</h2>
+        <p class="sub" id="bench-note"></p>
+        <div id="bench"></div>
+      </div>
+      <div class="card">
+        <h2>Training data</h2>
+        <p class="sub" id="data-note"></p>
+        <div id="frequent"></div>
+      </div>
+      <div class="card">
+        <h2>How each method works</h2>
+        <div class="legend" id="legend"></div>
+        <p class="sub" style="margin-top:16px">“Lecture” marks methods we covered in class. “Outside” marks methods we studied for the project.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Skill Recommendation System Based on Job Postings</b> &middot; DTU 02807 Computational Tools for Data Science<br>
+  Giordano Alberti, Ulrika Hausch, Maximus Alejandro Marin, Leonard Sima, Tetiana Tretiak &middot; Data: LinkedIn job postings
+</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === 'class') node.className = value;
+    else if (key === 'style') node.style.cssText = value;
+    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  for (const kid of kids.flat()) if (kid != null) node.append(kid);
+  return node;
+};
+const post = async (url, body) => {
+  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+};
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const pct = (x) => Math.round(x * 100) + '%';
+
+const state = { skills: [], unknown: [], tab: 'you', methods: [] };
+let suggestions = [], active = 0;
+let submitted = false;
+
+function renderChips() {
+  const box = $('#chipbox');
+  box.querySelectorAll('.chip').forEach((c) => c.remove());
+  state.skills.forEach((skill) => {
+    const unknown = state.unknown.includes(skill);
+    box.insertBefore(el('span', { class: 'chip' + (unknown ? ' warn' : ''), title: unknown ? 'Missing from the training data' : '' },
+      skill, el('button', { 'aria-label': 'Remove ' + skill, onclick: () => removeSkill(skill) }, '\u00d7')), $('#input'));
+  });
+  const note = $('#unknown');
+  note.hidden = !state.unknown.length;
+  note.textContent = state.unknown.length
+    ? `Skills missing from the training data: ${state.unknown.join(', ')}. Try a spelling from the search suggestions.` : '';
+}
+function renderMenu() {
+  const menu = $('#menu');
+  menu.replaceChildren(...suggestions.map((skill, i) =>
+    el('div', { class: i === active ? 'active' : '', onmousedown: (e) => { e.preventDefault(); addSkill(skill); } }, skill)));
+  menu.classList.toggle('open', suggestions.length > 0);
+}
+async function loadSuggestions() {
+  const q = $('#input').value.trim();
+  if (q.length > 80) return;
+  let found;
+  try {
+    const response = await fetch('/api/skills?limit=' + (30 + Math.min(state.skills.length, 30)) + '&q=' + encodeURIComponent(q));
+    if (!response.ok) return;
+    found = await response.json();
+  } catch {
+    return;
+  }
+  if (document.activeElement !== $('#input') || q !== $('#input').value.trim()) return;
+  suggestions = found.filter((s) => !state.skills.includes(s)).slice(0, 30);
+  active = 0;
+  renderMenu();
+  $('#menu').scrollTop = 0;
+}
+function addSkill(skill) {
+  if (!state.skills.includes(skill)) state.skills.push(skill);
+  $('#input').value = '';
+  changed();
+  loadSuggestions();
+}
+function removeSkill(skill) {
+  state.skills = state.skills.filter((s) => s !== skill);
+  changed();
+}
+function setSkills(skills) {
+  state.skills = [...skills];
+  $('#input').value = '';
+  changed();
+  if (!skills.length) updateProfileUrl();
+}
+function learnSkill(skill) {
+  if (state.skills.includes(skill)) return;
+  state.skills.push(skill);
+  changed();
+}
+const addBtn = (skill) => el('button', { class: 'add', title: `Add ${skill} to your skills`, 'aria-label': `Add ${skill} to your skills`,
+  onclick: (e) => { e.stopPropagation(); learnSkill(skill); } }, '+');
+
+const input = $('#input');
+input.addEventListener('input', debounce(loadSuggestions, 100));
+input.addEventListener('input', () => {
+  suggestions = [];
+  renderMenu();
+  invalidateResults();
+});
+input.addEventListener('focus', loadSuggestions);
+input.addEventListener('blur', () => { suggestions = []; renderMenu(); });
+input.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!suggestions.length) return;
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    active = (active + step + suggestions.length) % suggestions.length;
+    renderMenu();
+    $('#menu .active').scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter' || e.key === ',') {
+    if (suggestions[active]) { e.preventDefault(); addSkill(suggestions[active]); }
+    else if (e.key === 'Enter') { e.preventDefault(); submitSkills(); }
+  } else if (e.key === 'Backspace' && !input.value && state.skills.length) {
+    removeSkill(state.skills[state.skills.length - 1]);
+  } else if (e.key === 'Escape') { suggestions = []; renderMenu(); }
+});
+$('#chipbox').addEventListener('click', () => input.focus());
+input.addEventListener('paste', (e) => {
+  const text = e.clipboardData.getData('text');
+  if (!/[,;\n]/.test(text)) return;
+  e.preventDefault();
+  const pasted = text.split(/[,;\n]/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+  state.skills = [...new Set([...state.skills, ...pasted])].slice(0, 30);
+  changed();
+});
+
+function roleCard(role, i) {
+  const fit = Math.round(role.fit * 100);
+  return el('article', { class: 'role' + (i === 0 ? ' best' : '') },
+    el('div', { class: 'role-top' },
+      el('div', { class: 'ring', style: `--p:${fit}`, title: 'Cosine similarity between your skills and the centre of this job cluster' },
+        el('span', {}, fit + '%', el('small', {}, 'match'))),
+      el('div', {},
+        el('div', { class: 'badge' }, i === 0 ? 'Best fit' : 'Also fits'),
+        el('h3', {}, role.name),
+        el('div', { class: 'meta' }, `${role.size.toLocaleString()} postings · ${pct(role.family_share)} in this job family`))),
+    el('div', { class: 'label' }, 'Common job titles in this cluster'),
+    el('ul', {}, role.titles.map((title) => el('li', {}, title))),
+    el('div', { class: 'label' }, 'Skills to learn \u00b7 share of postings in this cluster'),
+    role.learn.map((s) => el('div', { class: 'bar' }, el('span', {}, s.skill),
+      el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${s.share * 100}%` })), el('b', {}, pct(s.share)), addBtn(s.skill))));
+}
+
+function renderSkills(data) {
+  const count = data.matched_postings;
+  const postings = count === 1 ? 'posting' : 'postings';
+  $('#skills-sub').textContent = count
+    ? `We ranked missing skills using the ${count} closest training ${postings}. Closer matches count more. Each suggested skill appears in at least ${data.min_skill_count} postings across the training set.`
+    : 'We couldn’t match these skills to any training postings.';
+  $('#skills').replaceChildren(...(data.skills.length ? data.skills.map((s, i) => el('div', { class: 'skillrow' },
+    el('span', { class: 'n' }, String(i + 1)),
+    el('div', {}, el('b', {}, s.skill), el('small', {}, `Listed in ${s.matched_postings} of ${count} matching ${postings}`)),
+    el('div', { class: 'track', title: 'Similarity-weighted share of matching postings' }, el('div', { class: 'fill', style: `width:${s.score * 100}%` })),
+    addBtn(s.skill)))
+    : [el('div', { class: 'notice' }, 'No skills to suggest for this profile. Try adding another skill you know.')]));
+}
+
+function renderYou(data) {
+  const best = data.roles[0];
+  const next = data.skills[0] && data.skills[0].skill;
+  const stat = (value, text, extra) => el('div', { class: 'stat' },
+    el('div', {}, el('span', {}, text), el('b', { title: value }, value)), extra);
+  $('#summary').replaceChildren(
+    stat(next || '-', 'Top suggested skill', next ? addBtn(next) : null),
+    stat(best ? best.name : '-', best ? `Closest job cluster \u00b7 ${Math.round(best.fit * 100)}% match` : 'No job cluster found yet'));
+  renderSkills(data);
+  $('#roles-sub').textContent =
+    'We grouped postings by their skills using TF-IDF, truncated SVD and K-Means. The match score tells you how close your profile is to the cluster centre. Next to each title is its share of the postings in that cluster.';
+  $('#roles').replaceChildren(...(data.roles.length ? data.roles.map(roleCard)
+    : [el('div', { class: 'notice' }, data.roles_available ? 'Try adding a skill from the search suggestions to see related roles.' : 'The job clustering results are unavailable in this build.')]));
+}
+function renderCompare(data) {
+  const labels = Object.fromEntries(state.methods.map((m) => [m.id, m.label]));
+  const ids = state.methods.map((m) => m.id);
+  const votes = {};
+  ids.forEach((id) => data.ranks[id].forEach((skill, i) => {
+    const totals = votes[skill] ||= { methods: 0, rankSum: 0 };
+    totals.methods++;
+    totals.rankSum += i + 1;
+  }));
+  const order = Object.keys(votes).sort((a, b) => votes[b].methods - votes[a].methods || votes[a].rankSum - votes[b].rankSum).slice(0, 20);
+  const size = Math.max(...ids.map((id) => data.ranks[id].length), 1);
+  const cell = (id, skill) => {
+    const rank = data.ranks[id].indexOf(skill) + 1;
+    if (!rank) return el('td', {}, el('span', { class: 'rank none' }, '\u2013'));
+    const strength = 1 - (rank - 1) / size;
+    return el('td', {}, el('span', { class: 'rank', style: `background:rgba(79,70,229,${(0.08 + 0.92 * strength).toFixed(2)});color:${strength > 0.45 ? '#fff' : '#3730a3'}` }, String(rank)));
+  };
+  $('#heatmap').replaceChildren(order.length ? el('table', {},
+    el('thead', {}, el('tr', {}, el('th', {}), ids.map((id) => el('th', {}, labels[id])))),
+    el('tbody', {}, order.map((skill) => el('tr', {}, el('td', {}, skill), ids.map((id) => cell(id, skill))))))
+    : el('div', { class: 'notice' }, 'No suggestions for these skills.'));
+
+  $('#bench-note').textContent = data.evaluation.benchmark_note || 'Saved evaluation unavailable.';
+  $('#bench').replaceChildren(...benchmarkResults(data.evaluation));
+}
+
+function researchTable(caption, headers, rows) {
+  if (!rows.length) return null;
+  return el('table', {}, el('caption', {}, caption),
+    el('thead', {}, el('tr', {}, headers.map((label) => el('th', { scope: 'col' }, label)))),
+    el('tbody', {}, rows.map(([label, ...values]) =>
+      el('tr', {}, el('th', { scope: 'row' }, label), values.map((value) => el('td', {}, value))))));
+}
+
+function benchmarkResults(data) {
+  const percent = value => (100 * value).toFixed(2) + '%';
+  if (!data.benchmark.length) return [];
+  return [
+    researchTable('Held-out skill recommendation results', ['Method', 'Precision@10', 'Recall@10', 'Hit rate@10'],
+      data.benchmark.map(row => [row.label, percent(row.precision), percent(row.recall), percent(row.hit_rate)])),
+    el('p', { class: 'sub' }, 'Recall is the average fraction of hidden skills recovered per posting. These are the five-method experiment scores. Personalized recommendations use the combined recommender with up to ten matching postings.'),
+  ];
+}
+
+function renderResearch(data) {
+  const count = (value) => value.toLocaleString();
+  const percent = (value) => (value * 100).toFixed(1) + '%';
+  const card = (heading, ...body) => el('section', { class: 'card' }, el('h2', {}, heading), ...body);
+  const { graph, duplicates, dbscan_clusters: dbscan } = data;
+
+  return [
+    card('Data preparation', el('p', { class: 'sub' },
+      'We cleaned the postings and kept technical roles. TF-IDF and K-Means grouped postings by skill, and the Davies–Bouldin Index helped choose the number of clusters for outlier detection.')),
+    card('Skills that appear together',
+      el('p', { class: 'sub' }, data.itemset_count
+        ? `Apriori found ${count(data.itemset_count)} frequent skill sets. Association rules show how often another skill appears when a given skill is listed.`
+        : 'Saved Apriori results are unavailable.'),
+      researchTable('Most frequent skill pairs', ['Skills', 'Share of postings'], data.pairs.map((row) => [row.skills.join(' + '), percent(row.support)])),
+      researchTable('Example association rules', ['Rule', 'Support', 'Confidence', 'Lift'], data.rules.map((row) => [
+        row['Known skill'] + ' → ' + row['Suggested skill'], row['Support (%)'] + '%', row['Confidence (%)'] + '%', row.Lift,
+      ]))),
+    card('Job clusters',
+      data.chosen_k == null ? null : el('p', { class: 'sub' }, `For job families, the one-standard-error rule on validation Recall@10 selected ${data.chosen_k} clusters for the TF-IDF and Truncated SVD job model.`),
+      researchTable('Cluster quality', ['Method', 'Clusters', 'Davies–Bouldin', 'Silhouette', 'Family purity'], data.clustering.map((row) => [
+        row.method === 'kmeans' ? 'K-Means' : 'Hierarchical (sample)', row.k, row.davies_bouldin.toFixed(2), row.silhouette.toFixed(3), percent(row.purity),
+      ])),
+      dbscan.length ? el('p', { class: 'sub' }, `DBSCAN returned one cluster at ${dbscan.filter((k) => k === 1).length} of the ${dbscan.length} settings tested on a sample.`) : null,
+      researchTable('Job-family test results', ['Method', 'Family accuracy@1'], data.titles.map((row) => [
+        ({cluster: 'K-Means job clusters', knn_25_jobs: '25 nearest postings', majority: 'Most common titles'})[row.method] || row.method, percent(row.mean),
+      ]))),
+    card('Skill communities',
+      graph.communities == null ? el('p', { class: 'sub' }, 'Saved community results are unavailable.') :
+        el('p', { class: 'sub' }, `The Louvain Algorithm found ${count(graph.communities)} communities across ${count(graph.nodes)} skills and ${count(graph.edges)} links. The partition had a modularity of ${graph.modularity.toFixed(3)}.`),
+      researchTable('Largest communities', ['Representative skills', 'Skills'], data.communities.map((row) => [row.representative_skills, count(row.skills)]))),
+    card('Near-duplicate postings',
+      el('p', { class: 'sub' }, 'MinHash signatures and LSH identified candidate pairs. We checked those pairs using exact Jaccard similarity.'),
+      duplicates ? el('p', {}, `Across ${count(duplicates.jobs)} cleaned postings, LSH selected ${count(duplicates.candidate_pairs)} of ${count(duplicates.all_pairs)} possible pairs and found ${count(duplicates.similar_pairs_lsh)} of the ${count(duplicates.similar_pairs_exact)} pairs with Jaccard similarity of at least ${data.duplicate_threshold}. Signature generation, candidate indexing and exact verification took ${duplicates.lsh_seconds.toFixed(2)} seconds together. Brute-force search took ${duplicates.exact_seconds.toFixed(2)} seconds.`) :
+        el('p', { class: 'sub' }, 'Saved duplicate results are unavailable.')),
+    card('Skill recommendation test',
+      el('p', { class: 'sub' }, data.benchmark_note || 'Saved test results are unavailable.'),
+      ...benchmarkResults(data)),
+  ];
+}
+
+let researchLoaded = false;
+$('#research').addEventListener('toggle', async () => {
+  if (!$('#research').open || researchLoaded) return;
+  researchLoaded = true;
+  const target = $('#research-results');
+  target.textContent = 'Loading saved research results…';
+  try {
+    const response = await fetch('/api/research');
+    if (!response.ok) throw new Error(response.status);
+    target.replaceChildren(...renderResearch(await response.json()));
+  } catch {
+    researchLoaded = false;
+    target.textContent = 'The research results could not load. Close and reopen this section to try again.';
+  }
+});
+
+let request = 0;
+async function refresh() {
+  if (!submitted) return;
+  $('#empty').hidden = true;
+  $('#results').hidden = false;
+  const id = ++request;
+  const body = { skills: state.skills };
+  const target = state.tab === 'you' ? $('#tab-you') : $('#tab-compare');
+  target.classList.add('loading');
+  $('#run-search').disabled = true;
+  $('#run-search').textContent = 'Finding matches…';
+  try {
+    const data = await post(state.tab === 'you' ? '/api/recommend' : '/api/compare', body);
+    if (id !== request) return;
+    $('#error').hidden = true;
+    state.unknown = data.unknown || [];
+    renderChips();
+    state.tab === 'you' ? renderYou(data) : renderCompare(data);
+  } catch (error) {
+    if (id === request) $('#error').hidden = false;
+  } finally {
+    if (id === request) {
+      document.querySelectorAll('.loading').forEach((el) => el.classList.remove('loading'));
+      updateSearchButton();
+    }
+  }
+}
+function updateSearchButton() {
+  $('#run-search').disabled = !state.methods.length || (!state.skills.length && !input.value.trim());
+  $('#run-search').textContent = 'Find matching job roles';
+}
+function invalidateResults() {
+  submitted = false;
+  request++;
+  $('#results').hidden = true;
+  $('#empty').hidden = false;
+  $('#error').hidden = true;
+  $('#search-note').hidden = true;
+  document.querySelectorAll('.loading').forEach((el) => el.classList.remove('loading'));
+  updateSearchButton();
+}
+function updateProfileUrl() {
+  const url = new URL(location);
+  state.skills.length ? url.searchParams.set('skills', state.skills.join(',')) : url.searchParams.delete('skills');
+  history.replaceState(null, '', url);
+}
+function changed() {
+  state.unknown = [];
+  renderChips();
+  invalidateResults();
+}
+function submitSkills() {
+  if (!state.methods.length) return;
+  const typed = input.value.split(/[,;\n]/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const skills = [...new Set([...state.skills, ...typed])];
+  if (!skills.length) return;
+  if (skills.length > 30 || skills.some((s) => s.length > 80)) {
+    const note = $('#search-note');
+    note.textContent = 'Use up to 30 skills, with at most 80 characters per skill.';
+    note.hidden = false;
+    return;
+  }
+  state.skills = skills;
+  input.value = '';
+  suggestions = [];
+  renderMenu();
+  changed();
+  $('#run-search').focus();
+  submitted = true;
+  updateProfileUrl();
+  selectTab('you');
+  refresh();
+}
+$('#run-search').addEventListener('click', submitSkills);
+
+function selectTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('.tabs button').forEach((button) => button.classList.toggle('on', button.dataset.tab === tab));
+  $('#tab-you').hidden = tab !== 'you';
+  $('#tab-compare').hidden = tab !== 'compare';
+}
+document.querySelectorAll('.tabs button').forEach((button) => button.addEventListener('click', () => {
+  selectTab(button.dataset.tab);
+  refresh();
+}));
+
+(async function init() {
+  const [examples, methods, stats] = await Promise.all(['/api/examples', '/api/methods', '/api/stats'].map(async url => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  }));
+  state.methods = methods;
+  $('#facts').replaceChildren(
+    el('span', {}, el('b', {}, stats.jobs.toLocaleString()), ' job postings'),
+    stats.roles == null ? null : el('span', {}, el('b', {}, String(stats.roles)), ' K-Means job clusters'),
+    el('span', {}, el('b', {}, String(stats.communities)), ' Louvain communities'),
+    el('span', {}, el('b', {}, stats.skills.toLocaleString()), ' skills'));
+  $('#data-note').textContent = `${stats.jobs.toLocaleString()} training postings. Only skills listed in at least ${stats.min_skill_count} postings `
+    + `(${stats.skills.toLocaleString()} skills) can be recommended. Most frequent skills:`;
+  const most = stats.frequent[0] ? stats.frequent[0].jobs : 1;
+  $('#frequent').replaceChildren(...stats.frequent.map((s) => el('div', { class: 'bench' }, el('span', {}, s.skill),
+    el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${s.jobs / most * 100}%` })),
+    el('b', {}, pct(s.jobs / stats.jobs)))));
+  $('#examples').append(...Object.entries(examples).map(([name, skills]) =>
+    el('button', { class: 'pill', onclick: () => setSkills(skills) }, name)),
+    el('button', { class: 'clear', onclick: () => setSkills([]) }, 'Clear'));
+  $('#legend').replaceChildren(...methods.map((m) => el('p', {}, el('b', {}, m.label + ': '), m.idea,
+    el('span', { class: 'source' + (m.source === 'Lecture' ? ' lecture' : '') }, `${m.source}: ${m.methods}`))));
+  const fromUrl = new URLSearchParams(location.search).get('skills');
+  if (fromUrl) state.skills = fromUrl.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30);
+  changed();
+})().catch(() => {
+  $('#search-note').textContent = 'Dashboard data could not load. Reload the page to try again.';
+  $('#search-note').hidden = false;
+});
+</script>
+</body>
+</html>
