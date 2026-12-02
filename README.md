@@ -24,7 +24,14 @@ The raw dataset is very large, containing approximately 1.3 million job postings
 - `job_skills.csv`
 - `linkedin_job_postings.csv`
 
-We include the already cleaned and split datasets so that the expensive preprocessing can be skipped: `data/train_jobs.csv`, `data/validation_jobs.csv`, and `data/test_jobs.csv`. These files are sufficient for the remaining pipeline steps; the raw download is only needed to repeat preprocessing.
+To skip the expensive preprocessing, keep all four processed datasets in `data/`:
+
+- `cleaned_jobs.csv`: all technical postings after cleaning
+- `train_jobs.csv`: training postings
+- `validation_jobs.csv`: validation postings
+- `test_jobs.csv`: test postings
+
+These four files are sufficient for the remaining pipeline steps; the raw download is only needed to repeat preprocessing. The splits exclude some repeated skill profiles, so they cannot reconstruct the complete `cleaned_jobs.csv`. Existing association-rule files and `data/skill_model/` are not required: the pipeline generates them again.
 
 Change the boolean at the top of `src/run_pipeline.py`:
 

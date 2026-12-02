@@ -22,7 +22,7 @@ def main():
     steps = STEPS
     if SKIP_PREPROCESSING:
         steps = STEPS[1:]
-        print("Reusing existing train, validation and test datasets.", flush=True)
+        print("Skip preprocessing and use cleaned datasets.", flush=True)
 
     env = os.environ.copy()
 

@@ -26,7 +26,6 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-/data
 results/job_clustering/job_clusters.csv
 
 # PyInstaller
