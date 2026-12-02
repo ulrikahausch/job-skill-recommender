@@ -6,7 +6,6 @@ from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import joblib
 import numpy as np
 import pandas as pd
 from sklearn.cluster import DBSCAN, AgglomerativeClustering, KMeans
@@ -26,7 +25,6 @@ TRAIN_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 TEST_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
 VALIDATION_PATH = PROJECT_ROOT / "data" / "validation_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "job_clustering"
-DASHBOARD_CLUSTER_MODEL = PROJECT_ROOT / "data" / "skill_model" / "job_titles.joblib"
 SEED = 1
 SVD_COMPONENTS = 100          # TF-IDF is ~1,800 dimensions; SVD squeezes it to 100 so distances are meaningful
 K_VALUES = range(8, 49, 4)    # candidate numbers of clusters for k-means
@@ -262,13 +260,10 @@ def select_k_on_validation(Z, tfidf, vectorizer, svd, jobs, validation_jobs):
                      "popularity_recall": per_query["popularity"]["recall_at_k"].mean()})
         print(f"  validation k={k}: recall@10 = {rows[-1]['recall']:.4f}")
     table = pd.DataFrame(rows)
-    return table, select_cluster_count(table)
-
-
-def select_cluster_count(table):
-    best = table.loc[table["recall"].idxmax()]
-    cutoff = best["recall"] - best["recall_sem"]
-    return int(table.loc[table["recall"] >= cutoff, "k"].min())
+    best = table["recall"].idxmax()
+    cutoff = table.at[best, "recall"] - table.at[best, "recall_sem"]           # one-standard-error rule
+    chosen = int(table.loc[table["recall"] >= cutoff, "k"].min())              # smallest k that is not clearly worse
+    return table, chosen
 
 
 def kmeans_stability(Z, families, k, jobs, tfidf, vectorizer, svd, test_jobs):
@@ -492,24 +487,6 @@ def plot_k_distance(distances, folder):
 # ----------------------------------------------------------------------------------
 
 # Run every step in order
-def save_dashboard_job_titles(recommender, path=DASHBOARD_CLUSTER_MODEL):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(recommender, path, compress=3)
-
-
-def build_dashboard_job_titles(train_path=TRAIN_PATH, selection_path=OUTPUT_PATH / "k_selection_validation.csv"):
-    """Recreate the final job-title model using the saved validation sweep."""
-    selection = pd.read_csv(selection_path)
-    k = select_cluster_count(selection)
-    jobs, tfidf, vectorizer, svd, vectors = build_features(load_jobs(train_path))
-    labels = KMeans(k, n_init=10, random_state=SEED).fit_predict(vectors)
-    skill_model = ClusterSkillRecommender(jobs, vectorizer, svd, tfidf, labels)
-    # Keep an archive built with PyArrow installed readable where it is absent.
-    with pd.option_context("mode.string_storage", "python"):
-        recommender = JobTitleRecommender(skill_model, jobs.assign(family=jobs["family"].astype(object)), labels)
-    save_dashboard_job_titles(recommender)
-
-
 def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_path=VALIDATION_PATH,
                        output_dir=OUTPUT_PATH):
     output_dir = Path(output_dir)

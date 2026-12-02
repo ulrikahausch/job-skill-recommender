@@ -15,19 +15,19 @@ from pydantic import BaseModel, Field
 
 from paths import PROJECT_ROOT
 from src.jobs.job_analysis import SIMILARITY_THRESHOLD
-from src.jobs.job_clustering_analysis import select_cluster_count
+from role_model import select_cluster_count
 from src.skills.skill_recommender import (
     MODEL_PATH, TRAIN_DATA_PATH, TOP_N, SkillRecommender, parse_user_skills, rank_scores, train_model,
 )
 
-TFIDF_NEIGHBORS = 50  # Neighborhood used by the report’s skill recommendation experiment.
+TFIDF_NEIGHBORS = 50  # Matches the skill recommendation experiment.
 
 WEB_PATH = PROJECT_ROOT / "web"
 EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender"
 RESEARCH_PATH = EVALUATION_PATH.parent
 JOB_TITLE_MODEL = MODEL_PATH / "job_titles.joblib"
 
-# (label, report method names, Lecture or Outside as in the report, idea)
+# Label, algorithms, course classification, and description.
 METHOD_INFO = {
     "rules": ("Association rules", "Association Rules, Apriori Algorithm", "Lecture",
               "Uses rules about which skills appear together in postings, ranked by confidence."),
