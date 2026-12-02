@@ -425,7 +425,7 @@ function benchmarkResults(data) {
   return [
     researchTable('Held-out skill recommendation results', ['Method', 'Precision@10', 'Recall@10', 'Hit rate@10'],
       data.benchmark.map(row => [row.label, percent(row.precision), percent(row.recall), percent(row.hit_rate)])),
-    el('p', { class: 'sub' }, 'Recall is the average fraction of hidden skills recovered per posting. The dashboard uses the TF-IDF configuration evaluated here, with up to 50 matching postings and ten skill suggestions.'),
+    el('p', { class: 'sub' }, 'Recall is the average fraction of hidden skills recovered per posting. These are the five-method experiment scores. Personalized recommendations use the combined recommender with up to ten matching postings.'),
   ];
 }
 

@@ -16,11 +16,10 @@ from pydantic import BaseModel, Field
 from paths import PROJECT_ROOT
 from src.jobs.job_analysis import SIMILARITY_THRESHOLD
 from role_model import select_cluster_count
+from src.recommender import recommend_with_jobs
 from src.skills.skill_recommender import (
-    MODEL_PATH, TRAIN_DATA_PATH, TOP_N, SkillRecommender, parse_user_skills, rank_scores, train_model,
+    MODEL_PATH, TRAIN_DATA_PATH, SkillRecommender, parse_user_skills, train_model,
 )
-
-TFIDF_NEIGHBORS = 50  # Matches the skill recommendation experiment.
 
 WEB_PATH = PROJECT_ROOT / "web"
 EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender"
@@ -181,7 +180,8 @@ def research_table(file, columns):
 
 def benchmark_payload():
     return {
-        "benchmark": [{"method": method, "label": METHOD_INFO[method][0], **scores}
+        "benchmark": [{"method": method, "label": "TF-IDF similarity (up to 50 postings)" if method == "tfidf" else METHOD_INFO[method][0],
+                       **scores}
                       for method, scores in BENCHMARK.items()],
         "benchmark_note": BENCHMARK_NOTE,
     }
@@ -194,9 +194,10 @@ def research():
     pairs = itemsets.loc[itemsets["length"] == 2].nlargest(5, "support") if not itemsets.empty else itemsets
     rules = research_table("skill_analysis/top_pair_rules.csv",
                            ["Known skill", "Suggested skill", "Support (%)", "Confidence (%)", "Lift"])
-    graph_path = RESEARCH_PATH / "graph_analysis/graph_summary.json"
+    graph_results = PROJECT_ROOT / "graph_results"
+    graph_path = graph_results / "graph_summary.json"
     graph = json.loads(graph_path.read_text()) if graph_path.is_file() else {}
-    communities = research_table("graph_analysis/community_summary.csv", ["skills", "representative_skills"])
+    communities = research_table(graph_results / "community_summary.csv", ["skills", "representative_skills"])
     validation = research_table("job_clustering/k_selection_validation.csv", ["k", "recall", "recall_sem"])
     clustering = research_table("job_clustering/method_comparison.csv",
                                 ["method", "k", "davies_bouldin", "silhouette", "purity"])
@@ -223,18 +224,13 @@ def research():
 
 @app.post("/api/recommend")
 def recommend(query: SkillProfile):
-    skills = parse_user_skills(query.skills)
-    similarities = model.job_similarities(skills, "tfidf")
-    nearest = rank_scores(similarities, TFIDF_NEIGHBORS)
-    ranked = model.recommend_skills(skills, n=TOP_N, method="tfidf", job_indices=nearest,
-                                    similarities=similarities)
-    counts = np.asarray(model.binary[nearest].sum(axis=0)).ravel()
+    jobs, ranked = recommend_with_jobs(model, query.skills, method="tfidf", job_method="tfidf")
     suggestions = [
-        {"skill": row.skill, "score": row.score, "matched_postings": int(counts[model.lookup[row.skill]])}
+        {"skill": row.skill, "score": row.score, "matched_postings": int(row.shortlist_jobs)}
         for row in ranked.itertuples()
     ]
     return {
-        "matched_postings": len(nearest),
+        "matched_postings": len(jobs),
         "min_skill_count": int(model.config["min_skill_count"]),
         "skills": suggestions,
         "roles": related_roles(query.skills),

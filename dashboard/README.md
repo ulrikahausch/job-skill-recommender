@@ -21,7 +21,7 @@ Open [the local dashboard](http://localhost:8000). Preparation copies the model 
 
 The picker shows up to 30 matches from the training vocabulary. You can also paste a list of skills. A profile holds up to 30 skills of 80 characters each. Use the **+** beside a suggestion to add it to your profile, then run the search again. The URL stores the most recently submitted profile.
 
-For skill suggestions, the dashboard calls the TF-IDF recommender used in the skill recommendation experiment. It takes up to 50 training postings with positive cosine similarity and ranks missing skills by their similarity-weighted frequency. A skill must occur in at least 20 training postings to be recommended. Rarer skills can still be entered in the picker. Each of the top ten suggestions shows how many matched postings list it. The bar shows the weighted share, so a closer match contributes more.
+For skill suggestions, the dashboard calls the shared job-and-skill recommender with TF-IDF. It takes up to ten training postings with positive cosine similarity, keeping one per title, company and location combination. It ranks missing skills by their similarity-weighted frequency. A skill must occur in at least 20 training postings to be recommended. Rarer skills can still be entered in the picker. Each of the top ten suggestions shows how many matched postings list it. The bar shows the weighted share, so a closer match contributes more.
 
 For job roles, the saved job-family model projects the profile into 100 SVD dimensions and compares it with the centres of 44 K-Means clusters. Each of the three closest clusters with positive similarity shows common titles and skills. The match percentage measures similarity to the cluster centre. The title percentages measure how often each title occurs within the cluster.
 
@@ -31,9 +31,11 @@ If no saved role model is available, `prepare.py` builds it from the training sp
 
 **Compare methods** ranks skills for the same profile using Apriori rules, TF-IDF, truncated SVD, K-Means and Louvain. A rank of 1 is the method’s first suggestion. The K-Means skill recommender uses 34 clusters of TF-IDF posting vectors. The role cards use the separate job-family model described above.
 
-The held-out scores come from `results/skill_recommender/evaluation_metrics.csv`. The experiment hides part of each test posting’s skill list and checks which hidden skills occur in the first ten suggestions. It measures recovery of listed requirements. Usefulness to job seekers would require a user evaluation.
+The held-out scores come from `results/skill_recommender/evaluation_metrics.csv`. The TF-IDF benchmark uses up to 50 postings. The experiment hides part of each test posting’s skill list and checks which hidden skills occur in the first ten suggestions. It measures recovery of listed requirements. Usefulness to job seekers would require a user evaluation.
 
 Open **Explore the research results** to see the saved Apriori rules, skill communities, cluster evaluations and MinHash/LSH near-duplicate search benchmark. You can open this section before entering a profile.
+
+The skill graph summary and community table in `graph_results/` come from the same saved graph experiment on `origin/main`.
 
 ## Code and endpoints
 

@@ -11,6 +11,8 @@ PROJECT = DASHBOARD.parent
 MODULES = (
     "paths.py",
     "src/preprocessing.py",
+    "src/recommender.py",
+    "src/jobs/job_recommender.py",
     "src/jobs/job_analysis.py",
     "src/jobs/job_clustering_analysis.py",
     "src/skills/skill_analysis.py",
@@ -21,7 +23,6 @@ MODULES = (
 RESULTS = (
     "skill_recommender/evaluation_metrics.csv", "skill_recommender/evaluation_summary.json",
     "skill_analysis/frequent_itemsets.csv", "skill_analysis/top_pair_rules.csv",
-    "graph_analysis/graph_summary.json", "graph_analysis/community_summary.csv",
     "job_clustering/k_selection_validation.csv", "job_clustering/method_comparison.csv",
     "job_clustering/dbscan.csv", "job_clustering/title_recommender_evaluation.csv",
     "job_analysis/lsh_evaluation.csv",
