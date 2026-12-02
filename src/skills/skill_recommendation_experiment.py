@@ -10,9 +10,9 @@ from src.skills.skill_recommender import METHODS, SkillRecommender
 TEST_DATA_PATH = PROJECT_ROOT / "data" / "test_jobs.csv"
 OUTPUT_PATH = PROJECT_ROOT / "results" / "skill_recommender"
 TOP_N = 10
+SVD_BATCH_SIZE = 100  # Bound memory used by the batch-by-training-jobs similarity matrix.
 APPROACHES = {"rules": "Association", "tfidf": "Similarity",
-              "svd": "Similarity", "kmeans": "Clustering", "louvain": "Graph",
-              "graph_neighbors": "Graph", "pagerank": "Graph"}
+              "svd": "Similarity", "kmeans": "Clustering", "louvain": "Graph"}
 
 
 def ranking_metrics(predicted, target, k):
@@ -42,26 +42,34 @@ def mask_skills(skills, rng):
             {skill for index, skill in enumerate(skills) if index in indices})
 
 
-def evaluate(model, test_jobs, folder=OUTPUT_PATH, k=TOP_N):
+def evaluate(model, test_jobs, folder=OUTPUT_PATH, k=TOP_N, batch_size=SVD_BATCH_SIZE):
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     eligible, excluded = prepare_evaluation_jobs(model, test_jobs)
     rng = np.random.default_rng(1)
     rows, queries = [], []
     catalog = {method: set() for method in METHODS}
-    for query_id, (_, job) in enumerate(eligible.iterrows()):
-        visible, hidden = mask_skills(job.skills_list, rng)
-        recoverable = {skill for skill in hidden if skill in model.lookup and model.candidates[model.lookup[skill]]}
-        queries.append({"query_id": query_id, "job_link": job.get("job_link", ""),
-                        "visible_skills": json.dumps(visible), "hidden_skills": json.dumps(sorted(hidden)),
-                        "recoverable_targets": len(recoverable), "targets": len(hidden),
-                        "recognized_input": sum(skill in model.lookup for skill in visible)})
-        for method in METHODS:
-            predicted = model.recommend_skills(visible, k, method).skill.tolist()
-            catalog[method].update(predicted)
-            rows.append({"query_id": query_id, "method": method, **ranking_metrics(predicted, hidden, k),
-                         "returned": len(predicted), "recoverable_recall_at_k":
-                         len(set(predicted) & recoverable) / len(recoverable) if recoverable else np.nan})
+    for start in range(0, len(eligible), batch_size):
+        batch = eligible.iloc[start:start + batch_size]
+        masked = [mask_skills(skills, rng) for skills in batch.skills_list]
+        svd_similarities = (model.svd_similarities_batch([visible for visible, _ in masked])
+                            if "svd" in METHODS else None)
+        for offset, ((_, job), (visible, hidden)) in enumerate(zip(batch.iterrows(), masked)):
+            query_id = start + offset
+            recoverable = {skill for skill in hidden if skill in model.lookup and model.candidates[model.lookup[skill]]}
+            queries.append({"query_id": query_id, "job_link": job.get("job_link", ""),
+                            "visible_skills": json.dumps(visible), "hidden_skills": json.dumps(sorted(hidden)),
+                            "recoverable_targets": len(recoverable), "targets": len(hidden),
+                            "recognized_input": sum(skill in model.lookup for skill in visible)})
+            for method in METHODS:
+                similarities = svd_similarities[offset] if method == "svd" else None
+                predicted = model.recommend_skills(visible, k, method, similarities=similarities).skill.tolist()
+                catalog[method].update(predicted)
+                rows.append({"query_id": query_id, "method": method, **ranking_metrics(predicted, hidden, k),
+                             "returned": len(predicted), "recoverable_recall_at_k":
+                             len(set(predicted) & recoverable) / len(recoverable) if recoverable else np.nan})
     details = pd.DataFrame(rows)
     details.to_csv(folder / "evaluation_details.csv", index=False)
     pd.DataFrame(queries).to_csv(folder / "evaluation_queries.csv", index=False)

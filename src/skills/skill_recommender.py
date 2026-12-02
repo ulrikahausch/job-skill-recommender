@@ -18,7 +18,7 @@ TRAIN_DATA_PATH = PROJECT_ROOT / "data" / "train_jobs.csv"
 ANALYSIS_PATH = PROJECT_ROOT / "results" / "skill_analysis"
 MODEL_PATH = PROJECT_ROOT / "data" / "skill_model"
 METHODS = (
-    "rules", "tfidf", "svd", "kmeans", "louvain", "graph_neighbors", "pagerank",
+    "rules", "tfidf", "svd", "kmeans", "louvain",
 )
 METHOD = "tfidf"  # Fallback before the first experiment
 TOP_N = 10
@@ -287,6 +287,24 @@ class SkillRecommender:
 
     # 2. Similarity methods: compare the user skills with the training postings
 
+    def svd_similarities_batch(self, skill_profiles):
+        """Compute SVD job similarities for a small batch of skill profiles."""
+        if not skill_profiles:
+            return np.empty((0, len(self.jobs)))
+        rows, columns = [], []
+        for row, profile in enumerate(skill_profiles):
+            indices = [self.lookup[skill] for skill in parse_user_skills(profile)
+                       if skill in self.lookup]
+            rows.extend([row] * len(indices))
+            columns.extend(indices)
+        queries = sparse.csr_matrix(
+            (np.ones(len(rows)), (rows, columns)),
+            shape=(len(skill_profiles), len(self.skills)),
+        )
+        weighted = normalize(queries.multiply(self.idf))
+        reduced = normalize(weighted @ self.svd_components.T)
+        return reduced @ self.svd_jobs.T
+
     def job_similarities(self, skills, method):
         """Shared cosine similarities for job matching and skill neighbor scoring."""
         indices = [self.lookup[skill] for skill in skills if skill in self.lookup]
@@ -509,8 +527,9 @@ class SkillRecommender:
 
     # 4. Skill recommendations: score missing skills and return the top results
 
-    def recommend_skills(self, user_skills, n=TOP_N, method=None, neighbors=50, *, job_indices=None):
-        """Scores globally for the experiment, or within a supplied job shortlist."""
+    def recommend_skills(self, user_skills, n=TOP_N, method=None, neighbors=50, *, job_indices=None,
+                         similarities=None):
+        """Score missing skills, optionally reusing precomputed job similarities."""
         method = method or self.default_method
         skills = parse_user_skills(user_skills)
         if not any(skill in self.lookup for skill in skills):
@@ -532,7 +551,8 @@ class SkillRecommender:
                 query, self.idf, self.candidates, self.groups, method,
             )
         else:
-            similarities = self.job_similarities(skills, method)
+            if similarities is None:
+                similarities = self.job_similarities(skills, method)
             if job_indices is None:
                 nearest = rank_scores(similarities, neighbors)
             else:
