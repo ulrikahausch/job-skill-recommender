@@ -31,8 +31,7 @@ To skip the expensive preprocessing, keep all four processed datasets in `data/`
 - `validation_jobs.csv`: validation postings
 - `test_jobs.csv`: test postings
 
-These four files are sufficient for the remaining pipeline steps; the raw download is only needed to repeat preprocessing. The splits exclude some repeated skill profiles, so they cannot reconstruct the complete `cleaned_jobs.csv`. Existing association-rule files and `data/skill_model/` are not required: the pipeline generates them again.
-
+These four files are sufficient for the remaining pipeline steps; the raw download is only needed to repeat preprocessing.
 Change the boolean at the top of `src/run_pipeline.py`:
 
 ```python
