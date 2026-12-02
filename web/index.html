@@ -17,7 +17,6 @@
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  /* Header */
   .hero { padding: 28px 0 36px; }
   .project { margin: 0; color: var(--muted); font-size: 14px; }
   h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.1; margin: 12px 0; letter-spacing: -.03em; font-weight: 700; max-width: 720px; }
@@ -25,7 +24,6 @@
   .facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; font-size: 14px; color: var(--muted); }
   .facts b { color: var(--ink); font-weight: 600; }
 
-  /* Search box */
   .search { position: relative; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 16px; }
   .box label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
@@ -42,7 +40,7 @@
   .unknown-note { margin-top: 10px; font-size: 13px; color: var(--amber); }
   .menu { position: absolute; left: 20px; right: 20px; top: calc(100% - 8px); z-index: 10; background: var(--card);
           border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(17,24,39,.08); padding: 4px; display: none; }
-  .menu.open { display: block; }
+  .menu.open { display: block; max-height: min(320px, 42vh); overflow-y: auto; }
   .menu div { padding: 8px 12px; border-radius: 6px; cursor: pointer; }
   .menu div.active, .menu div:hover { background: var(--soft); }
   .examples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; color: var(--muted); font-size: 14px; }
@@ -54,9 +52,7 @@
 
   main { padding: 32px 0 64px; }
 
-  /* Empty state */
 
-  /* Tabs */
   .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
   .tabs button { border: 0; background: none; padding: 10px 0; margin-bottom: -1px; cursor: pointer; font-weight: 500; color: var(--muted);
                  border-bottom: 2px solid transparent; }
@@ -89,7 +85,6 @@
   .track { flex: 1; height: 6px; background: var(--soft); border-radius: 99px; overflow: hidden; }
   .fill { height: 100%; border-radius: 99px; background: var(--brand); }
 
-  /* Role cards (K-Means clusters) */
   .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .role { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
   .role.best { border-color: var(--ink); }
@@ -108,7 +103,6 @@
   .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bar b { text-align: right; font-size: 13px; color: var(--muted); font-weight: 500; }
 
-  /* Compare */
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; overflow-x: auto; }
   table { border-collapse: separate; border-spacing: 4px; width: 100%; font-size: 14px; }
   th { font-weight: 500; text-align: center; color: var(--muted); font-size: 12px; vertical-align: bottom; padding: 0 2px 6px; }
@@ -120,8 +114,6 @@
   .bench { display: grid; grid-template-columns: 210px 1fr 56px; gap: 12px; align-items: center; padding: 7px 0; font-size: 14px; }
   .bench .track { height: 8px; }
   .bench b { text-align: right; font-weight: 500; }
-  .bench.best span, .bench.best b { font-weight: 600; }
-  .crown { font-size: 11px; font-weight: 600; color: var(--brand); background: var(--brand-soft); padding: 1px 6px; border-radius: 4px; margin-left: 8px; }
   @media (max-width: 560px) { .bench { grid-template-columns: 1fr 52px; } .bench .track { grid-column: 1 / -1; grid-row: 2; } }
   .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; margin-top: 4px; }
   .legend p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -151,7 +143,7 @@
   <div class="wrap">
     <p class="project">DTU 02807 &middot; Computational Tools for Data Science</p>
     <h1>Skill Recommendation System Based on Job Postings</h1>
-    <p class="lead">See what employers ask for in roles that use the skills you already know.</p>
+    <p class="lead">Find job roles that use your skills and see what else those postings ask for.</p>
     <div class="facts" id="facts"></div>
   </div>
 </header>
@@ -171,7 +163,7 @@
 </div>
 
 <main class="wrap">
-  <p id="empty" class="sub">Add a few skills or try an example, then select Find matching job roles.</p>
+  <p id="empty" class="sub">Start with your own skills or choose an example above.</p>
   <details class="research" id="research">
     <summary>Explore the research results</summary>
     <div id="research-results" aria-live="polite"></div>
@@ -182,7 +174,7 @@
       <button class="on" data-tab="you">For you</button>
       <button data-tab="compare">Compare methods</button>
     </div>
-    <div class="notice error" id="error" role="alert" hidden>Something went wrong while loading results. Check that the server is running, then try again.</div>
+    <div class="notice error" id="error" role="alert" hidden>We couldn’t load your results. Try the search again.</div>
 
     <div id="tab-you">
       <div class="summary" id="summary"></div>
@@ -201,7 +193,7 @@
     <div id="tab-compare" hidden>
       <div class="card">
         <h2>Skill rankings by method</h2>
-        <p class="sub">A 1 marks a method’s top suggestion. A dash means the skill falls outside its displayed suggestions.</p>
+        <p class="sub">Each column shows one method. A 1 is its first choice. A dash means the skill didn’t make its list.</p>
         <div id="heatmap"></div>
       </div>
       <div class="card">
@@ -217,8 +209,7 @@
       <div class="card">
         <h2>How each method works</h2>
         <div class="legend" id="legend"></div>
-        <p class="sub" style="margin-top:16px">Lecture and Outside identify where we learned the methods used in this project.
-          The Davies-Bouldin Index informed cluster selection during preprocessing. MinHash and LSH were used to study near-duplicate postings.</p>
+        <p class="sub" style="margin-top:16px">“Lecture” marks methods we covered in class. “Outside” marks methods we studied for the project.</p>
       </div>
     </div>
   </section>
@@ -254,7 +245,6 @@ const state = { skills: [], unknown: [], tab: 'you', methods: [] };
 let suggestions = [], active = 0;
 let submitted = false;
 
-/* ---------- Skill input ---------- */
 function renderChips() {
   const box = $('#chipbox');
   box.querySelectorAll('.chip').forEach((c) => c.remove());
@@ -276,11 +266,20 @@ function renderMenu() {
 }
 async function loadSuggestions() {
   const q = $('#input').value.trim();
-  const found = await (await fetch('/api/skills?limit=14&q=' + encodeURIComponent(q))).json();
+  if (q.length > 80) return;
+  let found;
+  try {
+    const response = await fetch('/api/skills?limit=' + (30 + Math.min(state.skills.length, 30)) + '&q=' + encodeURIComponent(q));
+    if (!response.ok) return;
+    found = await response.json();
+  } catch {
+    return;
+  }
   if (document.activeElement !== $('#input') || q !== $('#input').value.trim()) return;
-  suggestions = found.filter((s) => !state.skills.includes(s)).slice(0, 8);
+  suggestions = found.filter((s) => !state.skills.includes(s)).slice(0, 30);
   active = 0;
   renderMenu();
+  $('#menu').scrollTop = 0;
 }
 function addSkill(skill) {
   if (!state.skills.includes(skill)) state.skills.push(skill);
@@ -288,14 +287,21 @@ function addSkill(skill) {
   changed();
   loadSuggestions();
 }
-function removeSkill(skill) { state.skills = state.skills.filter((s) => s !== skill); changed(); }
+function removeSkill(skill) {
+  state.skills = state.skills.filter((s) => s !== skill);
+  changed();
+}
 function setSkills(skills) {
   state.skills = [...skills];
   $('#input').value = '';
   changed();
   if (!skills.length) updateProfileUrl();
 }
-function learnSkill(skill) { if (!state.skills.includes(skill)) { state.skills.push(skill); changed(); } }
+function learnSkill(skill) {
+  if (state.skills.includes(skill)) return;
+  state.skills.push(skill);
+  changed();
+}
 const addBtn = (skill) => el('button', { class: 'add', title: `Add ${skill} to your skills`, 'aria-label': `Add ${skill} to your skills`,
   onclick: (e) => { e.stopPropagation(); learnSkill(skill); } }, '+');
 
@@ -312,7 +318,11 @@ input.addEventListener('keydown', (e) => {
   if (e.isComposing) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
-    if (suggestions.length) { active = (active + (e.key === 'ArrowDown' ? 1 : -1) + suggestions.length) % suggestions.length; renderMenu(); }
+    if (!suggestions.length) return;
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    active = (active + step + suggestions.length) % suggestions.length;
+    renderMenu();
+    $('#menu .active').scrollIntoView({ block: 'nearest' });
   } else if (e.key === 'Enter' || e.key === ',') {
     if (suggestions[active]) { e.preventDefault(); addSkill(suggestions[active]); }
     else if (e.key === 'Enter') { e.preventDefault(); submitSkills(); }
@@ -330,7 +340,6 @@ input.addEventListener('paste', (e) => {
   changed();
 });
 
-/* ---------- Rendering results ---------- */
 function roleCard(role, i) {
   const fit = Math.round(role.fit * 100);
   return el('article', { class: 'role' + (i === 0 ? ' best' : '') },
@@ -352,14 +361,14 @@ function renderSkills(data) {
   const count = data.matched_postings;
   const postings = count === 1 ? 'posting' : 'postings';
   $('#skills-sub').textContent = count
-    ? `TF-IDF and cosine similarity found ${count} matching training ${postings}. Closer matches count more when ranking skills.`
-    : 'TF-IDF and cosine similarity found no matching training postings.';
+    ? `We ranked missing skills using the ${count} closest training ${postings}. Closer matches count more. Each suggested skill appears in at least ${data.min_skill_count} postings across the training set.`
+    : 'We couldn’t match these skills to any training postings.';
   $('#skills').replaceChildren(...(data.skills.length ? data.skills.map((s, i) => el('div', { class: 'skillrow' },
     el('span', { class: 'n' }, String(i + 1)),
     el('div', {}, el('b', {}, s.skill), el('small', {}, `Listed in ${s.matched_postings} of ${count} matching ${postings}`)),
     el('div', { class: 'track', title: 'Similarity-weighted share of matching postings' }, el('div', { class: 'fill', style: `width:${s.score * 100}%` })),
     addBtn(s.skill)))
-    : [el('div', { class: 'notice' }, 'No additional skills met the recommendation criteria. Try adding another skill to your profile.')]));
+    : [el('div', { class: 'notice' }, 'No skills to suggest for this profile. Try adding another skill you know.')]));
 }
 
 function renderYou(data) {
@@ -368,11 +377,11 @@ function renderYou(data) {
   const stat = (value, text, extra) => el('div', { class: 'stat' },
     el('div', {}, el('span', {}, text), el('b', { title: value }, value)), extra);
   $('#summary').replaceChildren(
-    stat(next || '-', 'Top skill to learn next', next ? addBtn(next) : null),
+    stat(next || '-', 'Top suggested skill', next ? addBtn(next) : null),
     stat(best ? best.name : '-', best ? `Closest job cluster \u00b7 ${Math.round(best.fit * 100)}% match` : 'No job cluster found yet'));
   renderSkills(data);
   $('#roles-sub').textContent =
-    'The job clustering analysis uses TF-IDF, Truncated SVD and K-Means. Match scores show similarity to each cluster centre. Title percentages show the share of postings in that cluster.';
+    'We grouped postings by their skills using TF-IDF, truncated SVD and K-Means. The match score tells you how close your profile is to the cluster centre. Next to each title is its share of the postings in that cluster.';
   $('#roles').replaceChildren(...(data.roles.length ? data.roles.map(roleCard)
     : [el('div', { class: 'notice' }, data.roles_available ? 'Try adding a skill from the search suggestions to see related roles.' : 'The job clustering results are unavailable in this build.')]));
 }
@@ -381,9 +390,11 @@ function renderCompare(data) {
   const ids = state.methods.map((m) => m.id);
   const votes = {};
   ids.forEach((id) => data.ranks[id].forEach((skill, i) => {
-    (votes[skill] ||= { n: 0, sum: 0 }).n += 1; votes[skill].sum += i + 1;
+    const totals = votes[skill] ||= { methods: 0, rankSum: 0 };
+    totals.methods++;
+    totals.rankSum += i + 1;
   }));
-  const order = Object.keys(votes).sort((a, b) => votes[b].n - votes[a].n || votes[a].sum - votes[b].sum).slice(0, 20);
+  const order = Object.keys(votes).sort((a, b) => votes[b].methods - votes[a].methods || votes[a].rankSum - votes[b].rankSum).slice(0, 20);
   const size = Math.max(...ids.map((id) => data.ranks[id].length), 1);
   const cell = (id, skill) => {
     const rank = data.ranks[id].indexOf(skill) + 1;
@@ -396,17 +407,8 @@ function renderCompare(data) {
     el('tbody', {}, order.map((skill) => el('tr', {}, el('td', {}, skill), ids.map((id) => cell(id, skill))))))
     : el('div', { class: 'notice' }, 'No suggestions for these skills.'));
 
-  const bench = ids.filter((id) => data.benchmark[id]).sort((a, b) => data.benchmark[b].hit_rate - data.benchmark[a].hit_rate);
-  $('#bench-note').textContent = !bench.length ? 'Run the evaluation to see test results here.'
-    : (data.note || '') + (bench.length < ids.length
-      ? ` Saved results cover ${bench.length} of the ${ids.length} methods.` : '');
-  $('#bench').replaceChildren(...bench.map((id, i) => {
-    const b = data.benchmark[id];
-    return el('div', { class: 'bench' + (i === 0 ? ' best' : ''), title: `Precision ${pct(b.precision)}, recall ${pct(b.recall)}` },
-      el('span', {}, labels[id], i === 0 ? el('span', { class: 'crown' }, 'Highest hit rate') : null),
-      el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${b.hit_rate * 100}%` })),
-      el('b', {}, pct(b.hit_rate)));
-  }), bench.length ? el('p', { class: 'sub' }, 'Hit rate is the share of test postings where at least one hidden skill appeared in the top suggestions. Hover over a row for precision and recall.') : null);
+  $('#bench-note').textContent = data.evaluation.benchmark_note || 'Saved evaluation unavailable.';
+  $('#bench').replaceChildren(...benchmarkResults(data.evaluation));
 }
 
 function researchTable(caption, headers, rows) {
@@ -417,11 +419,22 @@ function researchTable(caption, headers, rows) {
       el('tr', {}, el('th', { scope: 'row' }, label), values.map((value) => el('td', {}, value))))));
 }
 
+function benchmarkResults(data) {
+  const percent = value => (100 * value).toFixed(2) + '%';
+  if (!data.benchmark.length) return [];
+  return [
+    researchTable('Held-out skill recommendation results', ['Method', 'Precision@10', 'Recall@10', 'Hit rate@10'],
+      data.benchmark.map(row => [row.label, percent(row.precision), percent(row.recall), percent(row.hit_rate)])),
+    el('p', { class: 'sub' }, 'Recall is the average fraction of hidden skills recovered per posting. The dashboard uses the TF-IDF configuration evaluated here, with up to 50 matching postings and ten skill suggestions.'),
+  ];
+}
+
 function renderResearch(data) {
   const count = (value) => value.toLocaleString();
   const percent = (value) => (value * 100).toFixed(1) + '%';
   const card = (heading, ...body) => el('section', { class: 'card' }, el('h2', {}, heading), ...body);
   const { graph, duplicates, dbscan_clusters: dbscan } = data;
+
   return [
     card('Data preparation', el('p', { class: 'sub' },
       'We cleaned the postings and kept technical roles. TF-IDF and K-Means grouped postings by skill, and the Davies–Bouldin Index helped choose the number of clusters for outlier detection.')),
@@ -434,12 +447,12 @@ function renderResearch(data) {
         row['Known skill'] + ' → ' + row['Suggested skill'], row['Support (%)'] + '%', row['Confidence (%)'] + '%', row.Lift,
       ]))),
     card('Job clusters',
-      data.chosen_k == null ? null : el('p', { class: 'sub' }, `Validation Recall@10 selected ${data.chosen_k} clusters for the TF-IDF and Truncated SVD job model.`),
+      data.chosen_k == null ? null : el('p', { class: 'sub' }, `For job families, the one-standard-error rule on validation Recall@10 selected ${data.chosen_k} clusters for the TF-IDF and Truncated SVD job model.`),
       researchTable('Cluster quality', ['Method', 'Clusters', 'Davies–Bouldin', 'Silhouette', 'Family purity'], data.clustering.map((row) => [
         row.method === 'kmeans' ? 'K-Means' : 'Hierarchical (sample)', row.k, row.davies_bouldin.toFixed(2), row.silhouette.toFixed(3), percent(row.purity),
       ])),
       dbscan.length ? el('p', { class: 'sub' }, `DBSCAN returned one cluster at ${dbscan.filter((k) => k === 1).length} of the ${dbscan.length} settings tested on a sample.`) : null,
-      researchTable('Job-title test results', ['Method', 'Title hit rate@5'], data.titles.map((row) => [
+      researchTable('Job-family test results', ['Method', 'Family accuracy@1'], data.titles.map((row) => [
         ({cluster: 'K-Means job clusters', knn_25_jobs: '25 nearest postings', majority: 'Most common titles'})[row.method] || row.method, percent(row.mean),
       ]))),
     card('Skill communities',
@@ -448,13 +461,11 @@ function renderResearch(data) {
       researchTable('Largest communities', ['Representative skills', 'Skills'], data.communities.map((row) => [row.representative_skills, count(row.skills)]))),
     card('Near-duplicate postings',
       el('p', { class: 'sub' }, 'MinHash signatures and LSH identified candidate pairs. We checked those pairs using exact Jaccard similarity.'),
-      duplicates ? el('p', {}, `In a sample of ${count(duplicates.jobs)} training postings, LSH selected ${count(duplicates.candidate_pairs)} of ${count(duplicates.all_pairs)} possible pairs and found ${count(duplicates.similar_pairs_lsh)} of the ${count(duplicates.similar_pairs_exact)} pairs with Jaccard similarity of at least ${data.duplicate_threshold}.`) :
-        el('p', { class: 'sub' }, 'Saved sample results are unavailable.')),
+      duplicates ? el('p', {}, `Across ${count(duplicates.jobs)} cleaned postings, LSH selected ${count(duplicates.candidate_pairs)} of ${count(duplicates.all_pairs)} possible pairs and found ${count(duplicates.similar_pairs_lsh)} of the ${count(duplicates.similar_pairs_exact)} pairs with Jaccard similarity of at least ${data.duplicate_threshold}. Signature generation, candidate indexing and exact verification took ${duplicates.lsh_seconds.toFixed(2)} seconds together. Brute-force search took ${duplicates.exact_seconds.toFixed(2)} seconds.`) :
+        el('p', { class: 'sub' }, 'Saved duplicate results are unavailable.')),
     card('Skill recommendation test',
       el('p', { class: 'sub' }, data.benchmark_note || 'Saved test results are unavailable.'),
-      researchTable('Results on held-out postings', ['Method', 'Precision', 'Recall', 'Hit rate'], data.benchmark.map((row) => [
-        row.label, percent(row.precision), percent(row.recall), percent(row.hit_rate),
-      ]))),
+      ...benchmarkResults(data)),
   ];
 }
 
@@ -474,7 +485,6 @@ $('#research').addEventListener('toggle', async () => {
   }
 });
 
-/* ---------- Data flow ---------- */
 let request = 0;
 async function refresh() {
   if (!submitted) return;
@@ -562,7 +572,11 @@ document.querySelectorAll('.tabs button').forEach((button) => button.addEventLis
 }));
 
 (async function init() {
-  const [examples, methods, stats] = await Promise.all(['/api/examples', '/api/methods', '/api/stats'].map((url) => fetch(url).then((r) => r.json())));
+  const [examples, methods, stats] = await Promise.all(['/api/examples', '/api/methods', '/api/stats'].map(async url => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  }));
   state.methods = methods;
   $('#facts').replaceChildren(
     el('span', {}, el('b', {}, stats.jobs.toLocaleString()), ' job postings'),
@@ -583,7 +597,10 @@ document.querySelectorAll('.tabs button').forEach((button) => button.addEventLis
   const fromUrl = new URLSearchParams(location.search).get('skills');
   if (fromUrl) state.skills = fromUrl.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30);
   changed();
-})();
+})().catch(() => {
+  $('#search-note').textContent = 'Dashboard data could not load. Reload the page to try again.';
+  $('#search-note').hidden = false;
+});
 </script>
 </body>
 </html>

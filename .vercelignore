@@ -1,4 +1,6 @@
-/data/
+/data/**
+!/data/skill_model/
+!/data/skill_model/**
 /.agents/
 /.aws/
 /.codex/

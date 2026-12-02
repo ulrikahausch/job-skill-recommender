@@ -9,17 +9,18 @@ import joblib
 import numpy as np
 import pandas as pd
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from paths import PROJECT_ROOT
 from src.jobs.job_analysis import SIMILARITY_THRESHOLD
 from src.jobs.job_clustering_analysis import select_cluster_count
-from src.recommender import recommend_with_jobs
 from src.skills.skill_recommender import (
-    MODEL_PATH, TRAIN_DATA_PATH, SkillRecommender, parse_user_skills, train_model,
+    MODEL_PATH, TRAIN_DATA_PATH, TOP_N, SkillRecommender, parse_user_skills, rank_scores, train_model,
 )
+
+TFIDF_NEIGHBORS = 50  # Neighborhood used by the report’s skill recommendation experiment.
 
 WEB_PATH = PROJECT_ROOT / "web"
 EVALUATION_PATH = PROJECT_ROOT / "results" / "skill_recommender"
@@ -67,27 +68,28 @@ def load_model():
 
 
 def load_benchmark():
-    """Held-out evaluation results of skill_recommendation_experiment.py, if they exist."""
-    metrics_file, summary_file = EVALUATION_PATH / "evaluation_metrics.csv", EVALUATION_PATH / "evaluation_summary.json"
+    metrics_file = EVALUATION_PATH / "evaluation_metrics.csv"
+    summary_file = EVALUATION_PATH / "evaluation_summary.json"
     if not (metrics_file.exists() and summary_file.exists()):
         return {}, None
     summary = json.loads(summary_file.read_text())
-    benchmark = {row.method: {"precision": row.precision_at_k, "recall": row.recall_at_k, "hit_rate": row.hit_rate_at_k}
+    benchmark = {row.method: {"precision": row.precision_at_k, "recall": row.recall_at_k,
+                              "hit_rate": row.hit_rate_at_k}
                  for row in pd.read_csv(metrics_file).itertuples() if row.method in METHOD_INFO}
     note = (f"We set aside {summary['queries']:,} job postings for testing. For each posting, "
             f"we hid about {summary['mask_fraction']:.0%} of its skills and checked the first "
-            f"{summary['k']} suggestions for matches.")
+            f"{summary['k']} suggestions for matches. We used random seed {summary['seed']}.")
     return benchmark, note
 
 
 model = load_model()
 BENCHMARK, BENCHMARK_NOTE = load_benchmark()
-popular = [skill for skill in sorted(model.skills[model.candidates], key=lambda s: -model.counts[model.lookup[s]])]
+picker_skills = [model.skills[i] for i in np.argsort(-model.counts, kind="stable")
+                 if len(model.skills[i]) <= 80]
 app = FastAPI(title="Job and skill recommender")
 
 
 def unknown_skills(skills):
-    """Input skills absent from the training vocabulary."""
     return [skill for skill in parse_user_skills(skills) if skill not in model.lookup]
 
 
@@ -103,22 +105,28 @@ def related_roles(skills):
     if recommender is None:
         return []
     skill_model = recommender.skill_model
-    return [
-        {
+    roles = []
+    for row in recommender.recommend(skills).itertuples():
+        if row.fit <= 0:
+            continue
+
+        cluster_shares = skill_model.share[row.cluster]
+        suggestions = []
+        for skill in row.skills_to_learn.split(", "):
+            if skill:
+                share = float(cluster_shares[skill_model.index[skill]])
+                if share > 0:
+                    suggestions.append({"skill": skill, "share": share})
+
+        roles.append({
             "name": row.family,
             "fit": row.fit,
             "size": row.jobs_in_cluster,
             "family_share": row.family_share,
             "titles": row.top_titles.split("; "),
-            "learn": [
-                {"skill": skill, "share": float(skill_model.share[row.cluster, skill_model.index[skill]])}
-                for skill in row.skills_to_learn.split(", ")
-                if skill and skill_model.share[row.cluster, skill_model.index[skill]] > 0
-            ],
-        }
-        for row in recommender.recommend(skills).itertuples()
-        if row.fit > 0
-    ]
+            "learn": suggestions,
+        })
+    return roles
 
 
 @app.get("/")
@@ -127,13 +135,18 @@ def index():
 
 
 @app.get("/api/skills")
-def search_skills(q: Annotated[str, Field(max_length=80)] = "", limit: int = 12):
+def search_skills(q: Annotated[str, Field(max_length=80)] = "", limit: Annotated[int, Field(ge=1, le=100)] = 30):
     q = " ".join(q.casefold().split())
     if not q:
-        return popular[:limit]
-    starts = [skill for skill in popular if skill.startswith(q)]
-    contains = [skill for skill in popular if q in skill and not skill.startswith(q)]
-    return (starts + contains)[:limit]
+        return picker_skills[:limit]
+    matches = [q] if q in model.lookup else []
+    for prefix in (True, False):
+        for skill in picker_skills:
+            if len(matches) == limit:
+                return matches
+            if skill != q and q in skill and skill.startswith(q) == prefix:
+                matches.append(skill)
+    return matches
 
 
 @app.get("/api/examples")
@@ -161,7 +174,17 @@ def methods():
 
 def research_table(file, columns):
     path = RESEARCH_PATH / file
-    return pd.read_csv(path, usecols=columns, keep_default_na=False) if path.is_file() else pd.DataFrame(columns=columns)
+    if not path.is_file():
+        return pd.DataFrame(columns=columns)
+    return pd.read_csv(path, usecols=columns, keep_default_na=False)
+
+
+def benchmark_payload():
+    return {
+        "benchmark": [{"method": method, "label": METHOD_INFO[method][0], **scores}
+                      for method, scores in BENCHMARK.items()],
+        "benchmark_note": BENCHMARK_NOTE,
+    }
 
 
 @app.get("/api/research")
@@ -180,8 +203,8 @@ def research():
     dbscan = research_table("job_clustering/dbscan.csv", ["clusters"])
     titles = research_table("job_clustering/title_recommender_evaluation.csv",
                             ["method", "metric", "mean"])
-    duplicates = research_table("job_analysis/sample/lsh_evaluation.csv",
-                                ["jobs", "all_pairs", "candidate_pairs", "similar_pairs_exact", "similar_pairs_lsh"])
+    duplicates = research_table("job_analysis/lsh_evaluation.csv",
+                                ["jobs", "all_pairs", "candidate_pairs", "similar_pairs_exact", "similar_pairs_lsh", "lsh_seconds", "exact_seconds"])
     return {
         "itemset_count": int(len(itemsets)),
         "pairs": [{"skills": json.loads(row.itemsets), "support": row.support} for row in pairs.itertuples()],
@@ -191,32 +214,46 @@ def research():
         "chosen_k": select_cluster_count(validation) if not validation.empty else None,
         "clustering": clustering.to_dict("records"),
         "dbscan_clusters": dbscan["clusters"].tolist(),
-        "titles": titles.loc[titles["metric"] == "title_hit@5"].to_dict("records"),
+        "titles": titles.loc[titles["metric"] == "family_acc@1"].to_dict("records"),
         "duplicates": next(iter(duplicates.to_dict("records")), None),
         "duplicate_threshold": SIMILARITY_THRESHOLD,
-        "benchmark": [{"label": METHOD_INFO[method][0], **scores} for method, scores in BENCHMARK.items()],
-        "benchmark_note": BENCHMARK_NOTE,
+        **benchmark_payload(),
     }
 
 
 @app.post("/api/recommend")
 def recommend(query: SkillProfile):
-    if "job_skills" not in model.jobs:
-        raise HTTPException(status_code=503, detail="The saved model needs the training postings' skill lists.")
-    jobs, ranked = recommend_with_jobs(model, query.skills, method="tfidf", job_method="tfidf")
-    return {"matched_postings": len(jobs),
-            "skills": [{"skill": row.skill, "score": row.score, "matched_postings": int(row.shortlist_jobs)}
-                       for row in ranked.itertuples()],
-            "roles": related_roles(query.skills),
-            "unknown": unknown_skills(query.skills),
-            "roles_available": load_job_title_model() is not None}
+    skills = parse_user_skills(query.skills)
+    similarities = model.job_similarities(skills, "tfidf")
+    nearest = rank_scores(similarities, TFIDF_NEIGHBORS)
+    ranked = model.recommend_skills(skills, n=TOP_N, method="tfidf", job_indices=nearest,
+                                    similarities=similarities)
+    counts = np.asarray(model.binary[nearest].sum(axis=0)).ravel()
+    suggestions = [
+        {"skill": row.skill, "score": row.score, "matched_postings": int(counts[model.lookup[row.skill]])}
+        for row in ranked.itertuples()
+    ]
+    return {
+        "matched_postings": len(nearest),
+        "min_skill_count": int(model.config["min_skill_count"]),
+        "skills": suggestions,
+        "roles": related_roles(query.skills),
+        "unknown": unknown_skills(query.skills),
+        "roles_available": load_job_title_model() is not None,
+    }
 
 
 @app.post("/api/compare")
 def compare(query: ComparisonQuery):
     ranks = {method: model.recommend_skills(query.skills, n=query.n, method=method).skill.tolist()
              for method in METHOD_INFO}
-    return {"ranks": ranks, "benchmark": BENCHMARK, "note": BENCHMARK_NOTE, "unknown": unknown_skills(query.skills)}
+    return {
+        "ranks": ranks,
+        "benchmark": BENCHMARK,
+        "note": BENCHMARK_NOTE,
+        "evaluation": benchmark_payload(),
+        "unknown": unknown_skills(query.skills),
+    }
 
 
 if __name__ == "__main__":

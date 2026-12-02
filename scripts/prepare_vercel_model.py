@@ -19,6 +19,10 @@ JOB_COLUMNS = ("job_title", "company", "job_location", "job_skills")
 
 
 def prepare_model(url: str, data_dir: Path) -> None:
+    model_dir = data_dir / "skill_model"
+    if all((model_dir / name).is_file() for name in MODEL_FILES):
+        return
+
     if urlsplit(url).scheme != "https":
         raise ValueError("Set MODEL_ARCHIVE_URL to a signed HTTPS download link.")
 
