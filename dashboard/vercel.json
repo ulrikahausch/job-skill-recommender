@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "python scripts/prepare_vercel_model.py",
+  "functions": {
+    "app.py": {
+      "includeFiles": "{data/skill_model/**,web/index.html,graph_results/**,results/**/{evaluation_m*,frequent_itemsets,top_pair_rules,k_selection*,method_comparison,dbscan,title_recommender_evaluation,lsh_evaluation,evaluation_summary}.{csv,json}}",
+      "excludeFiles": "{tests/**,figures/**,**/*.ipynb,results/**/*.pdf,results/**/{association_rules,skill_frequency,support_sensitivity,graph_parameter_sensitivity,louvain_sensitivity,skill_communities,skill_graph_*,evaluation_details,evaluation_queries}.csv}"
+    }
+  }
+}

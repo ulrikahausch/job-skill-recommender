@@ -1,0 +1,19 @@
+community,skills,total_jobs_count,internal_weight,external_weight,density,conductance,representative_skills,bridge_skills
+0,1089,187854,7384.105371414314,5077.416659068329,0.06215058337384541,0.25584561053398597,jenkins; docker; javascript; kubernetes; git,linux; bachelor's degree; azure; software development; automation
+1,821,118946,3147.120993335285,4320.408810817005,0.05168295653723894,0.40702316950828193,project management; change management; leadership; risk management; communication,documentation; communication skills; collaboration; project management; information technology
+2,670,96724,4080.8075970282025,3319.2021934676122,0.06742966780447539,0.2891085261119583,tableau; data visualization; machine learning; r; data science,python; sql; data analysis; machine learning; cassandra
+3,561,53571,3503.875712721011,2712.99792267153,0.06621466768525593,0.27909349634635167,dns; active directory; firewalls; network engineering; tcp/ip,security; troubleshooting; windows; customer service; networking
+4,502,40284,2045.3093371885327,1927.8061153076271,0.043920127871746546,0.32031738913009256,systems engineering; life insurance; electrical engineering; embedded systems; c,c++; reliability; system design; systems engineering; configuration management
+5,274,23948,2001.954077874572,1924.0110238027264,0.11505039972193257,0.324567688176237,incident response; cissp; cybersecurity; siem; nist,engineering; cybersecurity; compliance; databases; cissp
+6,48,7664,346.050594576046,427.0933823223728,0.5398936170212766,0.3816078036902069,military enlistment; computer installation; computer systems concepts; physical exam; citizenship requirements,computer science; programming; network administration; software maintenance; high school diploma
+7,46,2016,214.1771235213347,183.22772283351173,0.28309178743961355,0.29959634498480625,teaching; tutoring; punctuality; online tutoring; hobbies,site reliability engineering; recruiting; education; teaching; machine learning engineering
+8,30,1009,117.80163348866732,78.11812696941035,0.41379310344827586,0.2490047809193118,pumps; generators; hvac; plumbing; data center operations,data center operations; hvac; electrical; transformers; lifting
+9,27,1460,227.49906772270947,210.16777281563773,0.8461538461538461,0.3159629352699079,anzograph; data.world; stardog; topquadrant; poolparty,amazon web services; phd; business strategy; data standardization; detailoriented
+10,12,611,24.03791632777442,40.71395771392538,0.5454545454545454,0.45854323503305366,cobol; jcl; cics; vsam; z/os,cobol; jcl; connectivity; tso; vsam
+11,11,682,31.610496459649248,55.70906702427628,0.8545454545454545,0.46841872484304564,ibc protocol; simulation testing; consensus algorithms; oss contributions; multichain observer infrastructure,blockchain; scaling; interoperability; hybrid work; ibc protocol
+12,1,21,0.0,0.0,0.0,0.0,coaching and mentoring,coaching and mentoring
+13,1,22,0.0,0.0,0.0,0.0,configuration control,configuration control
+14,1,24,0.0,0.0,0.0,0.0,flexible schedule,flexible schedule
+15,1,23,0.0,0.0,0.0,0.0,infrastructure support,infrastructure support
+16,1,22,0.0,0.0,0.0,0.0,oral and written communication skills,oral and written communication skills
+17,1,21,0.0,0.0,0.0,0.0,utilities,utilities

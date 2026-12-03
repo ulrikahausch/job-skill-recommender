@@ -1,0 +1,6 @@
+/src/
+/paths.py
+/data/
+/results/
+/.vercel/
+/.env*
