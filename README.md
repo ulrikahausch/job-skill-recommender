@@ -40,6 +40,10 @@ SKIP_PREPROCESSING = True
 
 Set it to `True` to use the included datasets, or `False` to regenerate them from the raw data. Run the same pipeline command in either case.
 
+### Data attribution and license
+
+The processed datasets are derived from [1.3M LinkedIn Jobs & Skills (2024)](https://www.kaggle.com/datasets/asaniczka/1-3m-linkedin-jobs-and-skills-2024), published by asaniczka under the [Open Data Commons Attribution License 1.0 (ODC-By)](https://opendatacommons.org/licenses/by/1-0/). We cleaned and filtered the data and created training, validation, and test splits. The processed datasets are distributed under ODC-By 1.0.
+
 ## Project steps
 
 - **Preprocessing:** merge and clean the raw data, filter technical jobs, create training/validation/test splits, and detect outlier clusters with K-Means.
