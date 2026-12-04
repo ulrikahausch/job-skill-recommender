@@ -1,0 +1,16 @@
+query_title,query_company,neighbour_title,neighbour_company,jaccard
+data scientist,national reconnaissance office (nro),data scientist (oig) - full performance level,national reconnaissance office (nro),0.2857142857142857
+data scientist,national reconnaissance office (nro),data analyst,luxury escapes,0.24444444444444444
+data scientist,national reconnaissance office (nro),"manager, data analyst",kpmg us,0.23636363636363636
+data scientist,national reconnaissance office (nro),"senior data scientist, analytics & insights",bill & melinda gates foundation,0.23636363636363636
+data scientist,national reconnaissance office (nro),2024 entry level - supply chain - data analyst,textron,0.21666666666666667
+software engineer,yellowbrick data,software engineer,yellowbrick data,0.5789473684210527
+software engineer,yellowbrick data,"staff devops engineer (energetic with leadership skills, azure, kubernetes) - need us citizens or gc",millenniumsoft inc,0.19444444444444445
+software engineer,yellowbrick data,"senior software engineer, online - diablo iv",blizzard entertainment,0.1794871794871795
+software engineer,yellowbrick data,senior software engineer - data path,vast data,0.16666666666666666
+software engineer,yellowbrick data,node js developer,"urbench, llc",0.15625
+devops engineer,exclaim it,devops engineer,strategic partners australia,0.4838709677419355
+devops engineer,exclaim it,cloud engineer  - ts/sci,accede solutions inc (accedesol.com),0.18181818181818182
+devops engineer,exclaim it,"software engineer / sre (aws, spring, microservices)",digital waffle,0.175
+devops engineer,exclaim it,senior devops engineer,recruiting from scratch,0.1702127659574468
+devops engineer,exclaim it,senior devops engineer,recruiting from scratch,0.1702127659574468

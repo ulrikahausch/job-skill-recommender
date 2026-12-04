@@ -1,0 +1,8 @@
+{
+  "schema_version": 4,
+  "config": {
+    "min_skill_count": 20,
+    "svd_components": 50,
+    "kmeans_clusters": 34
+  }
+}

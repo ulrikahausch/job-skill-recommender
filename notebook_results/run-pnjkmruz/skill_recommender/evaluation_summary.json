@@ -1,0 +1,71 @@
+{
+  "queries": 9816,
+  "k": 10,
+  "mask_fraction": 0.3,
+  "seed": 1,
+  "model_config": {
+    "min_skill_count": 20,
+    "svd_components": 50,
+    "kmeans_clusters": 34
+  },
+  "best_test_method_for_reporting": "tfidf",
+  "duplicate_train_profiles_excluded": 0,
+  "target_recoverability": 0.6496647968258311,
+  "metrics": [
+    {
+      "method": "rules",
+      "approach": "Association",
+      "precision_at_k": 0.07923797881010596,
+      "recall_at_k": 0.11414397895552501,
+      "hit_rate_at_k": 0.46658516707416464,
+      "returned": 6.0420741646291765,
+      "recoverable_recall_at_k": 0.15360725136403766,
+      "catalog_coverage": 0.021235050036612156,
+      "query_coverage": 0.882640586797066
+    },
+    {
+      "method": "tfidf",
+      "approach": "Similarity",
+      "precision_at_k": 0.16783822330888346,
+      "recall_at_k": 0.24442632161628317,
+      "hit_rate_at_k": 0.7146495517522412,
+      "returned": 9.980745721271393,
+      "recoverable_recall_at_k": 0.3495585216987621,
+      "catalog_coverage": 0.5845740785940933,
+      "query_coverage": 0.9981662591687042
+    },
+    {
+      "method": "svd",
+      "approach": "Similarity",
+      "precision_at_k": 0.14384678076609617,
+      "recall_at_k": 0.2105355588721161,
+      "hit_rate_at_k": 0.6530154849225754,
+      "returned": 9.991340668296658,
+      "recoverable_recall_at_k": 0.291080689174145,
+      "catalog_coverage": 0.4691237490846961,
+      "query_coverage": 0.9991850040749797
+    },
+    {
+      "method": "kmeans",
+      "approach": "Clustering",
+      "precision_at_k": 0.09310309698451508,
+      "recall_at_k": 0.1391128732532083,
+      "hit_rate_at_k": 0.5228198859005705,
+      "returned": 9.951100244498777,
+      "recoverable_recall_at_k": 0.18946703855314947,
+      "catalog_coverage": 0.08518428118135221,
+      "query_coverage": 0.9951100244498777
+    },
+    {
+      "method": "louvain",
+      "approach": "Graph",
+      "precision_at_k": 0.05837408312958435,
+      "recall_at_k": 0.08253366326979192,
+      "hit_rate_at_k": 0.4080073349633252,
+      "returned": 9.95059087204564,
+      "recoverable_recall_at_k": 0.11678461528409274,
+      "catalog_coverage": 0.05760312423724676,
+      "query_coverage": 0.9951100244498777
+    }
+  ]
+}
