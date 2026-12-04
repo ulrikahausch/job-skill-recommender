@@ -489,6 +489,7 @@ def plot_k_distance(distances, folder):
 # Run every step in order
 def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_path=VALIDATION_PATH,
                        output_dir=OUTPUT_PATH):
+    """Run the clustering study, export its artifacts, and return its evaluation tables."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
@@ -509,8 +510,11 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_pa
     labels = KMeans(best_k, n_init=10, random_state=SEED).fit_predict(Z)
     kmeans_scores = evaluate_partition(Z, labels, families, rng)
     hier_scores = hierarchical_comparison(Z, families, labels, best_k, rng)
-    pd.DataFrame([{"method": "kmeans", **kmeans_scores}, {"method": "hierarchical (sample)", **hier_scores}]) \
-        .to_csv(output_dir / "method_comparison.csv", index=False)
+    method_comparison = pd.DataFrame([
+        {"method": "kmeans", **kmeans_scores},
+        {"method": "hierarchical (sample)", **hier_scores},
+    ])
+    method_comparison.to_csv(output_dir / "method_comparison.csv", index=False)
 
     summary = cluster_summary(jobs, tfidf, vectorizer, labels)
     summary.to_csv(output_dir / "cluster_summary.csv", index=False)
@@ -564,6 +568,17 @@ def run_job_clustering(train_path=TRAIN_PATH, test_path=TEST_PATH, validation_pa
           f"max {pair_scores['ARI'].max():.3f}); pairwise NMI mean {pair_scores['NMI'].mean():.3f}")
     print(stability.drop(columns="seed").agg(["mean", "std", "min", "max"]).round(4).to_string())
     print(f"\nSaved in {output_dir}")
+    return {
+        "kmeans_sweep": sweep,
+        "k_selection_validation": selection,
+        "method_comparison": method_comparison,
+        "dbscan": dbscan,
+        "recommender_evaluation": rec,
+        "recommender_confidence_intervals": intervals,
+        "title_recommender_evaluation": title_eval,
+        "kmeans_stability_runs": stability,
+        "kmeans_stability_pairs": pair_scores,
+    }
 
 
 if __name__ == "__main__":

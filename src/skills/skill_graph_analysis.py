@@ -632,12 +632,14 @@ def summarize_communities(graph, skill_metrics):
 
 
 def run_graph_analysis(data_path: Path, output_dir: Path):
-    """Analyzes the graph and saves tables and plot."""
+    """Analyze the graph and return its summaries while exporting tables and plots."""
     output_dir.mkdir(parents=True, exist_ok=True)
     jobs = pd.read_csv(data_path)
     jobs["skills_list"] = jobs["job_skills"].str.split(", ")
     matrix, skills, counts = skill_matrix(jobs)
-    run_graph_sensitivity_experiment(matrix, skills, counts, output_dir)
+    graph_sensitivity, louvain_sensitivity = run_graph_sensitivity_experiment(
+        matrix, skills, counts, output_dir,
+    )
     graph = build_skill_graph(matrix, skills, counts)
     communities, modularity = find_skill_communities(
         graph, resolution=1.0, seed=SEED,
@@ -665,6 +667,12 @@ def run_graph_analysis(data_path: Path, output_dir: Path):
     print(f"Graph nodes: {summary['nodes']:,}; edges: {summary['edges']:,}")
     print(f"Modularity: {modularity:.3f}; isolated skills: {summary['isolates']:,}")
     print(f"Graph analysis saved in {output_dir}")
+    return {
+        "graph_summary": summary,
+        "community_summary": community_summary,
+        "graph_parameter_sensitivity": graph_sensitivity,
+        "louvain_sensitivity": louvain_sensitivity,
+    }
 
 if __name__ == "__main__":
     run_graph_analysis(DATA_PATH, OUTPUT_PATH)

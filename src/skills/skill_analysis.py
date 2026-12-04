@@ -106,6 +106,7 @@ def plot_skill_frequency(jobs, skills, counts, folder):
     plt.barh(top["skill"], top["jobs_count"])
     plt.xlabel("Training jobs mentioning the skill")
     save_figure(folder, "top_skills.pdf")
+    return frequency
 
 
 def plot_skills_per_job(jobs, folder):
@@ -143,7 +144,7 @@ def plot_top_rules(rules, folder):
     """Save the ten pair rules with the highest confidence as a CSV and PDF table."""
     top = rules[rules["antecedents"].map(len) == 1].nlargest(10, "confidence").copy()
     if top.empty:
-        return
+        return top
     for column in ("antecedents", "consequents"):
         top[column] = top[column].map(lambda values: ", ".join(sorted(values)))
     top[["support", "confidence"]] *= 100
@@ -159,6 +160,7 @@ def plot_top_rules(rules, folder):
     table = ax.table(cellText=top.values, colLabels=top.columns, loc="center",
                      colWidths=[0.28, 0.28, 0.14, 0.18, 0.12])
     save_figure(folder, "top_pair_rules.pdf")
+    return top
 
 
 def analyze_support_sensitivity(matrix, skills, folder):
@@ -181,6 +183,7 @@ def analyze_support_sensitivity(matrix, skills, folder):
     plt.ylabel("Count")
     plt.legend()
     save_figure(folder, "support_sensitivity.pdf")
+    return results
 
 
 def save_association_results(itemsets, rules, folder):
@@ -195,7 +198,7 @@ def save_association_results(itemsets, rules, folder):
 
 
 def run_analysis(data_path: Path, output_dir: Path):
-    """Analyzes training skills and save tables and figures."""
+    """Analyze training skills and return results while exporting tables and figures."""
     output_dir.mkdir(parents=True, exist_ok=True)
     jobs = pd.read_csv(data_path)
     jobs["skills_list"] = jobs["job_skills"].str.split(", ")
@@ -206,16 +209,22 @@ def run_analysis(data_path: Path, output_dir: Path):
     save_association_results(itemsets, rules, output_dir)
 
     # Plot
-    plot_skill_frequency(jobs, skills, counts, output_dir)
+    frequency = plot_skill_frequency(jobs, skills, counts, output_dir)
     plot_skills_per_job(jobs, output_dir)
     plot_frequent_itemsets(itemsets, output_dir)
     plot_rule_quality(rules, output_dir)
-    plot_top_rules(rules, output_dir)
-    analyze_support_sensitivity(matrix, skills, output_dir)
+    top_pair_rules = plot_top_rules(rules, output_dir)
+    support_sensitivity = analyze_support_sensitivity(matrix, skills, output_dir)
 
     print(f"Training jobs: {len(jobs):,}; distinct skills: {len(skills):,}")
     print(f"Itemsets: {len(itemsets):,}; rules: {len(rules):,}")
     print(f"Analysis saved in {output_dir}")
+    return {
+        "skill_frequency": frequency,
+        "association_rules": rules,
+        "support_sensitivity": support_sensitivity,
+        "top_pair_rules": top_pair_rules,
+    }
 
 
 if __name__ == "__main__":

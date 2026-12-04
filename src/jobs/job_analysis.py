@@ -273,7 +273,7 @@ def find_similar_jobs(jobs, matrix, folder, n=5):
 
 
 def run_analysis(data_path: Path, output_dir: Path):
-    """Finds similar and near-duplicate jobs with MinHash and LSH, saves tables and figures."""
+    """Find similar and near-duplicate jobs, returning summary tables and exporting results."""
     output_dir.mkdir(parents=True, exist_ok=True)
     jobs = pd.read_csv(data_path).reset_index(drop=True)
     jobs["skills_list"] = jobs["job_skills"].str.split(", ")
@@ -305,6 +305,11 @@ def run_analysis(data_path: Path, output_dir: Path):
     print(f"Candidate pairs: {len(pairs):,}; near-duplicate pairs: {summary.at[0, 'similar_pairs']:,}")
     print(f"Jobs with a near-duplicate: {summary.at[0, 'share_jobs_with_near_duplicate']:.1%}")
     print(f"Analysis saved in {output_dir}")
+    return {
+        "lsh_evaluation": evaluation,
+        "band_settings": band_settings,
+        "near_duplicate_summary": summary,
+    }
 
 
 if __name__ == "__main__":
